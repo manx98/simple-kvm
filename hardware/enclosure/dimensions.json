@@ -1,0 +1,163 @@
+{
+  "revision": "M0.34",
+  "case": {
+    "width": 88,
+    "depth": 54,
+    "height": 16.5,
+    "seam": 8.5,
+    "wall": 1.8,
+    "floor": 2,
+    "roof": 2,
+    "radius": 4,
+    "screw_inset": 5.4,
+    "lid_edge": {
+      "height": 0.8,
+      "width": 1.1,
+      "clearance": 0.4
+    }
+  },
+  "ports": {
+    "left": [
+      "J1 CTRL",
+      "J2 HID"
+    ],
+    "right": [
+      "J3 HOST1",
+      "J4 HOST2"
+    ]
+  },
+  "type_c": {
+    "pitch": 19,
+    "pcb_width": 11.76,
+    "pcb_depth": 14.86,
+    "pcb_thickness": 1.2,
+    "overhang": 1.44,
+    "metal_width": 9.2,
+    "metal_height": 3.4,
+    "metal_depth": 8.6,
+    "front_projection": 0.25,
+    "pocket_allowance": 0.3,
+    "plug_width": 16,
+    "plug_height": 9,
+    "tail_half_width": 4.85,
+    "edge_support_inset": 5.0,
+    "vertical_aperture_allowance": 0.2,
+    "horizontal_aperture_allowance": 0.2,
+    "aperture_corner_radius": 0.6
+  },
+  "type_a": {
+    "width": 13.1,
+    "height": 5.5,
+    "body_depth": 13.3,
+    "flange_overhang": 0.7,
+    "flange_thickness": 0.2,
+    "edge_depth": 0.8,
+    "front_capture_slot": 1.0,
+    "flange_front_clearance": 0.05,
+    "outer_opening_width": 13.95,
+    "outer_opening_height": 5.5,
+    "body_channel_side_gap": 0.2,
+    "front_capture_side_depth": 1.0,
+    "front_capture_vertical_depth": 1.0,
+    "lid_body_top_clearance": 0.05,
+    "cradle_center_relief_width": 8.5,
+    "cradle_outer_side": 1.8,
+    "rear_stop_y": 15.1,
+    "rear_stop_depth": 1.6,
+    "rear_stop_engagement": 0.5,
+    "tail_reserve_depth": 7.6,
+    "plug_width": 19,
+    "plug_height": 11
+  },
+  "module": {
+    "mcu_size": [
+      18,
+      25.5,
+      2.6
+    ],
+    "mcu_x": 29.5,
+    "mcu_y": 17.8,
+    "switch_size": [
+      10,
+      12.7,
+      2.4
+    ],
+    "solder_depth": 2.5,
+    "fence": {
+      "thickness": 2,
+      "above_seat": 1.0,
+      "clearance": 0.3,
+      "rib_above_rise": 4,
+      "rib_run": 1.2,
+      "rib_width": 2
+    },
+    "switch_front_from_rear": 16,
+    "pcb_pin_relief": {
+      "width": 2.6,
+      "depth": 0.6,
+      "min_floor": 1.4
+    }
+  },
+  "oled": {
+    "pcb": [
+      38,
+      12,
+      1.2
+    ],
+    "panel": [
+      30,
+      11.5,
+      1.4
+    ],
+    "panel_origin": [
+      5,
+      0.25
+    ],
+    "active": [
+      22.38,
+      5.58
+    ],
+    "active_origin": [
+      7.1,
+      4.32
+    ],
+    "center_y_offset": 0,
+    "window_allowance": 0.9,
+    "face_gap": 0.3,
+    "bracket_gap": 0.2,
+    "pcb_corner_return": 2.5,
+    "retainer_pad": {
+      "height": 0.2,
+      "width": 1.4,
+      "length": 8
+    },
+    "pcb_frame_side_clearance": 0.3
+  },
+  "screw": {
+    "length": 4,
+    "major": 1.7,
+    "head": 3.27,
+    "pilot": 1.35,
+    "bore": 2,
+    "sink": 3.55,
+    "depth": 2.85,
+    "post_gap": 0.15
+  },
+  "engraving": {
+    "height": 3.6,
+    "depth": 0.45,
+    "front_z": 14.55,
+    "front": "DEVICE",
+    "side_z": 14.25,
+    "type_c": {
+      "J1": "CTRL",
+      "J2": "HID",
+      "J3": "PC1",
+      "J4": "PC2"
+    },
+    "front_height": 2.9
+  },
+  "print_calibration": {
+    "xy_loss_mm": 0.3
+  }
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 2100 1485" role="img" aria-label="WCH-LinkE 烧录与独立复位"><title>WCH-LinkE 烧录与独立复位</title>
+<rect x="0" y="0" width="2100" height="1485" rx="0" fill="#fafcfd" stroke="#fafcfd" stroke-width="0"/>
+<line x1="60" y1="34" x2="2040" y2="34" stroke="#132d49" stroke-width="4" />
+<text x="61" y="76" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="21" font-weight="700" fill="#135da4" text-anchor="start">SIMPLE  KVM     /     A1     +     ELECTRICAL</text>
+<text x="61" y="138" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="43" font-weight="700" fill="#132d49" text-anchor="start">WCH-LinkE 烧录与独立复位</text>
+<text x="625" y="137" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="23" font-weight="400" fill="#536a7b" text-anchor="start">仅用 WCH-LinkRV · J7 刷 U1、J8 刷 U2 · J1 CTRL 给板供电。</text>
+<text x="2039" y="83" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="36" font-weight="700" fill="#132d49" text-anchor="end">04  /  06</text>
+<text x="2039" y="137" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" fill="#a33c16" text-anchor="end">设计稿 · 未实测 · 禁止直接投板</text>
+<line x1="60" y1="1410" x2="2040" y2="1410" stroke="#132d49" stroke-width="2.4" />
+<text x="60" y="1453" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="20" font-weight="400" fill="#536a7b" text-anchor="start">同名网络跨页相连   /   叉号表示不接   /   芯片为元件顶视；模块、接口、按键及板上焊盘见第 5、6 页。</text>
+<text x="2038" y="1453" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#132d49" text-anchor="end">simple-kvm   /   hardware/schematic   /   A1</text>
+<rect x="60" y="180" width="1980" height="530" rx="7" fill="#ffffff" stroke="#ccdae4" stroke-width="2"/>
+<line x1="82" y1="201" x2="82" y2="224" stroke="#007462" stroke-width="6" />
+<text x="100" y="222" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#132d49" text-anchor="start">04A    U1 烧录与单独复位  /  J7</text>
+<g id="SW2"><title>SW2 RESET1</title>
+<circle id="SW2-1" data-pin="1" data-ref="SW2" data-net="RST1_N" data-function="NO1" cx="507" cy="350" r="3.5" fill="#135da4"/>
+<circle id="SW2-2" data-pin="2" data-ref="SW2" data-net="GND" data-function="NO2" cx="563" cy="350" r="3.5" fill="#536a7b"/>
+<line x1="432" y1="350" x2="507" y2="350" stroke="#135da4" stroke-width="2.4" />
+<line x1="563" y1="350" x2="638" y2="350" stroke="#536a7b" stroke-width="2.4" />
+<line x1="507" y1="350" x2="549" y2="326" stroke="#132d49" stroke-width="3" />
+<text x="424" y="357" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">RST1_N</text>
+<text x="646" y="357" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+<text x="535" y="314" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="19" font-weight="700" fill="#132d49" text-anchor="middle">SW2 RESET1</text>
+</g>
+<text x="93" y="467" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" font-weight="400" fill="#536a7b" text-anchor="start">J7.2 GND → GND；.3 DIO（PC18）→ SWDIO/TMS；.4 DCK（PC19）→ SWCLK/TCK。</text>
+<text x="93" y="520" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" font-weight="400" fill="#536a7b" text-anchor="start">J7.1 VTREF 仅测量；.5 /RST 默认不接。J1 CTRL 供电，烧录器 3V3 / 5V 均不接。</text>
+<text x="93" y="573" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" font-weight="400" fill="#536a7b" text-anchor="start">下载完整镜像：u1-hid.hex。逐颗下载并校验；不需要 BOOT 按键。</text>
+<rect x="60" y="765" width="1980" height="530" rx="7" fill="#ffffff" stroke="#ccdae4" stroke-width="2"/>
+<line x1="82" y1="786" x2="82" y2="809" stroke="#007462" stroke-width="6" />
+<text x="100" y="807" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#132d49" text-anchor="start">04B    U2 烧录与单独复位  /  J8</text>
+<g id="SW4"><title>SW4 RESET2</title>
+<circle id="SW4-1" data-pin="1" data-ref="SW4" data-net="RST2_N" data-function="NO1" cx="507" cy="935" r="3.5" fill="#135da4"/>
+<circle id="SW4-2" data-pin="2" data-ref="SW4" data-net="GND" data-function="NO2" cx="563" cy="935" r="3.5" fill="#536a7b"/>
+<line x1="432" y1="935" x2="507" y2="935" stroke="#135da4" stroke-width="2.4" />
+<line x1="563" y1="935" x2="638" y2="935" stroke="#536a7b" stroke-width="2.4" />
+<line x1="507" y1="935" x2="549" y2="911" stroke="#132d49" stroke-width="3" />
+<text x="424" y="942" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">RST2_N</text>
+<text x="646" y="942" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+<text x="535" y="899" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="19" font-weight="700" fill="#132d49" text-anchor="middle">SW4 RESET2</text>
+</g>
+<text x="93" y="1052" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" font-weight="400" fill="#536a7b" text-anchor="start">J8.2 GND → GND；.3 DIO（PC18）→ SWDIO/TMS；.4 DCK（PC19）→ SWCLK/TCK。</text>
+<text x="93" y="1105" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" font-weight="400" fill="#536a7b" text-anchor="start">J8.1 VTREF 仅测量；.5 /RST 默认不接。J1 CTRL 供电，烧录器 3V3 / 5V 均不接。</text>
+<text x="93" y="1158" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="22" font-weight="400" fill="#536a7b" text-anchor="start">下载完整镜像：u2-controller.hex。逐颗下载并校验；不需要 BOOT 按键。</text>
+</svg>

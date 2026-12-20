@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 2100 1485" role="img" aria-label="电源与开关控制"><title>电源与开关控制</title>
+<rect x="0" y="0" width="2100" height="1485" rx="0" fill="#fafcfd" stroke="#fafcfd" stroke-width="0"/>
+<line x1="60" y1="34" x2="2040" y2="34" stroke="#132d49" stroke-width="4" />
+<text x="61" y="76" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="21" font-weight="700" fill="#135da4" text-anchor="start">SIMPLE  KVM     /     A1     +     ELECTRICAL</text>
+<text x="61" y="138" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="43" font-weight="700" fill="#132d49" text-anchor="start">电源与开关控制</text>
+<text x="625" y="137" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="23" font-weight="400" fill="#536a7b" text-anchor="start">J1 单独给逻辑供电。J5 直连 J1 的 5 V；J2、J3、J4 的 VBUS 不并入。</text>
+<text x="2039" y="83" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="36" font-weight="700" fill="#132d49" text-anchor="end">03  /  06</text>
+<text x="2039" y="137" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" fill="#a33c16" text-anchor="end">设计稿 · 未实测 · 禁止直接投板</text>
+<line x1="60" y1="1410" x2="2040" y2="1410" stroke="#132d49" stroke-width="2.4" />
+<text x="60" y="1453" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="20" font-weight="400" fill="#536a7b" text-anchor="start">同名网络跨页相连   /   叉号表示不接   /   芯片为元件顶视；模块、接口、按键及板上焊盘见第 5、6 页。</text>
+<text x="2038" y="1453" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#132d49" text-anchor="end">simple-kvm   /   hardware/schematic   /   A1</text>
+<rect x="60" y="174" width="967" height="493" rx="7" fill="#ffffff" stroke="#ccdae4" stroke-width="2"/>
+<line x1="82" y1="195" x2="82" y2="218" stroke="#007462" stroke-width="6" />
+<text x="100" y="216" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#132d49" text-anchor="start">03A    J1 → 全板逻辑    /    仅 5 V，不协商 PD</text>
+<g id="U4"><title>U4 TLV75533PDBVR</title>
+<rect x="362" y="252" width="386" height="239" rx="5" fill="#f2f7fb" stroke="#132d49" stroke-width="2.7"/>
+<rect x="363" y="253" width="384" height="46" rx="3" fill="#132d49" stroke="#132d49" stroke-width="0"/>
+<text x="377" y="284" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">U4</text>
+<text x="733" y="284" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" fill="#ffffff" text-anchor="end">TLV75533P · DBV</text>
+<circle cx="390" cy="319" r="5" fill="#132d49"/>
+<text x="407" y="325" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" font-weight="400" fill="#536a7b" text-anchor="start">DBV 顶视 · 1 脚方向</text>
+<text x="374" y="348" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">1</text>
+<text x="415" y="349" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">IN</text>
+<circle id="U4-1" data-pin="1" data-ref="U4" data-net="CTRL_5V" data-function="IN" cx="362" cy="342" r="3.5" fill="#a33c16"/>
+<line x1="362" y1="342" x2="309" y2="342" stroke="#a33c16" stroke-width="2.4" />
+<text x="299" y="349" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#a33c16" text-anchor="end">CTRL_5V</text>
+<text x="374" y="401" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">2</text>
+<text x="415" y="402" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">GND</text>
+<circle id="U4-2" data-pin="2" data-ref="U4" data-net="GND" data-function="GND" cx="362" cy="395" r="3.5" fill="#536a7b"/>
+<line x1="362" y1="395" x2="309" y2="395" stroke="#536a7b" stroke-width="2.4" />
+<text x="299" y="402" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#536a7b" text-anchor="end">GND</text>
+<text x="374" y="454" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">3</text>
+<text x="415" y="455" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">EN</text>
+<circle id="U4-3" data-pin="3" data-ref="U4" data-net="CTRL_5V" data-function="EN" cx="362" cy="448" r="3.5" fill="#a33c16"/>
+<line x1="362" y1="448" x2="309" y2="448" stroke="#a33c16" stroke-width="2.4" />
+<text x="299" y="455" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#a33c16" text-anchor="end">CTRL_5V</text>
+<text x="736" y="348" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">5</text>
+<text x="695" y="349" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">OUT</text>
+<circle id="U4-5" data-pin="5" data-ref="U4" data-net="3V3" data-function="OUT" cx="748" cy="342" r="3.5" fill="#a33c16"/>
+<line x1="748" y1="342" x2="801" y2="342" stroke="#a33c16" stroke-width="2.4" />
+<text x="811" y="349" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#a33c16" text-anchor="start">3V3</text>
+<text x="736" y="454" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">4</text>
+<text x="695" y="455" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">NC</text>
+<circle id="U4-4" data-pin="4" data-ref="U4" data-net="" data-function="NC" cx="748" cy="448" r="3.5" fill="#536a7b"/>
+<line x1="748" y1="448" x2="769" y2="448" stroke="#536a7b" stroke-width="2.4" />
+<line x1="763" y1="442" x2="775" y2="454" stroke="#536a7b" stroke-width="2.4" />
+<line x1="763" y1="454" x2="775" y2="442" stroke="#536a7b" stroke-width="2.4" />
+</g>
+<text x="552" y="478" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="16" font-weight="400" fill="#536a7b" text-anchor="middle">同脚位实物：TLV75733PDBVR · 1FKF</text>
+<g id="C7"><title>C7 2.2µF</title>
+<line x1="451" y1="554" x2="539" y2="554" stroke="#a33c16" stroke-width="2.4" />
+<line x1="553" y1="554" x2="641" y2="554" stroke="#536a7b" stroke-width="2.4" />
+<line x1="539" y1="538" x2="539" y2="570" stroke="#132d49" stroke-width="4" />
+<line x1="553" y1="538" x2="553" y2="570" stroke="#132d49" stroke-width="4" />
+<circle id="C7-1" data-pin="1" data-ref="C7" data-net="CTRL_5V" data-function="C1" cx="539" cy="554" r="3.5" fill="#a33c16"/>
+<circle id="C7-2" data-pin="2" data-ref="C7" data-net="GND" data-function="C2" cx="553" cy="554" r="3.5" fill="#536a7b"/>
+<text x="546" y="529" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C7  2.2µF</text>
+<text x="441" y="561" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">CTRL_5V</text>
+<text x="651" y="561" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<g id="C8"><title>C8 2.2µF</title>
+<line x1="451" y1="626" x2="539" y2="626" stroke="#a33c16" stroke-width="2.4" />
+<line x1="553" y1="626" x2="641" y2="626" stroke="#536a7b" stroke-width="2.4" />
+<line x1="539" y1="610" x2="539" y2="642" stroke="#132d49" stroke-width="4" />
+<line x1="553" y1="610" x2="553" y2="642" stroke="#132d49" stroke-width="4" />
+<circle id="C8-1" data-pin="1" data-ref="C8" data-net="3V3" data-function="C1" cx="539" cy="626" r="3.5" fill="#a33c16"/>
+<circle id="C8-2" data-pin="2" data-ref="C8" data-net="GND" data-function="C2" cx="553" cy="626" r="3.5" fill="#536a7b"/>
+<text x="546" y="601" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C8  2.2µF</text>
+<text x="441" y="633" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="651" y="633" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<rect x="1045" y="174" width="995" height="493" rx="7" fill="#ffffff" stroke="#ccdae4" stroke-width="2"/>
+<line x1="1067" y1="195" x2="1067" y2="218" stroke="#007462" stroke-width="6" />
+<text x="1085" y="216" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#132d49" text-anchor="start">03B    J1 → J5    /    CTRL 5 V 直供 USB-A</text>
+<text x="1102" y="291" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#a33c16" text-anchor="start">CTRL_5V</text>
+<text x="1110" y="337" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="26" font-weight="700" fill="#132d49" text-anchor="start">J1 VBUS 与 J5.1 VBUS 为同一网络。</text>
+<text x="1110" y="402" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="400" fill="#536a7b" text-anchor="start">不经开关芯片，不设跳线。断开数据不等于 USB-A 掉电。</text>
+<text x="1110" y="442" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="400" fill="#536a7b" text-anchor="start">本板无独立 USB-A 限流和防反灌；仅用已确认的限流台架电源。</text>
+<g id="C9"><title>C9 1µF</title>
+<line x1="1215" y1="554" x2="1303" y2="554" stroke="#a33c16" stroke-width="2.4" />
+<line x1="1317" y1="554" x2="1405" y2="554" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1303" y1="538" x2="1303" y2="570" stroke="#132d49" stroke-width="4" />
+<line x1="1317" y1="538" x2="1317" y2="570" stroke="#132d49" stroke-width="4" />
+<circle id="C9-1" data-pin="1" data-ref="C9" data-net="CTRL_5V" data-function="C1" cx="1303" cy="554" r="3.5" fill="#a33c16"/>
+<circle id="C9-2" data-pin="2" data-ref="C9" data-net="GND" data-function="C2" cx="1317" cy="554" r="3.5" fill="#536a7b"/>
+<text x="1310" y="529" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C9  1µF</text>
+<text x="1205" y="561" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">CTRL_5V</text>
+<text x="1415" y="561" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<g id="C10"><title>C10 1µF</title>
+<line x1="1682" y1="554" x2="1770" y2="554" stroke="#a33c16" stroke-width="2.4" />
+<line x1="1784" y1="554" x2="1872" y2="554" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1770" y1="538" x2="1770" y2="570" stroke="#132d49" stroke-width="4" />
+<line x1="1784" y1="538" x2="1784" y2="570" stroke="#132d49" stroke-width="4" />
+<circle id="C10-1" data-pin="1" data-ref="C10" data-net="CTRL_5V" data-function="C1" cx="1770" cy="554" r="3.5" fill="#a33c16"/>
+<circle id="C10-2" data-pin="2" data-ref="C10" data-net="GND" data-function="C2" cx="1784" cy="554" r="3.5" fill="#536a7b"/>
+<text x="1777" y="529" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C10  1µF</text>
+<text x="1672" y="561" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">CTRL_5V</text>
+<text x="1882" y="561" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<rect x="60" y="687" width="1980" height="512" rx="7" fill="#ffffff" stroke="#ccdae4" stroke-width="2"/>
+<line x1="82" y1="708" x2="82" y2="731" stroke="#007462" stroke-width="6" />
+<text x="100" y="729" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#132d49" text-anchor="start">03C    U2 PA1 直连 U3 /OE    /    R19 上拉，复位默认断开数据</text>
+<g id="R19"><title>R19 10k</title>
+<line x1="445" y1="833" x2="504" y2="833" stroke="#a33c16" stroke-width="2.4" />
+<line x1="576" y1="833" x2="635" y2="833" stroke="#135da4" stroke-width="2.4" />
+<rect x="504" y="825" width="72" height="16" rx="0" fill="#ffffff" stroke="#132d49" stroke-width="2.5"/>
+<circle id="R19-1" data-pin="1" data-ref="R19" data-net="3V3" data-function="R1" cx="504" cy="833" r="3.5" fill="#a33c16"/>
+<circle id="R19-2" data-pin="2" data-ref="R19" data-net="SW_OE_N" data-function="R2" cx="576" cy="833" r="3.5" fill="#135da4"/>
+<text x="540" y="816" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">R19  10k</text>
+<text x="435" y="840" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="645" y="840" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#135da4" text-anchor="start">SW_OE_N</text>
+</g>
+<g id="R20"><title>R20 10k</title>
+<line x1="445" y1="964" x2="504" y2="964" stroke="#135da4" stroke-width="2.4" />
+<line x1="576" y1="964" x2="635" y2="964" stroke="#536a7b" stroke-width="2.4" />
+<rect x="504" y="956" width="72" height="16" rx="0" fill="#ffffff" stroke="#132d49" stroke-width="2.5"/>
+<circle id="R20-1" data-pin="1" data-ref="R20" data-net="SW_SEL" data-function="R1" cx="504" cy="964" r="3.5" fill="#135da4"/>
+<circle id="R20-2" data-pin="2" data-ref="R20" data-net="GND" data-function="R2" cx="576" cy="964" r="3.5" fill="#536a7b"/>
+<text x="540" y="947" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">R20  10k</text>
+<text x="435" y="971" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#135da4" text-anchor="end">SW_SEL</text>
+<text x="645" y="971" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<g id="C6"><title>C6 100nF</title>
+<line x1="445" y1="1095" x2="533" y2="1095" stroke="#a33c16" stroke-width="2.4" />
+<line x1="547" y1="1095" x2="635" y2="1095" stroke="#536a7b" stroke-width="2.4" />
+<line x1="533" y1="1079" x2="533" y2="1111" stroke="#132d49" stroke-width="4" />
+<line x1="547" y1="1079" x2="547" y2="1111" stroke="#132d49" stroke-width="4" />
+<circle id="C6-1" data-pin="1" data-ref="C6" data-net="3V3" data-function="C1" cx="533" cy="1095" r="3.5" fill="#a33c16"/>
+<circle id="C6-2" data-pin="2" data-ref="C6" data-net="GND" data-function="C2" cx="547" cy="1095" r="3.5" fill="#536a7b"/>
+<text x="540" y="1070" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C6  100nF</text>
+<text x="435" y="1102" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="645" y="1102" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<text x="1110" y="829" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="25" font-weight="400" fill="#536a7b" text-anchor="start">U2.15 PA1 → U3.10 /OE：高＝断开；低＝允许。</text>
+<text x="1110" y="891" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="25" font-weight="400" fill="#536a7b" text-anchor="start">U2.14 PA0 → U3.2 S：0 选 HOST 1；1 选 HOST 2。</text>
+<text x="1110" y="953" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="25" font-weight="400" fill="#536a7b" text-anchor="start">先断后接；PB1 悬空，不再有外设路径许可输入。</text>
+<rect x="60" y="1222" width="1980" height="155" rx="7" fill="#fff5ec" stroke="#ebcbb7" stroke-width="2"/>
+<text x="91" y="1262" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#a33c16" text-anchor="start">J5 与逻辑共占 CTRL 供电预算；数据断开时 VBUS 仍带电。</text>
+<text x="91" y="1304" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="400" fill="#132d49" text-anchor="start">接入外设前实测板载及外设总电流、启动浪涌、线损及挂起。</text>
+<text x="91" y="1343" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="400" fill="#132d49" text-anchor="start">J3/J4 的 VBUS 各自悬空，禁止回接本板 5 V；不接可能从 USB-A VBUS 反向送电的外设。</text>
+</svg>

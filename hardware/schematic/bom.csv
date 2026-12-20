@@ -1,0 +1,32 @@
+ref,value,type_or_package,sheet,note
+C1,100nF,C,1,U1 pin 9，近端
+C2,1µF,C,1,U1 本地
+C3,100nF,C,1,U2 pin 9，近端
+C4,1µF,C,1,U2 本地
+C5,100nF,C,1,J6 近端
+C6,100nF,C,3,U3 pin 1 近端
+C7,2.2µF,C,3,U4 IN 近端；有效容值 ≥1µF
+C8,2.2µF,C,3,U4 OUT 近端；有效容值 ≥1µF
+C9,1µF,C,3,CTRL 5V 支路去耦
+C10,1µF,C,3,J5 近端台架去耦，储能与浪涌未验证
+J1,USB-C 2.0 UFP,USB2.0 4-wire breakout,2,主板只接 VBUS、D−、D+、GND；CC 只在转接小板上处理
+J2,USB-C 2.0 UFP,USB2.0 4-wire breakout,2,主板只接 VBUS、D−、D+、GND；CC 只在转接小板上处理
+J3,USB-C 2.0 UFP,USB2.0 4-wire breakout,2,主板只接 VBUS、D−、D+、GND；CC 只在转接小板上处理
+J4,USB-C 2.0 UFP,USB2.0 4-wire breakout,2,主板只接 VBUS、D−、D+、GND；CC 只在转接小板上处理
+J5,USB-A peripheral,Type-A receptacle,2,"1 VBUS, 2 D−, 3 D+, 4 GND；按实物核对焊盘朝向"
+J6,SSD1306 128x32,I2C module,1,按丝印接线；逻辑名不代表焊盘顺序
+J7,WCH debug,5 test pads,1,自定测试点顺序，VTREF 只检测
+J8,WCH debug,5 test pads,1,自定测试点顺序，VTREF 只检测
+R1,10k,R,1,
+R2,10k,R,1,
+R3,4.7k *,R,1,模块已上拉至 3V3 则不重复装；确认总线上升时间
+R4,4.7k *,R,1,模块已上拉至 3V3 则不重复装；确认总线上升时间
+R5,10k,R,1,
+R19,10k,R,3,U2 PA1 / U3 /OE 共用复位上拉
+R20,10k,R,3,U3 S 默认通道 1，不代表已开启
+SW2,RESET1,momentary normally open,4,默认开路；独立复位，冷上电可作兜底
+SW4,RESET2,momentary normally open,4,默认开路；独立复位，冷上电可作兜底
+U1,CH32X033F8P6,TSSOP20,1,
+U2,CH32X033F8P6,TSSOP20,1,
+U3,RS2227XN,MSOP10,2,
+U4,TLV75533PDBVR,SOT23-5 DBV,3,3.3 V 输出，检查热耗散及电容降额

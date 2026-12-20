@@ -1,0 +1,2 @@
+# Keep Windows launcher line endings for the disk image.
+*.BAT -text whitespace=cr-at-eol

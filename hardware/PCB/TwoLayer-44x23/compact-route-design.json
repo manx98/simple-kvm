@@ -1,0 +1,11243 @@
+{
+  "name": "Simple-KVM-A1-44x23-2L-TRIAL",
+  "sheetNames": [
+    "MCU SPI OLED",
+    "USB paths",
+    "Power and enable",
+    "WCH-LinkE and reset"
+  ],
+  "sheets": 4,
+  "parts": [
+    {
+      "id": "C1",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C2",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C3",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C4",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C5",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C6",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C7",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "2.2uF",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C8",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "2.2uF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C9",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C10",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J1",
+      "symbol": {
+        "name": "J1 USB-C 2.0 UFP",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "DM:-D:P",
+          "DP:+D:P",
+          "G:GND:P",
+          "V:VBUS:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_C_BREAKOUT_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "V",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DM",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DP",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "G",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-C 2.0 UFP",
+      "pins": {
+        "DM": "CTRL_DM",
+        "DP": "CTRL_DP",
+        "G": "GND",
+        "V": "CTRL_5V"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J2",
+      "symbol": {
+        "name": "J2 USB-C 2.0 UFP",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "DM:-D:P",
+          "DP:+D:P",
+          "G:GND:P",
+          "V:VBUS:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_C_BREAKOUT_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "V",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DM",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DP",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "G",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-C 2.0 UFP",
+      "pins": {
+        "DM": "HID_DM",
+        "DP": "HID_DP",
+        "G": "GND",
+        "V": "NC"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J3",
+      "symbol": {
+        "name": "J3 USB-C 2.0 UFP",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "DM:-D:P",
+          "DP:+D:P",
+          "G:GND:P",
+          "V:VBUS:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_C_BREAKOUT_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "V",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DM",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DP",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "G",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-C 2.0 UFP",
+      "pins": {
+        "DM": "H1_DM",
+        "DP": "H1_DP",
+        "G": "GND",
+        "V": "NC"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J4",
+      "symbol": {
+        "name": "J4 USB-C 2.0 UFP",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "DM:-D:P",
+          "DP:+D:P",
+          "G:GND:P",
+          "V:VBUS:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_C_BREAKOUT_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "V",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DM",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DP",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "G",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-C 2.0 UFP",
+      "pins": {
+        "DM": "H2_DM",
+        "DP": "H2_DP",
+        "G": "GND",
+        "V": "NC"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J5",
+      "symbol": {
+        "name": "J5 USB-A peripheral",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "1:VBUS:P",
+          "2:D-:P",
+          "3:D+:P",
+          "4:GND:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_A_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "2",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "3",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "4",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-A peripheral",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "A_DM",
+        "3": "A_DP",
+        "4": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J6",
+      "symbol": {
+        "name": "J6 SSD1306 128x32",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "GND:GND:P",
+          "SCL:SCL:P",
+          "SDA:SDA:P",
+          "VCC:VCC:P"
+        ]
+      },
+      "footprint": {
+        "name": "OLED_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "GND",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "VCC",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "SCL",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "SDA",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "SSD1306 128x32",
+      "pins": {
+        "GND": "GND",
+        "SCL": "OLED_SCL",
+        "SDA": "OLED_SDA",
+        "VCC": "3V3"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J7",
+      "symbol": {
+        "name": "J7 WCH debug",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "1:VTREF:P",
+          "2:GND:P",
+          "3:DIO:P",
+          "4:DCK:P",
+          "5:/RST:P"
+        ]
+      },
+      "footprint": {
+        "name": "SDI_TEST_5",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -141.7323,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "2",
+            -70.8661,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "3",
+            0.0,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "4",
+            70.8661,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "5",
+            141.7323,
+            0,
+            45.2756,
+            45.2756
+          ]
+        ],
+        "outline": [
+          -178.15,
+          -36.417,
+          178.15,
+          36.417
+        ]
+      },
+      "value": "WCH debug",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "DIO1",
+        "4": "DCK1",
+        "5": "RST1_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J8",
+      "symbol": {
+        "name": "J8 WCH debug",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "1:VTREF:P",
+          "2:GND:P",
+          "3:DIO:P",
+          "4:DCK:P",
+          "5:/RST:P"
+        ]
+      },
+      "footprint": {
+        "name": "SDI_TEST_5",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -141.7323,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "2",
+            -70.8661,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "3",
+            0.0,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "4",
+            70.8661,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "5",
+            141.7323,
+            0,
+            45.2756,
+            45.2756
+          ]
+        ],
+        "outline": [
+          -178.15,
+          -36.417,
+          178.15,
+          36.417
+        ]
+      },
+      "value": "WCH debug",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "DIO2",
+        "4": "DCK2",
+        "5": "RST2_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R1",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "RST1_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R2",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "RST2_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R3",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "4.7k *",
+      "pins": {
+        "1": "3V3",
+        "2": "OLED_SCL"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R4",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "4.7k *",
+      "pins": {
+        "1": "3V3",
+        "2": "OLED_SDA"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R5",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "SPI_NSS"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R19",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "SW_OE_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R20",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "SW_SEL",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "SW2",
+      "symbol": {
+        "name": "SW2 RESET1",
+        "designator": "SW",
+        "pitch": 12,
+        "pins": [
+          "1:NO1:P",
+          "2:NO2:P"
+        ]
+      },
+      "footprint": {
+        "name": "REMOTE_SWITCH_2",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -39.3701,
+            0,
+            47.2441,
+            47.2441,
+            27.5591
+          ],
+          [
+            "2",
+            39.3701,
+            0,
+            47.2441,
+            47.2441,
+            27.5591
+          ]
+        ],
+        "outline": [
+          -76.772,
+          -37.402,
+          76.772,
+          37.402
+        ]
+      },
+      "value": "RESET1",
+      "pins": {
+        "1": "RST1_N",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "SW4",
+      "symbol": {
+        "name": "SW4 RESET2",
+        "designator": "SW",
+        "pitch": 12,
+        "pins": [
+          "1:NO1:P",
+          "2:NO2:P"
+        ]
+      },
+      "footprint": {
+        "name": "REMOTE_SWITCH_2",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -39.3701,
+            0,
+            47.2441,
+            47.2441,
+            27.5591
+          ],
+          [
+            "2",
+            39.3701,
+            0,
+            47.2441,
+            47.2441,
+            27.5591
+          ]
+        ],
+        "outline": [
+          -76.772,
+          -37.402,
+          76.772,
+          37.402
+        ]
+      },
+      "value": "RESET2",
+      "pins": {
+        "1": "RST2_N",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "U1",
+      "symbol": {
+        "name": "U1 CH32X033F8P6",
+        "designator": "U",
+        "pitch": 12,
+        "pins": [
+          "1:PA6:P",
+          "2:PA7:P",
+          "3:PB1:P",
+          "4:PB7/RST:P",
+          "5:PC16/DM:P",
+          "6:PC17/DP:P",
+          "7:GND:P",
+          "8:PC18/DIO:P",
+          "9:VDD:P",
+          "10:PA9:P",
+          "11:PA11:P",
+          "12:PA10:P",
+          "13:PC3:P",
+          "14:PA0:P",
+          "15:PA1:P",
+          "16:PA2:P",
+          "17:PA3:P",
+          "18:PC19/DCK:P",
+          "19:PA4:P",
+          "20:PA5:P"
+        ]
+      },
+      "footprint": {
+        "name": "TSSOP20_065_REVIEW",
+        "designator": "U",
+        "pads": [
+          [
+            1,
+            -112.2047,
+            115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            2,
+            -112.2047,
+            89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            3,
+            -112.2047,
+            63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            4,
+            -112.2047,
+            38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            5,
+            -112.2047,
+            12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            6,
+            -112.2047,
+            -12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            7,
+            -112.2047,
+            -38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            8,
+            -112.2047,
+            -63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            9,
+            -112.2047,
+            -89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            10,
+            -112.2047,
+            -115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            11,
+            112.2047,
+            -115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            12,
+            112.2047,
+            -89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            13,
+            112.2047,
+            -63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            14,
+            112.2047,
+            -38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            15,
+            112.2047,
+            -12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            16,
+            112.2047,
+            12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            17,
+            112.2047,
+            38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            18,
+            112.2047,
+            63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            19,
+            112.2047,
+            89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            20,
+            112.2047,
+            115.1575,
+            57.0866,
+            15.748
+          ]
+        ],
+        "outline": [
+          -156.496,
+          -136.811,
+          156.496,
+          136.811
+        ]
+      },
+      "value": "CH32X033F8P6",
+      "pins": {
+        "1": "SPI_MISO",
+        "2": "SPI_MOSI",
+        "3": "NC",
+        "4": "RST1_N",
+        "5": "HID_DM",
+        "6": "HID_DP",
+        "7": "GND",
+        "8": "DIO1",
+        "9": "3V3",
+        "10": "NC",
+        "11": "NC",
+        "12": "NC",
+        "13": "NC",
+        "14": "NC",
+        "15": "NC",
+        "16": "NC",
+        "17": "NC",
+        "18": "DCK1",
+        "19": "SPI_NSS",
+        "20": "SPI_SCK"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "U2",
+      "symbol": {
+        "name": "U2 CH32X033F8P6",
+        "designator": "U",
+        "pitch": 12,
+        "pins": [
+          "1:PA6:P",
+          "2:PA7:P",
+          "3:PB1:P",
+          "4:PB7/RST:P",
+          "5:PC16/DM:P",
+          "6:PC17/DP:P",
+          "7:GND:P",
+          "8:PC18/DIO:P",
+          "9:VDD:P",
+          "10:PA9:P",
+          "11:PA11:P",
+          "12:PA10:P",
+          "13:PC3:P",
+          "14:PA0:P",
+          "15:PA1:P",
+          "16:PA2:P",
+          "17:PA3:P",
+          "18:PC19/DCK:P",
+          "19:PA4:P",
+          "20:PA5:P"
+        ]
+      },
+      "footprint": {
+        "name": "TSSOP20_065_REVIEW",
+        "designator": "U",
+        "pads": [
+          [
+            1,
+            -112.2047,
+            115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            2,
+            -112.2047,
+            89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            3,
+            -112.2047,
+            63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            4,
+            -112.2047,
+            38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            5,
+            -112.2047,
+            12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            6,
+            -112.2047,
+            -12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            7,
+            -112.2047,
+            -38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            8,
+            -112.2047,
+            -63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            9,
+            -112.2047,
+            -89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            10,
+            -112.2047,
+            -115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            11,
+            112.2047,
+            -115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            12,
+            112.2047,
+            -89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            13,
+            112.2047,
+            -63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            14,
+            112.2047,
+            -38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            15,
+            112.2047,
+            -12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            16,
+            112.2047,
+            12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            17,
+            112.2047,
+            38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            18,
+            112.2047,
+            63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            19,
+            112.2047,
+            89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            20,
+            112.2047,
+            115.1575,
+            57.0866,
+            15.748
+          ]
+        ],
+        "outline": [
+          -156.496,
+          -136.811,
+          156.496,
+          136.811
+        ]
+      },
+      "value": "CH32X033F8P6",
+      "pins": {
+        "1": "SPI_MISO",
+        "2": "SPI_MOSI",
+        "3": "NC",
+        "4": "RST2_N",
+        "5": "CTRL_DM",
+        "6": "CTRL_DP",
+        "7": "GND",
+        "8": "DIO2",
+        "9": "3V3",
+        "10": "NC",
+        "11": "OLED_SDA",
+        "12": "OLED_SCL",
+        "13": "NC",
+        "14": "SW_SEL",
+        "15": "SW_OE_N",
+        "16": "NC",
+        "17": "NC",
+        "18": "DCK2",
+        "19": "SPI_NSS",
+        "20": "SPI_SCK"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "U3",
+      "symbol": {
+        "name": "U3 RS2227XN",
+        "designator": "U",
+        "pitch": 12,
+        "pins": [
+          "1:V+:P",
+          "2:S:P",
+          "3:D+:P",
+          "4:D-:P",
+          "5:GND:P",
+          "6:HSD1-:P",
+          "7:HSD1+:P",
+          "8:HSD2-:P",
+          "9:HSD2+:P",
+          "10:/OE:P"
+        ]
+      },
+      "footprint": {
+        "name": "MSOP10_050_REVIEW",
+        "designator": "U",
+        "pads": [
+          [
+            1,
+            -80.7087,
+            39.3701,
+            49.2126,
+            11.811
+          ],
+          [
+            2,
+            -80.7087,
+            19.685,
+            49.2126,
+            11.811
+          ],
+          [
+            3,
+            -80.7087,
+            0.0,
+            49.2126,
+            11.811
+          ],
+          [
+            4,
+            -80.7087,
+            -19.685,
+            49.2126,
+            11.811
+          ],
+          [
+            5,
+            -80.7087,
+            -39.3701,
+            49.2126,
+            11.811
+          ],
+          [
+            6,
+            80.7087,
+            -39.3701,
+            49.2126,
+            11.811
+          ],
+          [
+            7,
+            80.7087,
+            -19.685,
+            49.2126,
+            11.811
+          ],
+          [
+            8,
+            80.7087,
+            0.0,
+            49.2126,
+            11.811
+          ],
+          [
+            9,
+            80.7087,
+            19.685,
+            49.2126,
+            11.811
+          ],
+          [
+            10,
+            80.7087,
+            39.3701,
+            49.2126,
+            11.811
+          ]
+        ],
+        "outline": [
+          -121.063,
+          -59.055,
+          121.063,
+          59.055
+        ]
+      },
+      "value": "RS2227XN",
+      "pins": {
+        "1": "3V3",
+        "2": "SW_SEL",
+        "3": "A_DP",
+        "4": "A_DM",
+        "5": "GND",
+        "6": "H1_DM",
+        "7": "H1_DP",
+        "8": "H2_DM",
+        "9": "H2_DP",
+        "10": "SW_OE_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "U4",
+      "symbol": {
+        "name": "U4 TLV75533PDBVR",
+        "designator": "U",
+        "pitch": 12,
+        "pins": [
+          "1:IN:P",
+          "2:GND:P",
+          "3:EN:P",
+          "4:NC:P",
+          "5:OUT:O"
+        ]
+      },
+      "footprint": {
+        "auto": "SOT23-5"
+      },
+      "value": "TLV75533PDBVR",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "GND",
+        "3": "CTRL_5V",
+        "4": "NC",
+        "5": "3V3"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    }
+  ],
+  "board": {
+    "width": 1732.283,
+    "height": 905.512,
+    "layers": 2
+  },
+  "blocks": [
+    {
+      "title": "MCU SPI OLED",
+      "sheet": 1,
+      "parts": [
+        "U1",
+        "U2",
+        "J6",
+        "J7",
+        "J8",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "title": "USB paths",
+      "sheet": 2,
+      "parts": [
+        "J1",
+        "J2",
+        "U3",
+        "J3",
+        "J4",
+        "J5",
+        "C6"
+      ]
+    },
+    {
+      "title": "Power and enable",
+      "sheet": 3,
+      "parts": [
+        "U4",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "R19",
+        "R20"
+      ]
+    },
+    {
+      "title": "WCH-LinkE and reset",
+      "sheet": 4,
+      "parts": [
+        "SW2",
+        "SW4"
+      ]
+    }
+  ],
+  "sch": {
+    "place": {
+      "U1": [
+        180,
+        500,
+        0
+      ],
+      "U2": [
+        440,
+        500,
+        0
+      ],
+      "J6": [
+        700,
+        500,
+        0
+      ],
+      "J7": [
+        960,
+        500,
+        0
+      ],
+      "J8": [
+        1220,
+        500,
+        0
+      ],
+      "C1": [
+        180,
+        320,
+        0
+      ],
+      "C2": [
+        440,
+        320,
+        0
+      ],
+      "C3": [
+        700,
+        320,
+        0
+      ],
+      "C4": [
+        960,
+        320,
+        0
+      ],
+      "C5": [
+        1220,
+        320,
+        0
+      ],
+      "R1": [
+        180,
+        140,
+        0
+      ],
+      "R2": [
+        440,
+        140,
+        0
+      ],
+      "R3": [
+        700,
+        140,
+        0
+      ],
+      "R4": [
+        960,
+        140,
+        0
+      ],
+      "R5": [
+        1220,
+        140,
+        0
+      ],
+      "J1": [
+        180,
+        320,
+        0
+      ],
+      "J2": [
+        440,
+        320,
+        0
+      ],
+      "U3": [
+        700,
+        320,
+        0
+      ],
+      "J3": [
+        960,
+        320,
+        0
+      ],
+      "J4": [
+        1220,
+        320,
+        0
+      ],
+      "J5": [
+        180,
+        140,
+        0
+      ],
+      "C6": [
+        440,
+        140,
+        0
+      ],
+      "U4": [
+        180,
+        320,
+        0
+      ],
+      "C7": [
+        440,
+        320,
+        0
+      ],
+      "C8": [
+        700,
+        320,
+        0
+      ],
+      "C9": [
+        960,
+        320,
+        0
+      ],
+      "C10": [
+        1220,
+        320,
+        0
+      ],
+      "R19": [
+        180,
+        140,
+        0
+      ],
+      "R20": [
+        440,
+        140,
+        0
+      ],
+      "SW2": [
+        180,
+        140,
+        0
+      ],
+      "SW4": [
+        440,
+        140,
+        0
+      ]
+    },
+    "wires": [
+      {
+        "net": "3V3",
+        "points": [
+          [
+            160,
+            320
+          ],
+          [
+            130,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            200,
+            320
+          ],
+          [
+            230,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            420,
+            320
+          ],
+          [
+            390,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            460,
+            320
+          ],
+          [
+            490,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            680,
+            320
+          ],
+          [
+            650,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            720,
+            320
+          ],
+          [
+            750,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            940,
+            320
+          ],
+          [
+            910,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            980,
+            320
+          ],
+          [
+            1010,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            1200,
+            320
+          ],
+          [
+            1170,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1240,
+            320
+          ],
+          [
+            1270,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            420,
+            140
+          ],
+          [
+            390,
+            140
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            460,
+            140
+          ],
+          [
+            490,
+            140
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            420,
+            320
+          ],
+          [
+            390,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            460,
+            320
+          ],
+          [
+            490,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            680,
+            320
+          ],
+          [
+            650,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            720,
+            320
+          ],
+          [
+            750,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            940,
+            320
+          ],
+          [
+            910,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            980,
+            320
+          ],
+          [
+            1010,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            1200,
+            320
+          ],
+          [
+            1170,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1240,
+            320
+          ],
+          [
+            1270,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "CTRL_DM",
+        "points": [
+          [
+            160,
+            302
+          ],
+          [
+            130,
+            302
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "CTRL_DP",
+        "points": [
+          [
+            160,
+            314
+          ],
+          [
+            130,
+            314
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            160,
+            326
+          ],
+          [
+            130,
+            326
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            160,
+            338
+          ],
+          [
+            130,
+            338
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "HID_DM",
+        "points": [
+          [
+            420,
+            302
+          ],
+          [
+            390,
+            302
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "HID_DP",
+        "points": [
+          [
+            420,
+            314
+          ],
+          [
+            390,
+            314
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            420,
+            326
+          ],
+          [
+            390,
+            326
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H1_DM",
+        "points": [
+          [
+            940,
+            302
+          ],
+          [
+            910,
+            302
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H1_DP",
+        "points": [
+          [
+            940,
+            314
+          ],
+          [
+            910,
+            314
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            940,
+            326
+          ],
+          [
+            910,
+            326
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H2_DM",
+        "points": [
+          [
+            1200,
+            302
+          ],
+          [
+            1170,
+            302
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H2_DP",
+        "points": [
+          [
+            1200,
+            314
+          ],
+          [
+            1170,
+            314
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1200,
+            326
+          ],
+          [
+            1170,
+            326
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            160,
+            122
+          ],
+          [
+            130,
+            122
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "A_DM",
+        "points": [
+          [
+            160,
+            134
+          ],
+          [
+            130,
+            134
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "A_DP",
+        "points": [
+          [
+            160,
+            146
+          ],
+          [
+            130,
+            146
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            160,
+            158
+          ],
+          [
+            130,
+            158
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            680,
+            482
+          ],
+          [
+            650,
+            482
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SCL",
+        "points": [
+          [
+            680,
+            494
+          ],
+          [
+            650,
+            494
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SDA",
+        "points": [
+          [
+            680,
+            506
+          ],
+          [
+            650,
+            506
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            680,
+            518
+          ],
+          [
+            650,
+            518
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            905,
+            490
+          ],
+          [
+            875,
+            490
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DIO1",
+        "points": [
+          [
+            905,
+            500
+          ],
+          [
+            875,
+            500
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST1_N",
+        "points": [
+          [
+            905,
+            510
+          ],
+          [
+            875,
+            510
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1015,
+            490
+          ],
+          [
+            1045,
+            490
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DCK1",
+        "points": [
+          [
+            1015,
+            500
+          ],
+          [
+            1045,
+            500
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            1165,
+            490
+          ],
+          [
+            1135,
+            490
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DIO2",
+        "points": [
+          [
+            1165,
+            500
+          ],
+          [
+            1135,
+            500
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST2_N",
+        "points": [
+          [
+            1165,
+            510
+          ],
+          [
+            1135,
+            510
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1275,
+            490
+          ],
+          [
+            1305,
+            490
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DCK2",
+        "points": [
+          [
+            1275,
+            500
+          ],
+          [
+            1305,
+            500
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST1_N",
+        "points": [
+          [
+            200,
+            140
+          ],
+          [
+            230,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            160,
+            140
+          ],
+          [
+            130,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST2_N",
+        "points": [
+          [
+            460,
+            140
+          ],
+          [
+            490,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            420,
+            140
+          ],
+          [
+            390,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SCL",
+        "points": [
+          [
+            720,
+            140
+          ],
+          [
+            750,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            680,
+            140
+          ],
+          [
+            650,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SDA",
+        "points": [
+          [
+            980,
+            140
+          ],
+          [
+            1010,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            940,
+            140
+          ],
+          [
+            910,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_NSS",
+        "points": [
+          [
+            1240,
+            140
+          ],
+          [
+            1270,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            1200,
+            140
+          ],
+          [
+            1170,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SW_OE_N",
+        "points": [
+          [
+            200,
+            140
+          ],
+          [
+            230,
+            140
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            160,
+            140
+          ],
+          [
+            130,
+            140
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            460,
+            140
+          ],
+          [
+            490,
+            140
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "SW_SEL",
+        "points": [
+          [
+            420,
+            140
+          ],
+          [
+            390,
+            140
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "RST1_N",
+        "points": [
+          [
+            160,
+            134
+          ],
+          [
+            130,
+            134
+          ]
+        ],
+        "sheet": 4,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            160,
+            146
+          ],
+          [
+            130,
+            146
+          ]
+        ],
+        "sheet": 4,
+        "label": false
+      },
+      {
+        "net": "RST2_N",
+        "points": [
+          [
+            420,
+            134
+          ],
+          [
+            390,
+            134
+          ]
+        ],
+        "sheet": 4,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            420,
+            146
+          ],
+          [
+            390,
+            146
+          ]
+        ],
+        "sheet": 4,
+        "label": true
+      },
+      {
+        "net": "SPI_MISO",
+        "points": [
+          [
+            110,
+            455
+          ],
+          [
+            80,
+            455
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "HID_DM",
+        "points": [
+          [
+            110,
+            475
+          ],
+          [
+            80,
+            475
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            110,
+            485
+          ],
+          [
+            80,
+            485
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            110,
+            495
+          ],
+          [
+            80,
+            495
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_NSS",
+        "points": [
+          [
+            110,
+            545
+          ],
+          [
+            80,
+            545
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_MOSI",
+        "points": [
+          [
+            250,
+            455
+          ],
+          [
+            280,
+            455
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST1_N",
+        "points": [
+          [
+            250,
+            465
+          ],
+          [
+            280,
+            465
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "HID_DP",
+        "points": [
+          [
+            250,
+            475
+          ],
+          [
+            280,
+            475
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "DIO1",
+        "points": [
+          [
+            250,
+            485
+          ],
+          [
+            280,
+            485
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DCK1",
+        "points": [
+          [
+            250,
+            535
+          ],
+          [
+            280,
+            535
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_SCK",
+        "points": [
+          [
+            250,
+            545
+          ],
+          [
+            280,
+            545
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_MISO",
+        "points": [
+          [
+            370,
+            455
+          ],
+          [
+            340,
+            455
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "CTRL_DM",
+        "points": [
+          [
+            370,
+            475
+          ],
+          [
+            340,
+            475
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            370,
+            485
+          ],
+          [
+            340,
+            485
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            370,
+            495
+          ],
+          [
+            340,
+            495
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SDA",
+        "points": [
+          [
+            370,
+            505
+          ],
+          [
+            340,
+            505
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SW_OE_N",
+        "points": [
+          [
+            370,
+            525
+          ],
+          [
+            340,
+            525
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "SPI_NSS",
+        "points": [
+          [
+            370,
+            545
+          ],
+          [
+            340,
+            545
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_MOSI",
+        "points": [
+          [
+            510,
+            455
+          ],
+          [
+            540,
+            455
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST2_N",
+        "points": [
+          [
+            510,
+            465
+          ],
+          [
+            540,
+            465
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "CTRL_DP",
+        "points": [
+          [
+            510,
+            475
+          ],
+          [
+            540,
+            475
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "DIO2",
+        "points": [
+          [
+            510,
+            485
+          ],
+          [
+            540,
+            485
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SCL",
+        "points": [
+          [
+            510,
+            505
+          ],
+          [
+            540,
+            505
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SW_SEL",
+        "points": [
+          [
+            510,
+            515
+          ],
+          [
+            540,
+            515
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "DCK2",
+        "points": [
+          [
+            510,
+            535
+          ],
+          [
+            540,
+            535
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_SCK",
+        "points": [
+          [
+            510,
+            545
+          ],
+          [
+            540,
+            545
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            645,
+            300
+          ],
+          [
+            615,
+            300
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "A_DP",
+        "points": [
+          [
+            645,
+            310
+          ],
+          [
+            615,
+            310
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            645,
+            320
+          ],
+          [
+            615,
+            320
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H1_DP",
+        "points": [
+          [
+            645,
+            330
+          ],
+          [
+            615,
+            330
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H2_DP",
+        "points": [
+          [
+            645,
+            340
+          ],
+          [
+            615,
+            340
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "SW_SEL",
+        "points": [
+          [
+            755,
+            300
+          ],
+          [
+            785,
+            300
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "A_DM",
+        "points": [
+          [
+            755,
+            310
+          ],
+          [
+            785,
+            310
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H1_DM",
+        "points": [
+          [
+            755,
+            320
+          ],
+          [
+            785,
+            320
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H2_DM",
+        "points": [
+          [
+            755,
+            330
+          ],
+          [
+            785,
+            330
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "SW_OE_N",
+        "points": [
+          [
+            755,
+            340
+          ],
+          [
+            785,
+            340
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            135,
+            310
+          ],
+          [
+            105,
+            310
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            135,
+            320
+          ],
+          [
+            105,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            225,
+            310
+          ],
+          [
+            255,
+            310
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            225,
+            330
+          ],
+          [
+            255,
+            330
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      }
+    ],
+    "ports": [
+      {
+        "net": "3V3",
+        "at": [
+          130,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "GND",
+        "at": [
+          230,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "3V3",
+        "at": [
+          390,
+          140
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "GND",
+        "at": [
+          490,
+          140
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "CTRL_5V",
+        "at": [
+          390,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "GND",
+        "at": [
+          490,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "3V3",
+        "at": [
+          650,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "CTRL_DM",
+        "at": [
+          130,
+          302
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "CTRL_DP",
+        "at": [
+          130,
+          314
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "CTRL_5V",
+        "at": [
+          130,
+          338
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "HID_DM",
+        "at": [
+          390,
+          302
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "HID_DP",
+        "at": [
+          390,
+          314
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "RST1_N",
+        "at": [
+          875,
+          510
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "RST2_N",
+        "at": [
+          1135,
+          510
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          230,
+          140
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          390,
+          140
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "RST1_N",
+        "at": [
+          130,
+          134
+        ],
+        "kind": "BI",
+        "sheet": 4
+      },
+      {
+        "net": "GND",
+        "at": [
+          130,
+          146
+        ],
+        "kind": "BI",
+        "sheet": 4
+      },
+      {
+        "net": "RST2_N",
+        "at": [
+          390,
+          134
+        ],
+        "kind": "BI",
+        "sheet": 4
+      },
+      {
+        "net": "HID_DM",
+        "at": [
+          80,
+          475
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "HID_DP",
+        "at": [
+          280,
+          475
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "CTRL_DM",
+        "at": [
+          340,
+          475
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          340,
+          525
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "CTRL_DP",
+        "at": [
+          540,
+          475
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          540,
+          515
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          785,
+          300
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          785,
+          340
+        ],
+        "kind": "BI",
+        "sheet": 2
+      }
+    ]
+  },
+  "pcb": {
+    "place": {
+      "J1": [
+        78.74,
+        692.085,
+        270
+      ],
+      "J2": [
+        78.74,
+        237.36,
+        270
+      ],
+      "J3": [
+        1653.543,
+        237.36,
+        90
+      ],
+      "J4": [
+        1653.543,
+        692.085,
+        90
+      ],
+      "J5": [
+        1225.608,
+        62.992,
+        0
+      ],
+      "J6": [
+        968.846,
+        842.52,
+        0
+      ],
+      "U1": [
+        421.089,
+        281.807,
+        0
+      ],
+      "U2": [
+        421.089,
+        633.962,
+        0
+      ],
+      "U3": [
+        1318.042,
+        401.471,
+        0
+      ],
+      "J7": [
+        352.619,
+        59.573,
+        0
+      ],
+      "J8": [
+        386.854,
+        845.939,
+        0
+      ],
+      "U4": [
+        838.754,
+        695.504,
+        0
+      ],
+      "C1": [
+        614.944,
+        196.332,
+        90
+      ],
+      "C10": [
+        1088.668,
+        233.941,
+        90
+      ],
+      "C2": [
+        614.944,
+        296.83,
+        90
+      ],
+      "C3": [
+        284.149,
+        467.675,
+        0
+      ],
+      "C4": [
+        421.089,
+        452.756,
+        0
+      ],
+      "C5": [
+        1169.548,
+        848.943,
+        0
+      ],
+      "C6": [
+        1201.643,
+        498.964,
+        0
+      ],
+      "C7": [
+        722.783,
+        702.341,
+        90
+      ],
+      "C8": [
+        951.301,
+        692.085,
+        90
+      ],
+      "C9": [
+        849.452,
+        166.805,
+        90
+      ],
+      "SW2": [
+        621.79,
+        93.763,
+        0
+      ],
+      "SW4": [
+        652.174,
+        717.986,
+        90
+      ],
+      "R1": [
+        181.017,
+        487.982,
+        0
+      ],
+      "R19": [
+        1194.796,
+        554.496,
+        0
+      ],
+      "R2": [
+        200.702,
+        618.525,
+        0
+      ],
+      "R20": [
+        1159.278,
+        357.024,
+        90
+      ],
+      "R3": [
+        978.689,
+        774.14,
+        0
+      ],
+      "R4": [
+        1081.393,
+        774.14,
+        0
+      ],
+      "R5": [
+        635.484,
+        561.542,
+        0
+      ]
+    },
+    "mode": "routed",
+    "tracks": [
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            282.5,
+            242.5
+          ],
+          [
+            355.0,
+            242.5
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            550.0,
+            825.0
+          ],
+          [
+            550.0,
+            785.0
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            550.0,
+            785.0
+          ],
+          [
+            572.5,
+            762.5
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            572.5,
+            762.5
+          ],
+          [
+            572.5,
+            757.5
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            572.5,
+            757.5
+          ],
+          [
+            630.0,
+            700.0
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            507.5,
+            825.0
+          ],
+          [
+            360.0,
+            677.5
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            360.0,
+            677.5
+          ],
+          [
+            335.0,
+            677.5
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            282.5,
+            667.5
+          ],
+          [
+            280.0,
+            667.5
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            280.0,
+            667.5
+          ],
+          [
+            277.5,
+            665.0
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            277.5,
+            665.0
+          ],
+          [
+            275.0,
+            665.0
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            275.0,
+            665.0
+          ],
+          [
+            270.0,
+            660.0
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            270.0,
+            660.0
+          ],
+          [
+            270.0,
+            657.5
+          ]
+        ]
+      },
+      {
+        "net": "RST2_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            270.0,
+            657.5
+          ],
+          [
+            245.0,
+            632.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            600.0,
+            182.5
+          ],
+          [
+            582.5,
+            200.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            582.5,
+            200.0
+          ],
+          [
+            582.5,
+            240.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            582.5,
+            240.0
+          ],
+          [
+            585.0,
+            242.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            585.0,
+            242.5
+          ],
+          [
+            585.0,
+            245.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            585.0,
+            245.0
+          ],
+          [
+            592.5,
+            252.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            592.5,
+            252.5
+          ],
+          [
+            597.5,
+            252.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            597.5,
+            252.5
+          ],
+          [
+            600.0,
+            255.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            600.0,
+            282.5
+          ],
+          [
+            580.0,
+            282.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            580.0,
+            282.5
+          ],
+          [
+            562.5,
+            282.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            562.5,
+            282.5
+          ],
+          [
+            485.0,
+            360.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            485.0,
+            360.0
+          ],
+          [
+            407.5,
+            437.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            380.0,
+            467.5
+          ],
+          [
+            350.0,
+            497.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            350.0,
+            497.5
+          ],
+          [
+            350.0,
+            532.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            350.0,
+            532.5
+          ],
+          [
+            342.5,
+            540.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            342.5,
+            540.0
+          ],
+          [
+            335.0,
+            540.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            282.5,
+            540.0
+          ],
+          [
+            275.0,
+            540.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            275.0,
+            540.0
+          ],
+          [
+            267.5,
+            532.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            267.5,
+            532.5
+          ],
+          [
+            267.5,
+            482.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            242.5,
+            457.5
+          ],
+          [
+            190.0,
+            457.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            190.0,
+            457.5
+          ],
+          [
+            175.0,
+            472.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            175.0,
+            472.5
+          ],
+          [
+            165.0,
+            472.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            157.5,
+            502.5
+          ],
+          [
+            157.5,
+            605.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            457.5,
+            387.5
+          ],
+          [
+            592.5,
+            522.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            592.5,
+            522.5
+          ],
+          [
+            592.5,
+            547.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            185.0,
+            632.5
+          ],
+          [
+            225.0,
+            672.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            225.0,
+            672.5
+          ],
+          [
+            225.0,
+            825.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            485.0,
+            360.0
+          ],
+          [
+            380.0,
+            255.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            380.0,
+            255.0
+          ],
+          [
+            380.0,
+            235.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            380.0,
+            235.0
+          ],
+          [
+            377.5,
+            232.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            377.5,
+            232.5
+          ],
+          [
+            377.5,
+            230.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            377.5,
+            230.0
+          ],
+          [
+            342.5,
+            195.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            342.5,
+            195.0
+          ],
+          [
+            335.0,
+            195.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            282.5,
+            187.5
+          ],
+          [
+            275.0,
+            187.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            275.0,
+            187.5
+          ],
+          [
+            232.5,
+            145.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            232.5,
+            145.0
+          ],
+          [
+            232.5,
+            80.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            620.0,
+            577.5
+          ],
+          [
+            677.5,
+            635.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            677.5,
+            635.0
+          ],
+          [
+            820.0,
+            635.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            820.0,
+            635.0
+          ],
+          [
+            822.5,
+            637.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            822.5,
+            637.5
+          ],
+          [
+            825.0,
+            637.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            825.0,
+            637.5
+          ],
+          [
+            827.5,
+            640.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            827.5,
+            640.0
+          ],
+          [
+            827.5,
+            642.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            827.5,
+            642.5
+          ],
+          [
+            830.0,
+            645.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            830.0,
+            645.0
+          ],
+          [
+            830.0,
+            692.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            830.0,
+            692.5
+          ],
+          [
+            862.5,
+            725.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            905.0,
+            740.0
+          ],
+          [
+            925.0,
+            760.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            925.0,
+            760.0
+          ],
+          [
+            935.0,
+            760.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            935.0,
+            790.0
+          ],
+          [
+            935.0,
+            822.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            905.0,
+            725.0
+          ],
+          [
+            920.0,
+            710.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            920.0,
+            710.0
+          ],
+          [
+            920.0,
+            700.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            920.0,
+            700.0
+          ],
+          [
+            922.5,
+            697.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            922.5,
+            697.5
+          ],
+          [
+            922.5,
+            695.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            922.5,
+            695.0
+          ],
+          [
+            935.0,
+            682.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            935.0,
+            682.5
+          ],
+          [
+            935.0,
+            677.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            962.5,
+            790.0
+          ],
+          [
+            977.5,
+            805.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            977.5,
+            805.0
+          ],
+          [
+            1027.5,
+            805.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1027.5,
+            805.0
+          ],
+          [
+            1030.0,
+            802.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1030.0,
+            802.5
+          ],
+          [
+            1032.5,
+            802.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1032.5,
+            802.5
+          ],
+          [
+            1035.0,
+            800.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1035.0,
+            800.0
+          ],
+          [
+            1035.0,
+            797.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1035.0,
+            797.5
+          ],
+          [
+            1037.5,
+            795.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1037.5,
+            795.0
+          ],
+          [
+            1037.5,
+            790.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1065.0,
+            790.0
+          ],
+          [
+            1080.0,
+            805.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1080.0,
+            805.0
+          ],
+          [
+            1097.5,
+            805.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1097.5,
+            805.0
+          ],
+          [
+            1100.0,
+            807.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1100.0,
+            807.5
+          ],
+          [
+            1105.0,
+            807.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1105.0,
+            807.5
+          ],
+          [
+            1110.0,
+            812.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1110.0,
+            812.5
+          ],
+          [
+            1110.0,
+            815.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1110.0,
+            815.0
+          ],
+          [
+            1127.5,
+            832.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            967.5,
+            650.0
+          ],
+          [
+            1047.5,
+            570.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1047.5,
+            570.0
+          ],
+          [
+            1152.5,
+            570.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1160.0,
+            540.0
+          ],
+          [
+            1160.0,
+            515.0
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1187.5,
+            482.5
+          ],
+          [
+            1187.5,
+            472.5
+          ]
+        ]
+      },
+      {
+        "net": "3V3",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1187.5,
+            472.5
+          ],
+          [
+            1215.0,
+            445.0
+          ]
+        ]
+      },
+      {
+        "net": "H1_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1632.5,
+            292.5
+          ],
+          [
+            1515.0,
+            292.5
+          ]
+        ]
+      },
+      {
+        "net": "H1_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1515.0,
+            292.5
+          ],
+          [
+            1427.5,
+            380.0
+          ]
+        ]
+      },
+      {
+        "net": "H1_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1427.5,
+            380.0
+          ],
+          [
+            1420.0,
+            380.0
+          ]
+        ]
+      },
+      {
+        "net": "H1_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1632.5,
+            222.5
+          ],
+          [
+            1555.0,
+            222.5
+          ]
+        ]
+      },
+      {
+        "net": "H1_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1555.0,
+            222.5
+          ],
+          [
+            1420.0,
+            357.5
+          ]
+        ]
+      },
+      {
+        "net": "H2_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1632.5,
+            707.5
+          ],
+          [
+            1435.0,
+            510.0
+          ]
+        ]
+      },
+      {
+        "net": "H2_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1435.0,
+            510.0
+          ],
+          [
+            1435.0,
+            430.0
+          ]
+        ]
+      },
+      {
+        "net": "H2_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1435.0,
+            430.0
+          ],
+          [
+            1430.0,
+            425.0
+          ]
+        ]
+      },
+      {
+        "net": "H2_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1430.0,
+            425.0
+          ],
+          [
+            1427.5,
+            425.0
+          ]
+        ]
+      },
+      {
+        "net": "H2_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1427.5,
+            425.0
+          ],
+          [
+            1425.0,
+            422.5
+          ]
+        ]
+      },
+      {
+        "net": "H2_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1425.0,
+            422.5
+          ],
+          [
+            1420.0,
+            422.5
+          ]
+        ]
+      },
+      {
+        "net": "H2_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1632.5,
+            637.5
+          ],
+          [
+            1450.0,
+            455.0
+          ]
+        ]
+      },
+      {
+        "net": "H2_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1450.0,
+            455.0
+          ],
+          [
+            1450.0,
+            425.0
+          ]
+        ]
+      },
+      {
+        "net": "H2_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1450.0,
+            425.0
+          ],
+          [
+            1430.0,
+            405.0
+          ]
+        ]
+      },
+      {
+        "net": "H2_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1430.0,
+            405.0
+          ],
+          [
+            1427.5,
+            405.0
+          ]
+        ]
+      },
+      {
+        "net": "H2_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1427.5,
+            405.0
+          ],
+          [
+            1425.0,
+            402.5
+          ]
+        ]
+      },
+      {
+        "net": "H2_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1425.0,
+            402.5
+          ],
+          [
+            1420.0,
+            402.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_DP",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            100.0,
+            637.5
+          ],
+          [
+            155.0,
+            582.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_DP",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            155.0,
+            582.5
+          ],
+          [
+            182.5,
+            582.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            182.5,
+            582.5
+          ],
+          [
+            190.0,
+            590.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            190.0,
+            590.0
+          ],
+          [
+            250.0,
+            590.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            250.0,
+            590.0
+          ],
+          [
+            275.0,
+            615.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            275.0,
+            615.0
+          ],
+          [
+            282.5,
+            615.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_DM",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            100.0,
+            707.5
+          ],
+          [
+            160.0,
+            647.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_DM",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            160.0,
+            647.5
+          ],
+          [
+            345.0,
+            647.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            345.0,
+            647.5
+          ],
+          [
+            335.0,
+            647.5
+          ]
+        ]
+      },
+      {
+        "net": "A_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1272.5,
+            82.5
+          ],
+          [
+            1272.5,
+            392.5
+          ]
+        ]
+      },
+      {
+        "net": "A_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1272.5,
+            392.5
+          ],
+          [
+            1265.0,
+            400.0
+          ]
+        ]
+      },
+      {
+        "net": "A_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1265.0,
+            400.0
+          ],
+          [
+            1260.0,
+            400.0
+          ]
+        ]
+      },
+      {
+        "net": "A_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1200.0,
+            82.5
+          ],
+          [
+            1200.0,
+            370.0
+          ]
+        ]
+      },
+      {
+        "net": "A_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1200.0,
+            370.0
+          ],
+          [
+            1202.5,
+            372.5
+          ]
+        ]
+      },
+      {
+        "net": "A_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1202.5,
+            372.5
+          ],
+          [
+            1202.5,
+            375.0
+          ]
+        ]
+      },
+      {
+        "net": "A_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1202.5,
+            375.0
+          ],
+          [
+            1205.0,
+            377.5
+          ]
+        ]
+      },
+      {
+        "net": "A_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1205.0,
+            377.5
+          ],
+          [
+            1207.5,
+            377.5
+          ]
+        ]
+      },
+      {
+        "net": "A_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1207.5,
+            377.5
+          ],
+          [
+            1210.0,
+            380.0
+          ]
+        ]
+      },
+      {
+        "net": "A_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1210.0,
+            380.0
+          ],
+          [
+            1215.0,
+            380.0
+          ]
+        ]
+      },
+      {
+        "net": "HID_DM",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            100.0,
+            290.0
+          ],
+          [
+            282.5,
+            290.0
+          ]
+        ]
+      },
+      {
+        "net": "HID_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            100.0,
+            222.5
+          ],
+          [
+            235.0,
+            222.5
+          ]
+        ]
+      },
+      {
+        "net": "HID_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            235.0,
+            222.5
+          ],
+          [
+            275.0,
+            262.5
+          ]
+        ]
+      },
+      {
+        "net": "HID_DP",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            275.0,
+            262.5
+          ],
+          [
+            282.5,
+            262.5
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            995.0,
+            822.5
+          ],
+          [
+            995.0,
+            780.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            995.0,
+            780.0
+          ],
+          [
+            850.0,
+            635.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            850.0,
+            635.0
+          ],
+          [
+            642.5,
+            635.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            642.5,
+            635.0
+          ],
+          [
+            597.5,
+            590.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            597.5,
+            590.0
+          ],
+          [
+            585.0,
+            590.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            585.0,
+            590.0
+          ],
+          [
+            580.0,
+            585.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            580.0,
+            585.0
+          ],
+          [
+            580.0,
+            582.5
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            580.0,
+            582.5
+          ],
+          [
+            577.5,
+            580.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            577.5,
+            580.0
+          ],
+          [
+            577.5,
+            562.5
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            577.5,
+            562.5
+          ],
+          [
+            565.0,
+            550.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SCL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            565.0,
+            550.0
+          ],
+          [
+            560.0,
+            550.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SDA",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            1095.0,
+            822.5
+          ],
+          [
+            1095.0,
+            817.5
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SDA",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            1095.0,
+            817.5
+          ],
+          [
+            1122.5,
+            790.0
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SDA",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            1055.0,
+            822.5
+          ],
+          [
+            1055.0,
+            807.5
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SDA",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            1055.0,
+            807.5
+          ],
+          [
+            765.0,
+            517.5
+          ]
+        ]
+      },
+      {
+        "net": "OLED_SDA",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            765.0,
+            517.5
+          ],
+          [
+            552.5,
+            517.5
+          ]
+        ]
+      },
+      {
+        "net": "DCK2",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            475.0,
+            825.0
+          ],
+          [
+            477.5,
+            822.5
+          ]
+        ]
+      },
+      {
+        "net": "DCK2",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            477.5,
+            822.5
+          ],
+          [
+            477.5,
+            792.5
+          ]
+        ]
+      },
+      {
+        "net": "DCK2",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            477.5,
+            792.5
+          ],
+          [
+            492.5,
+            777.5
+          ]
+        ]
+      },
+      {
+        "net": "DCK2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            492.5,
+            777.5
+          ],
+          [
+            492.5,
+            712.5
+          ]
+        ]
+      },
+      {
+        "net": "DCK2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            492.5,
+            712.5
+          ],
+          [
+            500.0,
+            705.0
+          ]
+        ]
+      },
+      {
+        "net": "DCK2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            500.0,
+            705.0
+          ],
+          [
+            505.0,
+            705.0
+          ]
+        ]
+      },
+      {
+        "net": "DCK2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            505.0,
+            705.0
+          ],
+          [
+            507.5,
+            702.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1175.0,
+            340.0
+          ],
+          [
+            1175.0,
+            350.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            1175.0,
+            350.0
+          ],
+          [
+            1175.0,
+            395.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            1175.0,
+            395.0
+          ],
+          [
+            1192.5,
+            412.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1192.5,
+            412.5
+          ],
+          [
+            1202.5,
+            412.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1202.5,
+            412.5
+          ],
+          [
+            1210.0,
+            420.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1210.0,
+            420.0
+          ],
+          [
+            1215.0,
+            420.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1145.0,
+            340.0
+          ],
+          [
+            1060.0,
+            425.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1060.0,
+            425.0
+          ],
+          [
+            850.0,
+            425.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            850.0,
+            425.0
+          ],
+          [
+            685.0,
+            590.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            685.0,
+            590.0
+          ],
+          [
+            682.5,
+            590.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            682.5,
+            590.0
+          ],
+          [
+            675.0,
+            597.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            675.0,
+            597.5
+          ],
+          [
+            602.5,
+            597.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            602.5,
+            597.5
+          ],
+          [
+            587.5,
+            612.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            587.5,
+            612.5
+          ],
+          [
+            575.0,
+            600.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_SEL",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            575.0,
+            600.0
+          ],
+          [
+            560.0,
+            600.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            335.0,
+            402.5
+          ],
+          [
+            335.0,
+            442.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            335.0,
+            442.5
+          ],
+          [
+            340.0,
+            447.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            340.0,
+            447.5
+          ],
+          [
+            340.0,
+            457.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            340.0,
+            457.5
+          ],
+          [
+            347.5,
+            465.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            347.5,
+            465.0
+          ],
+          [
+            347.5,
+            617.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            347.5,
+            617.5
+          ],
+          [
+            367.5,
+            637.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            367.5,
+            637.5
+          ],
+          [
+            367.5,
+            657.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            367.5,
+            657.5
+          ],
+          [
+            357.5,
+            667.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            357.5,
+            667.5
+          ],
+          [
+            357.5,
+            707.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            357.5,
+            707.5
+          ],
+          [
+            350.0,
+            715.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            350.0,
+            715.0
+          ],
+          [
+            350.0,
+            732.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            350.0,
+            732.5
+          ],
+          [
+            347.5,
+            735.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            347.5,
+            735.0
+          ],
+          [
+            347.5,
+            737.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            347.5,
+            737.5
+          ],
+          [
+            342.5,
+            742.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MISO",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            342.5,
+            742.5
+          ],
+          [
+            335.0,
+            742.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            335.0,
+            377.5
+          ],
+          [
+            342.5,
+            377.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            342.5,
+            377.5
+          ],
+          [
+            347.5,
+            382.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            347.5,
+            382.5
+          ],
+          [
+            347.5,
+            385.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            347.5,
+            385.0
+          ],
+          [
+            350.0,
+            387.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            350.0,
+            387.5
+          ],
+          [
+            350.0,
+            427.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            350.0,
+            427.5
+          ],
+          [
+            357.5,
+            435.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            357.5,
+            435.0
+          ],
+          [
+            357.5,
+            442.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            357.5,
+            442.5
+          ],
+          [
+            370.0,
+            455.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            370.0,
+            455.0
+          ],
+          [
+            370.0,
+            620.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            370.0,
+            620.0
+          ],
+          [
+            382.5,
+            632.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            382.5,
+            632.5
+          ],
+          [
+            382.5,
+            662.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            382.5,
+            662.5
+          ],
+          [
+            380.0,
+            665.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            380.0,
+            665.0
+          ],
+          [
+            380.0,
+            717.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            380.0,
+            717.5
+          ],
+          [
+            367.5,
+            730.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            367.5,
+            730.0
+          ],
+          [
+            347.5,
+            730.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            347.5,
+            730.0
+          ],
+          [
+            342.5,
+            725.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            342.5,
+            725.0
+          ],
+          [
+            270.0,
+            725.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_MOSI",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            270.0,
+            725.0
+          ],
+          [
+            282.5,
+            725.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_SCK",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            530.0,
+            402.5
+          ],
+          [
+            530.0,
+            425.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_SCK",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            530.0,
+            425.0
+          ],
+          [
+            530.0,
+            750.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            652.5,
+            575.0
+          ],
+          [
+            650.0,
+            577.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            650.0,
+            577.5
+          ],
+          [
+            590.0,
+            577.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            590.0,
+            577.5
+          ],
+          [
+            565.0,
+            602.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            565.0,
+            602.5
+          ],
+          [
+            565.0,
+            622.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            565.0,
+            622.5
+          ],
+          [
+            580.0,
+            637.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            580.0,
+            637.5
+          ],
+          [
+            580.0,
+            660.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            580.0,
+            660.0
+          ],
+          [
+            572.5,
+            667.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            572.5,
+            667.5
+          ],
+          [
+            572.5,
+            710.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            572.5,
+            710.0
+          ],
+          [
+            565.0,
+            717.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            565.0,
+            717.5
+          ],
+          [
+            560.0,
+            717.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            652.5,
+            547.5
+          ],
+          [
+            572.5,
+            467.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            572.5,
+            467.5
+          ],
+          [
+            572.5,
+            382.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            572.5,
+            382.5
+          ],
+          [
+            570.0,
+            380.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            570.0,
+            380.0
+          ],
+          [
+            567.5,
+            380.0
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            567.5,
+            380.0
+          ],
+          [
+            565.0,
+            377.5
+          ]
+        ]
+      },
+      {
+        "net": "SPI_NSS",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            565.0,
+            377.5
+          ],
+          [
+            560.0,
+            377.5
+          ]
+        ]
+      },
+      {
+        "net": "DCK1",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            445.0,
+            80.0
+          ],
+          [
+            445.0,
+            285.0
+          ]
+        ]
+      },
+      {
+        "net": "DCK1",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            445.0,
+            285.0
+          ],
+          [
+            497.5,
+            337.5
+          ]
+        ]
+      },
+      {
+        "net": "DCK1",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            497.5,
+            337.5
+          ],
+          [
+            500.0,
+            337.5
+          ]
+        ]
+      },
+      {
+        "net": "DCK1",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            500.0,
+            337.5
+          ],
+          [
+            502.5,
+            340.0
+          ]
+        ]
+      },
+      {
+        "net": "DCK1",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            502.5,
+            340.0
+          ],
+          [
+            507.5,
+            340.0
+          ]
+        ]
+      },
+      {
+        "net": "DIO1",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            332.5,
+            80.0
+          ],
+          [
+            272.5,
+            140.0
+          ]
+        ]
+      },
+      {
+        "net": "DIO1",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            272.5,
+            140.0
+          ],
+          [
+            272.5,
+            217.5
+          ]
+        ]
+      },
+      {
+        "net": "DIO1",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            272.5,
+            217.5
+          ],
+          [
+            282.5,
+            217.5
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            402.5,
+            825.0
+          ],
+          [
+            402.5,
+            752.5
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            402.5,
+            752.5
+          ],
+          [
+            402.5,
+            687.5
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            402.5,
+            687.5
+          ],
+          [
+            367.5,
+            652.5
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            367.5,
+            652.5
+          ],
+          [
+            367.5,
+            637.5
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            367.5,
+            637.5
+          ],
+          [
+            350.0,
+            620.0
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            350.0,
+            620.0
+          ],
+          [
+            350.0,
+            585.0
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            350.0,
+            585.0
+          ],
+          [
+            342.5,
+            577.5
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            342.5,
+            577.5
+          ],
+          [
+            340.0,
+            577.5
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            340.0,
+            577.5
+          ],
+          [
+            337.5,
+            575.0
+          ]
+        ]
+      },
+      {
+        "net": "DIO2",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            337.5,
+            575.0
+          ],
+          [
+            335.0,
+            575.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1237.5,
+            540.0
+          ],
+          [
+            1332.5,
+            445.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1332.5,
+            445.0
+          ],
+          [
+            1377.5,
+            445.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1210.0,
+            570.0
+          ],
+          [
+            1197.5,
+            570.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1197.5,
+            570.0
+          ],
+          [
+            1185.0,
+            582.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1185.0,
+            582.5
+          ],
+          [
+            1162.5,
+            582.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1162.5,
+            582.5
+          ],
+          [
+            1160.0,
+            585.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1160.0,
+            585.0
+          ],
+          [
+            1157.5,
+            585.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1157.5,
+            585.0
+          ],
+          [
+            1155.0,
+            587.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1155.0,
+            587.5
+          ],
+          [
+            1065.0,
+            587.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            1065.0,
+            587.5
+          ],
+          [
+            1057.5,
+            595.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            1057.5,
+            595.0
+          ],
+          [
+            987.5,
+            595.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            987.5,
+            595.0
+          ],
+          [
+            715.0,
+            595.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            715.0,
+            595.0
+          ],
+          [
+            705.0,
+            605.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            705.0,
+            605.0
+          ],
+          [
+            700.0,
+            605.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            700.0,
+            605.0
+          ],
+          [
+            685.0,
+            620.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            685.0,
+            620.0
+          ],
+          [
+            665.0,
+            620.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            665.0,
+            620.0
+          ],
+          [
+            657.5,
+            612.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            657.5,
+            612.5
+          ],
+          [
+            632.5,
+            612.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            632.5,
+            612.5
+          ],
+          [
+            610.0,
+            635.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            610.0,
+            635.0
+          ],
+          [
+            577.5,
+            635.0
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            577.5,
+            635.0
+          ],
+          [
+            570.0,
+            627.5
+          ]
+        ]
+      },
+      {
+        "net": "SW_OE_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            570.0,
+            627.5
+          ],
+          [
+            560.0,
+            627.5
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            515.0,
+            72.5
+          ],
+          [
+            560.0,
+            72.5
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            475.0,
+            80.0
+          ],
+          [
+            475.0,
+            115.0
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            475.0,
+            115.0
+          ],
+          [
+            467.5,
+            122.5
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            467.5,
+            122.5
+          ],
+          [
+            467.5,
+            187.5
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            467.5,
+            187.5
+          ],
+          [
+            372.5,
+            282.5
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            372.5,
+            282.5
+          ],
+          [
+            340.0,
+            315.0
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            340.0,
+            315.0
+          ],
+          [
+            335.0,
+            315.0
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            282.5,
+            325.0
+          ],
+          [
+            277.5,
+            325.0
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            277.5,
+            325.0
+          ],
+          [
+            270.0,
+            332.5
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            270.0,
+            332.5
+          ],
+          [
+            270.0,
+            335.0
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            270.0,
+            335.0
+          ],
+          [
+            267.5,
+            337.5
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            267.5,
+            337.5
+          ],
+          [
+            267.5,
+            340.0
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            267.5,
+            340.0
+          ],
+          [
+            220.0,
+            387.5
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 1,
+        "width": 6.0,
+        "points": [
+          [
+            220.0,
+            387.5
+          ],
+          [
+            220.0,
+            432.5
+          ]
+        ]
+      },
+      {
+        "net": "RST1_N",
+        "layer": 2,
+        "width": 6.0,
+        "points": [
+          [
+            220.0,
+            432.5
+          ],
+          [
+            220.0,
+            482.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            737.5,
+            662.5
+          ],
+          [
+            772.5,
+            662.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            737.5,
+            687.5
+          ],
+          [
+            745.0,
+            695.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            745.0,
+            695.0
+          ],
+          [
+            772.5,
+            722.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            772.5,
+            722.5
+          ],
+          [
+            772.5,
+            725.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            772.5,
+            740.0
+          ],
+          [
+            770.0,
+            740.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            770.0,
+            740.0
+          ],
+          [
+            750.0,
+            760.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            750.0,
+            760.0
+          ],
+          [
+            747.5,
+            760.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            747.5,
+            760.0
+          ],
+          [
+            745.0,
+            762.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            745.0,
+            762.5
+          ],
+          [
+            717.5,
+            762.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            717.5,
+            762.5
+          ],
+          [
+            685.0,
+            795.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            685.0,
+            795.0
+          ],
+          [
+            682.5,
+            795.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            682.5,
+            795.0
+          ],
+          [
+            680.0,
+            797.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            680.0,
+            797.5
+          ],
+          [
+            607.5,
+            797.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            607.5,
+            797.5
+          ],
+          [
+            570.0,
+            835.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            570.0,
+            835.0
+          ],
+          [
+            505.0,
+            835.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            505.0,
+            835.0
+          ],
+          [
+            490.0,
+            850.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            490.0,
+            850.0
+          ],
+          [
+            487.5,
+            850.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            487.5,
+            850.0
+          ],
+          [
+            485.0,
+            852.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            485.0,
+            852.5
+          ],
+          [
+            465.0,
+            852.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            465.0,
+            852.5
+          ],
+          [
+            462.5,
+            850.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            462.5,
+            850.0
+          ],
+          [
+            460.0,
+            850.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            460.0,
+            850.0
+          ],
+          [
+            450.0,
+            840.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            450.0,
+            840.0
+          ],
+          [
+            450.0,
+            837.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            450.0,
+            837.5
+          ],
+          [
+            447.5,
+            835.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            447.5,
+            835.0
+          ],
+          [
+            447.5,
+            815.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            447.5,
+            815.0
+          ],
+          [
+            450.0,
+            812.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            450.0,
+            812.5
+          ],
+          [
+            450.0,
+            810.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            450.0,
+            810.0
+          ],
+          [
+            457.5,
+            802.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            457.5,
+            802.5
+          ],
+          [
+            457.5,
+            787.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            457.5,
+            787.5
+          ],
+          [
+            460.0,
+            785.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            460.0,
+            785.0
+          ],
+          [
+            460.0,
+            782.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            460.0,
+            782.5
+          ],
+          [
+            465.0,
+            777.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            465.0,
+            777.5
+          ],
+          [
+            465.0,
+            767.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            465.0,
+            767.5
+          ],
+          [
+            467.5,
+            765.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            467.5,
+            765.0
+          ],
+          [
+            467.5,
+            762.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            467.5,
+            762.5
+          ],
+          [
+            502.5,
+            727.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            502.5,
+            727.5
+          ],
+          [
+            502.5,
+            415.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            502.5,
+            415.0
+          ],
+          [
+            505.0,
+            412.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            505.0,
+            412.5
+          ],
+          [
+            505.0,
+            410.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            505.0,
+            410.0
+          ],
+          [
+            515.0,
+            400.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            515.0,
+            400.0
+          ],
+          [
+            517.5,
+            400.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            517.5,
+            400.0
+          ],
+          [
+            520.0,
+            397.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            520.0,
+            397.5
+          ],
+          [
+            540.0,
+            397.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            540.0,
+            397.5
+          ],
+          [
+            580.0,
+            357.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            580.0,
+            357.5
+          ],
+          [
+            637.5,
+            357.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            637.5,
+            357.5
+          ],
+          [
+            815.0,
+            180.0
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            815.0,
+            180.0
+          ],
+          [
+            815.0,
+            172.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            815.0,
+            172.5
+          ],
+          [
+            835.0,
+            152.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            865.0,
+            152.5
+          ],
+          [
+            905.0,
+            192.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            905.0,
+            192.5
+          ],
+          [
+            1072.5,
+            192.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 1,
+        "width": 16.0,
+        "points": [
+          [
+            1100.0,
+            192.5
+          ],
+          [
+            1100.0,
+            82.5
+          ]
+        ]
+      },
+      {
+        "net": "CTRL_5V",
+        "layer": 2,
+        "width": 16.0,
+        "points": [
+          [
+            447.5,
+            815.0
+          ],
+          [
+            100.0,
+            815.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            630.0,
+            237.5
+          ],
+          [
+            635.0,
+            237.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            635.0,
+            237.5
+          ],
+          [
+            645.0,
+            247.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            645.0,
+            247.5
+          ],
+          [
+            645.0,
+            250.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            645.0,
+            250.0
+          ],
+          [
+            647.5,
+            252.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            647.5,
+            252.5
+          ],
+          [
+            647.5,
+            285.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            647.5,
+            285.0
+          ],
+          [
+            645.0,
+            287.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            645.0,
+            287.5
+          ],
+          [
+            645.0,
+            292.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            645.0,
+            292.5
+          ],
+          [
+            630.0,
+            307.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            630.0,
+            307.5
+          ],
+          [
+            630.0,
+            310.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            630.0,
+            210.0
+          ],
+          [
+            647.5,
+            192.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            647.5,
+            192.5
+          ],
+          [
+            647.5,
+            115.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            600.0,
+            330.0
+          ],
+          [
+            595.0,
+            330.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            595.0,
+            330.0
+          ],
+          [
+            592.5,
+            332.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            592.5,
+            332.5
+          ],
+          [
+            572.5,
+            332.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            572.5,
+            332.5
+          ],
+          [
+            570.0,
+            335.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            570.0,
+            335.0
+          ],
+          [
+            567.5,
+            335.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            567.5,
+            335.0
+          ],
+          [
+            565.0,
+            337.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            565.0,
+            337.5
+          ],
+          [
+            547.5,
+            337.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            547.5,
+            337.5
+          ],
+          [
+            485.0,
+            400.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            485.0,
+            400.0
+          ],
+          [
+            485.0,
+            402.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            485.0,
+            402.5
+          ],
+          [
+            482.5,
+            405.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            482.5,
+            405.0
+          ],
+          [
+            482.5,
+            407.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            482.5,
+            407.5
+          ],
+          [
+            462.5,
+            427.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            462.5,
+            427.5
+          ],
+          [
+            462.5,
+            437.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            435.0,
+            445.0
+          ],
+          [
+            400.0,
+            410.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            400.0,
+            410.0
+          ],
+          [
+            350.0,
+            410.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            350.0,
+            410.0
+          ],
+          [
+            347.5,
+            412.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            347.5,
+            412.5
+          ],
+          [
+            345.0,
+            412.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            345.0,
+            412.5
+          ],
+          [
+            335.0,
+            422.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            335.0,
+            422.5
+          ],
+          [
+            335.0,
+            425.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            335.0,
+            425.0
+          ],
+          [
+            332.5,
+            427.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            332.5,
+            427.5
+          ],
+          [
+            332.5,
+            435.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            332.5,
+            435.0
+          ],
+          [
+            315.0,
+            452.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            297.5,
+            482.5
+          ],
+          [
+            292.5,
+            487.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            292.5,
+            487.5
+          ],
+          [
+            292.5,
+            490.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            292.5,
+            490.0
+          ],
+          [
+            260.0,
+            522.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            260.0,
+            522.5
+          ],
+          [
+            260.0,
+            560.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            260.0,
+            560.0
+          ],
+          [
+            267.5,
+            567.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            267.5,
+            567.5
+          ],
+          [
+            267.5,
+            582.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            267.5,
+            582.5
+          ],
+          [
+            270.0,
+            585.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            270.0,
+            585.0
+          ],
+          [
+            270.0,
+            587.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            270.0,
+            587.5
+          ],
+          [
+            272.5,
+            590.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            272.5,
+            590.0
+          ],
+          [
+            275.0,
+            590.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            275.0,
+            590.0
+          ],
+          [
+            277.5,
+            592.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            277.5,
+            592.5
+          ],
+          [
+            282.5,
+            592.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            682.5,
+            115.0
+          ],
+          [
+            725.0,
+            157.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            725.0,
+            157.5
+          ],
+          [
+            792.5,
+            157.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            792.5,
+            157.5
+          ],
+          [
+            832.5,
+            197.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            832.5,
+            197.5
+          ],
+          [
+            835.0,
+            197.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            350.0,
+            410.0
+          ],
+          [
+            347.5,
+            407.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            347.5,
+            407.5
+          ],
+          [
+            347.5,
+            275.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            347.5,
+            275.0
+          ],
+          [
+            350.0,
+            272.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            350.0,
+            272.5
+          ],
+          [
+            350.0,
+            270.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            350.0,
+            270.0
+          ],
+          [
+            355.0,
+            265.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            355.0,
+            265.0
+          ],
+          [
+            355.0,
+            242.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            355.0,
+            242.5
+          ],
+          [
+            300.0,
+            187.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            300.0,
+            187.5
+          ],
+          [
+            300.0,
+            80.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            262.5,
+            80.0
+          ],
+          [
+            257.5,
+            85.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            257.5,
+            85.0
+          ],
+          [
+            232.5,
+            110.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            232.5,
+            110.0
+          ],
+          [
+            207.5,
+            110.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            207.5,
+            110.0
+          ],
+          [
+            100.0,
+            110.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            260.0,
+            557.5
+          ],
+          [
+            175.0,
+            557.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            175.0,
+            557.5
+          ],
+          [
+            172.5,
+            560.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            172.5,
+            560.0
+          ],
+          [
+            170.0,
+            560.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            170.0,
+            560.0
+          ],
+          [
+            165.0,
+            565.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            165.0,
+            565.0
+          ],
+          [
+            100.0,
+            565.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            865.0,
+            207.5
+          ],
+          [
+            905.0,
+            247.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            905.0,
+            247.5
+          ],
+          [
+            1072.5,
+            247.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1105.0,
+            275.0
+          ],
+          [
+            1105.0,
+            332.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1105.0,
+            332.5
+          ],
+          [
+            1112.5,
+            340.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1112.5,
+            340.0
+          ],
+          [
+            1145.0,
+            372.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1130.0,
+            357.5
+          ],
+          [
+            1162.5,
+            325.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1162.5,
+            325.0
+          ],
+          [
+            1182.5,
+            325.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1182.5,
+            325.0
+          ],
+          [
+            1185.0,
+            327.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1185.0,
+            327.5
+          ],
+          [
+            1187.5,
+            327.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1187.5,
+            327.5
+          ],
+          [
+            1215.0,
+            355.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1215.0,
+            355.0
+          ],
+          [
+            1222.5,
+            355.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1222.5,
+            355.0
+          ],
+          [
+            1222.5,
+            357.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1167.5,
+            400.0
+          ],
+          [
+            1167.5,
+            420.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1167.5,
+            420.0
+          ],
+          [
+            1170.0,
+            422.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1170.0,
+            422.5
+          ],
+          [
+            1170.0,
+            425.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1170.0,
+            425.0
+          ],
+          [
+            1180.0,
+            435.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1180.0,
+            435.0
+          ],
+          [
+            1180.0,
+            445.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1180.0,
+            445.0
+          ],
+          [
+            1215.0,
+            480.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1215.0,
+            480.0
+          ],
+          [
+            1215.0,
+            482.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            100.0,
+            605.0
+          ],
+          [
+            200.0,
+            705.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            200.0,
+            705.0
+          ],
+          [
+            250.0,
+            755.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            250.0,
+            755.0
+          ],
+          [
+            295.0,
+            800.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            295.0,
+            800.0
+          ],
+          [
+            295.0,
+            825.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1105.0,
+            247.5
+          ],
+          [
+            1177.5,
+            175.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1177.5,
+            175.0
+          ],
+          [
+            1252.5,
+            100.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1252.5,
+            100.0
+          ],
+          [
+            1287.5,
+            100.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1287.5,
+            100.0
+          ],
+          [
+            1305.0,
+            82.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1305.0,
+            82.5
+          ],
+          [
+            1312.5,
+            82.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            337.5,
+            867.5
+          ],
+          [
+            345.0,
+            867.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            345.0,
+            867.5
+          ],
+          [
+            360.0,
+            882.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            360.0,
+            882.5
+          ],
+          [
+            555.0,
+            882.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            555.0,
+            882.5
+          ],
+          [
+            580.0,
+            857.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            580.0,
+            857.5
+          ],
+          [
+            582.5,
+            857.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            582.5,
+            857.5
+          ],
+          [
+            615.0,
+            825.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            615.0,
+            825.0
+          ],
+          [
+            617.5,
+            825.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            617.5,
+            825.0
+          ],
+          [
+            630.0,
+            812.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            630.0,
+            812.5
+          ],
+          [
+            630.0,
+            777.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            672.5,
+            735.0
+          ],
+          [
+            707.5,
+            735.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            720.0,
+            717.5
+          ],
+          [
+            720.0,
+            712.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            720.0,
+            712.5
+          ],
+          [
+            720.0,
+            687.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            720.0,
+            687.5
+          ],
+          [
+            722.5,
+            685.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            722.5,
+            685.0
+          ],
+          [
+            722.5,
+            682.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            722.5,
+            682.5
+          ],
+          [
+            735.0,
+            670.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            735.0,
+            670.0
+          ],
+          [
+            752.5,
+            670.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            752.5,
+            670.0
+          ],
+          [
+            755.0,
+            672.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            755.0,
+            672.5
+          ],
+          [
+            757.5,
+            672.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            757.5,
+            672.5
+          ],
+          [
+            775.0,
+            690.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            775.0,
+            690.0
+          ],
+          [
+            777.5,
+            690.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            805.0,
+            687.5
+          ],
+          [
+            860.0,
+            687.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            860.0,
+            687.5
+          ],
+          [
+            847.5,
+            675.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            847.5,
+            675.0
+          ],
+          [
+            847.5,
+            645.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            847.5,
+            645.0
+          ],
+          [
+            850.0,
+            642.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            850.0,
+            642.5
+          ],
+          [
+            850.0,
+            640.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            850.0,
+            640.0
+          ],
+          [
+            855.0,
+            635.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            855.0,
+            635.0
+          ],
+          [
+            920.0,
+            635.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            920.0,
+            635.0
+          ],
+          [
+            977.5,
+            692.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            977.5,
+            692.5
+          ],
+          [
+            977.5,
+            697.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            977.5,
+            697.5
+          ],
+          [
+            970.0,
+            705.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            970.0,
+            705.0
+          ],
+          [
+            967.5,
+            705.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            815.0,
+            702.5
+          ],
+          [
+            842.5,
+            730.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            842.5,
+            730.0
+          ],
+          [
+            842.5,
+            822.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            967.5,
+            732.5
+          ],
+          [
+            977.5,
+            742.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            977.5,
+            742.5
+          ],
+          [
+            1127.5,
+            742.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1127.5,
+            742.5
+          ],
+          [
+            1130.0,
+            745.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1130.0,
+            745.0
+          ],
+          [
+            1132.5,
+            745.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1132.5,
+            745.0
+          ],
+          [
+            1182.5,
+            795.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1182.5,
+            795.0
+          ],
+          [
+            1182.5,
+            832.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1352.5,
+            82.5
+          ],
+          [
+            1487.5,
+            217.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1487.5,
+            217.5
+          ],
+          [
+            1527.5,
+            217.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10.0,
+        "points": [
+          [
+            1527.5,
+            217.5
+          ],
+          [
+            1632.5,
+            322.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1675.0,
+            365.0
+          ],
+          [
+            1675.0,
+            542.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1675.0,
+            542.5
+          ],
+          [
+            1687.5,
+            555.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1687.5,
+            555.0
+          ],
+          [
+            1687.5,
+            557.5
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1687.5,
+            557.5
+          ],
+          [
+            1690.0,
+            560.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1690.0,
+            560.0
+          ],
+          [
+            1690.0,
+            755.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1690.0,
+            755.0
+          ],
+          [
+            1675.0,
+            770.0
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10.0,
+        "points": [
+          [
+            1675.0,
+            770.0
+          ],
+          [
+            1675.0,
+            777.5
+          ]
+        ]
+      }
+    ],
+    "vias": [
+      {
+        "net": "GND",
+        "at": [
+          355.0,
+          242.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "3V3",
+        "at": [
+          580.0,
+          282.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "3V3",
+        "at": [
+          485.0,
+          360.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "CTRL_DP",
+        "at": [
+          182.5,
+          582.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "CTRL_DM",
+        "at": [
+          345.0,
+          647.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "OLED_SCL",
+        "at": [
+          995.0,
+          780.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "OLED_SCL",
+        "at": [
+          642.5,
+          635.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "OLED_SDA",
+        "at": [
+          1122.5,
+          790.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "OLED_SDA",
+        "at": [
+          552.5,
+          517.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "DCK2",
+        "at": [
+          475.0,
+          825.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "DCK2",
+        "at": [
+          492.5,
+          777.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          1175.0,
+          350.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          1192.5,
+          412.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          675.0,
+          597.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          587.5,
+          612.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SPI_MISO",
+        "at": [
+          347.5,
+          465.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SPI_MISO",
+        "at": [
+          357.5,
+          707.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SPI_MOSI",
+        "at": [
+          357.5,
+          435.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SPI_MOSI",
+        "at": [
+          270.0,
+          725.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SPI_SCK",
+        "at": [
+          530.0,
+          425.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SPI_SCK",
+        "at": [
+          530.0,
+          750.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SPI_NSS",
+        "at": [
+          652.5,
+          575.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SPI_NSS",
+        "at": [
+          580.0,
+          660.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "DIO1",
+        "at": [
+          272.5,
+          140.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "DIO1",
+        "at": [
+          272.5,
+          217.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "DIO2",
+        "at": [
+          402.5,
+          752.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "DIO2",
+        "at": [
+          402.5,
+          687.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          1057.5,
+          595.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          987.5,
+          595.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          705.0,
+          605.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          610.0,
+          635.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "RST1_N",
+        "at": [
+          467.5,
+          187.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "RST1_N",
+        "at": [
+          372.5,
+          282.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "RST1_N",
+        "at": [
+          220.0,
+          432.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "RST1_N",
+        "at": [
+          220.0,
+          482.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "CTRL_5V",
+        "at": [
+          745.0,
+          695.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "CTRL_5V",
+        "at": [
+          772.5,
+          725.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "CTRL_5V",
+        "at": [
+          570.0,
+          835.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "CTRL_5V",
+        "at": [
+          580.0,
+          357.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          595.0,
+          330.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          462.5,
+          427.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          435.0,
+          445.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          315.0,
+          452.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          292.5,
+          490.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          260.0,
+          560.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          792.5,
+          157.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          835.0,
+          197.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          300.0,
+          80.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          257.5,
+          85.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          207.5,
+          110.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          1112.5,
+          340.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          1145.0,
+          372.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          1222.5,
+          355.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          1180.0,
+          445.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          1215.0,
+          480.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          200.0,
+          705.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          250.0,
+          755.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          1177.5,
+          175.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          617.5,
+          825.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          720.0,
+          712.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          777.5,
+          690.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          805.0,
+          687.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          860.0,
+          687.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          920.0,
+          635.0
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          977.5,
+          697.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          1527.5,
+          217.5
+        ],
+        "diameter": 24,
+        "drill": 12
+      }
+    ],
+    "rules": {
+      "clearance": 6,
+      "trackWidth": 6,
+      "edgeClearance": 12,
+      "minDrill": 12,
+      "minRing": 4
+    }
+  },
+  "expect": {
+    "pairs": [
+      [
+        "H1_DP",
+        "H1_DM"
+      ],
+      [
+        "H2_DP",
+        "H2_DM"
+      ],
+      [
+        "A_DP",
+        "A_DM"
+      ]
+    ]
+  }
+}

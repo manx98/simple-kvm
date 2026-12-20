@@ -1,0 +1,99 @@
+{
+  "name": "Simple-KVM-A1-44x23-2L-TRIAL",
+  "owner_uuid": "1d079a8929cd07bf2ae0c42f41d4d4f8",
+  "creator_uuid": "1d079a8929cd07bf2ae0c42f41d4d4f8",
+  "created_at": "2026-12-19 22:42:51",
+  "updated_at": "2026-12-19 22:42:51",
+  "modifier_uuid": "1d079a8929cd07bf2ae0c42f41d4d4f8",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "82e8e9ed92e689e6": {
+        "uuid": "82e8e9ed92e689e6",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "624fcfadb71e493b": {
+        "uuid": "624fcfadb71e493b",
+        "name": "Schematic1",
+        "board": "82e8e9ed92e689e6",
+        "source": "",
+        "version": "1797691371401",
+        "updateTime": 1797691371401
+      }
+    },
+    "sheets": {
+      "e53fb3ab914dcaf6": {
+        "uuid": "e53fb3ab914dcaf6",
+        "title": "MCU SPI OLED",
+        "schematic_uuid": "624fcfadb71e493b",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797691371402",
+        "updateTime": 1797691371402
+      },
+      "4888bb707400b19c": {
+        "uuid": "4888bb707400b19c",
+        "title": "USB paths",
+        "schematic_uuid": "624fcfadb71e493b",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797691371406",
+        "updateTime": 1797691371406
+      },
+      "690c1464e7f1638a": {
+        "uuid": "690c1464e7f1638a",
+        "title": "Power and enable",
+        "schematic_uuid": "624fcfadb71e493b",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797691371407",
+        "updateTime": 1797691371407
+      },
+      "150168b8b137a594": {
+        "uuid": "150168b8b137a594",
+        "title": "WCH-LinkE and reset",
+        "schematic_uuid": "624fcfadb71e493b",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797691371408",
+        "updateTime": 1797691371408
+      }
+    },
+    "pcbs": {
+      "c3daabb4698abfdf": {
+        "uuid": "c3daabb4698abfdf",
+        "title": "PCB1",
+        "board": "82e8e9ed92e689e6",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797691371396",
+        "updateTime": 1797691371396
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "1d079a8929cd07bf2ae0c42f41d4d4f8"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

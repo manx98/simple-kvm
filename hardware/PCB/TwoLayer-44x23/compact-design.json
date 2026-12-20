@@ -1,0 +1,3672 @@
+{
+  "name": "Simple-KVM-A1-44x23-2L-Placement",
+  "sheetNames": [
+    "MCU SPI OLED",
+    "USB paths",
+    "Power and enable",
+    "WCH-LinkE and reset"
+  ],
+  "sheets": 4,
+  "parts": [
+    {
+      "id": "C1",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C2",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C3",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C4",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C5",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C6",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C7",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "2.2uF",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C8",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "2.2uF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C9",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "C10",
+      "symbol": "CAP",
+      "footprint": "C0603",
+      "value": "1uF",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J1",
+      "symbol": {
+        "name": "J1 USB-C 2.0 UFP",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "DM:-D:P",
+          "DP:+D:P",
+          "G:GND:P",
+          "V:VBUS:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_C_BREAKOUT_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "V",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DM",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DP",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "G",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-C 2.0 UFP",
+      "pins": {
+        "DM": "CTRL_DM",
+        "DP": "CTRL_DP",
+        "G": "GND",
+        "V": "CTRL_5V"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J2",
+      "symbol": {
+        "name": "J2 USB-C 2.0 UFP",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "DM:-D:P",
+          "DP:+D:P",
+          "G:GND:P",
+          "V:VBUS:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_C_BREAKOUT_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "V",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DM",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DP",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "G",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-C 2.0 UFP",
+      "pins": {
+        "DM": "HID_DM",
+        "DP": "HID_DP",
+        "G": "GND",
+        "V": "NC"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J3",
+      "symbol": {
+        "name": "J3 USB-C 2.0 UFP",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "DM:-D:P",
+          "DP:+D:P",
+          "G:GND:P",
+          "V:VBUS:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_C_BREAKOUT_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "V",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DM",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DP",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "G",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-C 2.0 UFP",
+      "pins": {
+        "DM": "H1_DM",
+        "DP": "H1_DP",
+        "G": "GND",
+        "V": "NC"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J4",
+      "symbol": {
+        "name": "J4 USB-C 2.0 UFP",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "DM:-D:P",
+          "DP:+D:P",
+          "G:GND:P",
+          "V:VBUS:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_C_BREAKOUT_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "V",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DM",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "DP",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "G",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-C 2.0 UFP",
+      "pins": {
+        "DM": "H2_DM",
+        "DP": "H2_DP",
+        "G": "GND",
+        "V": "NC"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J5",
+      "symbol": {
+        "name": "J5 USB-A peripheral",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "1:VBUS:P",
+          "2:D-:P",
+          "3:D+:P",
+          "4:GND:P"
+        ]
+      },
+      "footprint": {
+        "name": "USB_A_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "2",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "3",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "4",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "USB-A peripheral",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "A_DM",
+        "3": "A_DP",
+        "4": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J6",
+      "symbol": {
+        "name": "J6 SSD1306 128x32",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "GND:GND:P",
+          "SCL:SCL:P",
+          "SDA:SDA:P",
+          "VCC:VCC:P"
+        ]
+      },
+      "footprint": {
+        "name": "OLED_WIRE_4",
+        "designator": "J",
+        "pads": [
+          [
+            "GND",
+            -106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "VCC",
+            -35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "SCL",
+            35.4331,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ],
+          [
+            "SDA",
+            106.2992,
+            0,
+            45.2756,
+            45.2756,
+            25.5906
+          ]
+        ],
+        "outline": [
+          -142.717,
+          -36.417,
+          142.717,
+          36.417
+        ]
+      },
+      "value": "SSD1306 128x32",
+      "pins": {
+        "GND": "GND",
+        "SCL": "OLED_SCL",
+        "SDA": "OLED_SDA",
+        "VCC": "3V3"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J7",
+      "symbol": {
+        "name": "J7 WCH debug",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "1:VTREF:P",
+          "2:GND:P",
+          "3:DIO:P",
+          "4:DCK:P",
+          "5:/RST:P"
+        ]
+      },
+      "footprint": {
+        "name": "SDI_TEST_5",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -141.7323,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "2",
+            -70.8661,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "3",
+            0.0,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "4",
+            70.8661,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "5",
+            141.7323,
+            0,
+            45.2756,
+            45.2756
+          ]
+        ],
+        "outline": [
+          -178.15,
+          -36.417,
+          178.15,
+          36.417
+        ]
+      },
+      "value": "WCH debug",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "DIO1",
+        "4": "DCK1",
+        "5": "RST1_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "J8",
+      "symbol": {
+        "name": "J8 WCH debug",
+        "designator": "J",
+        "pitch": 12,
+        "pins": [
+          "1:VTREF:P",
+          "2:GND:P",
+          "3:DIO:P",
+          "4:DCK:P",
+          "5:/RST:P"
+        ]
+      },
+      "footprint": {
+        "name": "SDI_TEST_5",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -141.7323,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "2",
+            -70.8661,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "3",
+            0.0,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "4",
+            70.8661,
+            0,
+            45.2756,
+            45.2756
+          ],
+          [
+            "5",
+            141.7323,
+            0,
+            45.2756,
+            45.2756
+          ]
+        ],
+        "outline": [
+          -178.15,
+          -36.417,
+          178.15,
+          36.417
+        ]
+      },
+      "value": "WCH debug",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "DIO2",
+        "4": "DCK2",
+        "5": "RST2_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R1",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "RST1_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R2",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "RST2_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R3",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "4.7k *",
+      "pins": {
+        "1": "3V3",
+        "2": "OLED_SCL"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R4",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "4.7k *",
+      "pins": {
+        "1": "3V3",
+        "2": "OLED_SDA"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R5",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "SPI_NSS"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R19",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "SW_OE_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "R20",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "value": "10k",
+      "pins": {
+        "1": "SW_SEL",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "SW2",
+      "symbol": {
+        "name": "SW2 RESET1",
+        "designator": "SW",
+        "pitch": 12,
+        "pins": [
+          "1:NO1:P",
+          "2:NO2:P"
+        ]
+      },
+      "footprint": {
+        "name": "REMOTE_SWITCH_2",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -39.3701,
+            0,
+            47.2441,
+            47.2441,
+            27.5591
+          ],
+          [
+            "2",
+            39.3701,
+            0,
+            47.2441,
+            47.2441,
+            27.5591
+          ]
+        ],
+        "outline": [
+          -76.772,
+          -37.402,
+          76.772,
+          37.402
+        ]
+      },
+      "value": "RESET1",
+      "pins": {
+        "1": "RST1_N",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "SW4",
+      "symbol": {
+        "name": "SW4 RESET2",
+        "designator": "SW",
+        "pitch": 12,
+        "pins": [
+          "1:NO1:P",
+          "2:NO2:P"
+        ]
+      },
+      "footprint": {
+        "name": "REMOTE_SWITCH_2",
+        "designator": "J",
+        "pads": [
+          [
+            "1",
+            -39.3701,
+            0,
+            47.2441,
+            47.2441,
+            27.5591
+          ],
+          [
+            "2",
+            39.3701,
+            0,
+            47.2441,
+            47.2441,
+            27.5591
+          ]
+        ],
+        "outline": [
+          -76.772,
+          -37.402,
+          76.772,
+          37.402
+        ]
+      },
+      "value": "RESET2",
+      "pins": {
+        "1": "RST2_N",
+        "2": "GND"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "U1",
+      "symbol": {
+        "name": "U1 CH32X033F8P6",
+        "designator": "U",
+        "pitch": 12,
+        "pins": [
+          "1:PA6:P",
+          "2:PA7:P",
+          "3:PB1:P",
+          "4:PB7/RST:P",
+          "5:PC16/DM:P",
+          "6:PC17/DP:P",
+          "7:GND:P",
+          "8:PC18/DIO:P",
+          "9:VDD:P",
+          "10:PA9:P",
+          "11:PA11:P",
+          "12:PA10:P",
+          "13:PC3:P",
+          "14:PA0:P",
+          "15:PA1:P",
+          "16:PA2:P",
+          "17:PA3:P",
+          "18:PC19/DCK:P",
+          "19:PA4:P",
+          "20:PA5:P"
+        ]
+      },
+      "footprint": {
+        "name": "TSSOP20_065_REVIEW",
+        "designator": "U",
+        "pads": [
+          [
+            1,
+            -112.2047,
+            115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            2,
+            -112.2047,
+            89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            3,
+            -112.2047,
+            63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            4,
+            -112.2047,
+            38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            5,
+            -112.2047,
+            12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            6,
+            -112.2047,
+            -12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            7,
+            -112.2047,
+            -38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            8,
+            -112.2047,
+            -63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            9,
+            -112.2047,
+            -89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            10,
+            -112.2047,
+            -115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            11,
+            112.2047,
+            -115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            12,
+            112.2047,
+            -89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            13,
+            112.2047,
+            -63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            14,
+            112.2047,
+            -38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            15,
+            112.2047,
+            -12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            16,
+            112.2047,
+            12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            17,
+            112.2047,
+            38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            18,
+            112.2047,
+            63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            19,
+            112.2047,
+            89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            20,
+            112.2047,
+            115.1575,
+            57.0866,
+            15.748
+          ]
+        ],
+        "outline": [
+          -156.496,
+          -136.811,
+          156.496,
+          136.811
+        ]
+      },
+      "value": "CH32X033F8P6",
+      "pins": {
+        "1": "SPI_MISO",
+        "2": "SPI_MOSI",
+        "3": "NC",
+        "4": "RST1_N",
+        "5": "HID_DM",
+        "6": "HID_DP",
+        "7": "GND",
+        "8": "DIO1",
+        "9": "3V3",
+        "10": "NC",
+        "11": "NC",
+        "12": "NC",
+        "13": "NC",
+        "14": "NC",
+        "15": "NC",
+        "16": "NC",
+        "17": "NC",
+        "18": "DCK1",
+        "19": "SPI_NSS",
+        "20": "SPI_SCK"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "U2",
+      "symbol": {
+        "name": "U2 CH32X033F8P6",
+        "designator": "U",
+        "pitch": 12,
+        "pins": [
+          "1:PA6:P",
+          "2:PA7:P",
+          "3:PB1:P",
+          "4:PB7/RST:P",
+          "5:PC16/DM:P",
+          "6:PC17/DP:P",
+          "7:GND:P",
+          "8:PC18/DIO:P",
+          "9:VDD:P",
+          "10:PA9:P",
+          "11:PA11:P",
+          "12:PA10:P",
+          "13:PC3:P",
+          "14:PA0:P",
+          "15:PA1:P",
+          "16:PA2:P",
+          "17:PA3:P",
+          "18:PC19/DCK:P",
+          "19:PA4:P",
+          "20:PA5:P"
+        ]
+      },
+      "footprint": {
+        "name": "TSSOP20_065_REVIEW",
+        "designator": "U",
+        "pads": [
+          [
+            1,
+            -112.2047,
+            115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            2,
+            -112.2047,
+            89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            3,
+            -112.2047,
+            63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            4,
+            -112.2047,
+            38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            5,
+            -112.2047,
+            12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            6,
+            -112.2047,
+            -12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            7,
+            -112.2047,
+            -38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            8,
+            -112.2047,
+            -63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            9,
+            -112.2047,
+            -89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            10,
+            -112.2047,
+            -115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            11,
+            112.2047,
+            -115.1575,
+            57.0866,
+            15.748
+          ],
+          [
+            12,
+            112.2047,
+            -89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            13,
+            112.2047,
+            -63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            14,
+            112.2047,
+            -38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            15,
+            112.2047,
+            -12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            16,
+            112.2047,
+            12.7953,
+            57.0866,
+            15.748
+          ],
+          [
+            17,
+            112.2047,
+            38.3858,
+            57.0866,
+            15.748
+          ],
+          [
+            18,
+            112.2047,
+            63.9764,
+            57.0866,
+            15.748
+          ],
+          [
+            19,
+            112.2047,
+            89.5669,
+            57.0866,
+            15.748
+          ],
+          [
+            20,
+            112.2047,
+            115.1575,
+            57.0866,
+            15.748
+          ]
+        ],
+        "outline": [
+          -156.496,
+          -136.811,
+          156.496,
+          136.811
+        ]
+      },
+      "value": "CH32X033F8P6",
+      "pins": {
+        "1": "SPI_MISO",
+        "2": "SPI_MOSI",
+        "3": "NC",
+        "4": "RST2_N",
+        "5": "CTRL_DM",
+        "6": "CTRL_DP",
+        "7": "GND",
+        "8": "DIO2",
+        "9": "3V3",
+        "10": "NC",
+        "11": "OLED_SDA",
+        "12": "OLED_SCL",
+        "13": "NC",
+        "14": "SW_SEL",
+        "15": "SW_OE_N",
+        "16": "NC",
+        "17": "NC",
+        "18": "DCK2",
+        "19": "SPI_NSS",
+        "20": "SPI_SCK"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "U3",
+      "symbol": {
+        "name": "U3 RS2227XN",
+        "designator": "U",
+        "pitch": 12,
+        "pins": [
+          "1:V+:P",
+          "2:S:P",
+          "3:D+:P",
+          "4:D-:P",
+          "5:GND:P",
+          "6:HSD1-:P",
+          "7:HSD1+:P",
+          "8:HSD2-:P",
+          "9:HSD2+:P",
+          "10:/OE:P"
+        ]
+      },
+      "footprint": {
+        "name": "MSOP10_050_REVIEW",
+        "designator": "U",
+        "pads": [
+          [
+            1,
+            -80.7087,
+            39.3701,
+            49.2126,
+            11.811
+          ],
+          [
+            2,
+            -80.7087,
+            19.685,
+            49.2126,
+            11.811
+          ],
+          [
+            3,
+            -80.7087,
+            0.0,
+            49.2126,
+            11.811
+          ],
+          [
+            4,
+            -80.7087,
+            -19.685,
+            49.2126,
+            11.811
+          ],
+          [
+            5,
+            -80.7087,
+            -39.3701,
+            49.2126,
+            11.811
+          ],
+          [
+            6,
+            80.7087,
+            -39.3701,
+            49.2126,
+            11.811
+          ],
+          [
+            7,
+            80.7087,
+            -19.685,
+            49.2126,
+            11.811
+          ],
+          [
+            8,
+            80.7087,
+            0.0,
+            49.2126,
+            11.811
+          ],
+          [
+            9,
+            80.7087,
+            19.685,
+            49.2126,
+            11.811
+          ],
+          [
+            10,
+            80.7087,
+            39.3701,
+            49.2126,
+            11.811
+          ]
+        ],
+        "outline": [
+          -121.063,
+          -59.055,
+          121.063,
+          59.055
+        ]
+      },
+      "value": "RS2227XN",
+      "pins": {
+        "1": "3V3",
+        "2": "SW_SEL",
+        "3": "A_DP",
+        "4": "A_DM",
+        "5": "GND",
+        "6": "H1_DM",
+        "7": "H1_DP",
+        "8": "H2_DM",
+        "9": "H2_DP",
+        "10": "SW_OE_N"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    },
+    {
+      "id": "U4",
+      "symbol": {
+        "name": "U4 TLV75533PDBVR",
+        "designator": "U",
+        "pitch": 12,
+        "pins": [
+          "1:IN:P",
+          "2:GND:P",
+          "3:EN:P",
+          "4:NC:P",
+          "5:OUT:O"
+        ]
+      },
+      "footprint": {
+        "auto": "SOT23-5"
+      },
+      "value": "TLV75533PDBVR",
+      "pins": {
+        "1": "CTRL_5V",
+        "2": "GND",
+        "3": "CTRL_5V",
+        "4": "NC",
+        "5": "3V3"
+      },
+      "pinoutSource": "Simple KVM A1 hardware/schematic/netlist.csv; datasheet references in hardware/schematic/README.md"
+    }
+  ],
+  "board": {
+    "width": 1732.283,
+    "height": 905.512,
+    "layers": 2
+  },
+  "blocks": [
+    {
+      "title": "MCU SPI OLED",
+      "sheet": 1,
+      "parts": [
+        "U1",
+        "U2",
+        "J6",
+        "J7",
+        "J8",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "title": "USB paths",
+      "sheet": 2,
+      "parts": [
+        "J1",
+        "J2",
+        "U3",
+        "J3",
+        "J4",
+        "J5",
+        "C6"
+      ]
+    },
+    {
+      "title": "Power and enable",
+      "sheet": 3,
+      "parts": [
+        "U4",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "R19",
+        "R20"
+      ]
+    },
+    {
+      "title": "WCH-LinkE and reset",
+      "sheet": 4,
+      "parts": [
+        "SW2",
+        "SW4"
+      ]
+    }
+  ],
+  "sch": {
+    "place": {
+      "U1": [
+        180,
+        500,
+        0
+      ],
+      "U2": [
+        440,
+        500,
+        0
+      ],
+      "J6": [
+        700,
+        500,
+        0
+      ],
+      "J7": [
+        960,
+        500,
+        0
+      ],
+      "J8": [
+        1220,
+        500,
+        0
+      ],
+      "C1": [
+        180,
+        320,
+        0
+      ],
+      "C2": [
+        440,
+        320,
+        0
+      ],
+      "C3": [
+        700,
+        320,
+        0
+      ],
+      "C4": [
+        960,
+        320,
+        0
+      ],
+      "C5": [
+        1220,
+        320,
+        0
+      ],
+      "R1": [
+        180,
+        140,
+        0
+      ],
+      "R2": [
+        440,
+        140,
+        0
+      ],
+      "R3": [
+        700,
+        140,
+        0
+      ],
+      "R4": [
+        960,
+        140,
+        0
+      ],
+      "R5": [
+        1220,
+        140,
+        0
+      ],
+      "J1": [
+        180,
+        320,
+        0
+      ],
+      "J2": [
+        440,
+        320,
+        0
+      ],
+      "U3": [
+        700,
+        320,
+        0
+      ],
+      "J3": [
+        960,
+        320,
+        0
+      ],
+      "J4": [
+        1220,
+        320,
+        0
+      ],
+      "J5": [
+        180,
+        140,
+        0
+      ],
+      "C6": [
+        440,
+        140,
+        0
+      ],
+      "U4": [
+        180,
+        320,
+        0
+      ],
+      "C7": [
+        440,
+        320,
+        0
+      ],
+      "C8": [
+        700,
+        320,
+        0
+      ],
+      "C9": [
+        960,
+        320,
+        0
+      ],
+      "C10": [
+        1220,
+        320,
+        0
+      ],
+      "R19": [
+        180,
+        140,
+        0
+      ],
+      "R20": [
+        440,
+        140,
+        0
+      ],
+      "SW2": [
+        180,
+        140,
+        0
+      ],
+      "SW4": [
+        440,
+        140,
+        0
+      ]
+    },
+    "wires": [
+      {
+        "net": "3V3",
+        "points": [
+          [
+            160,
+            320
+          ],
+          [
+            130,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            200,
+            320
+          ],
+          [
+            230,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            420,
+            320
+          ],
+          [
+            390,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            460,
+            320
+          ],
+          [
+            490,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            680,
+            320
+          ],
+          [
+            650,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            720,
+            320
+          ],
+          [
+            750,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            940,
+            320
+          ],
+          [
+            910,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            980,
+            320
+          ],
+          [
+            1010,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            1200,
+            320
+          ],
+          [
+            1170,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1240,
+            320
+          ],
+          [
+            1270,
+            320
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            420,
+            140
+          ],
+          [
+            390,
+            140
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            460,
+            140
+          ],
+          [
+            490,
+            140
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            420,
+            320
+          ],
+          [
+            390,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            460,
+            320
+          ],
+          [
+            490,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            680,
+            320
+          ],
+          [
+            650,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            720,
+            320
+          ],
+          [
+            750,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            940,
+            320
+          ],
+          [
+            910,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            980,
+            320
+          ],
+          [
+            1010,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            1200,
+            320
+          ],
+          [
+            1170,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1240,
+            320
+          ],
+          [
+            1270,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "CTRL_DM",
+        "points": [
+          [
+            160,
+            302
+          ],
+          [
+            130,
+            302
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "CTRL_DP",
+        "points": [
+          [
+            160,
+            314
+          ],
+          [
+            130,
+            314
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            160,
+            326
+          ],
+          [
+            130,
+            326
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            160,
+            338
+          ],
+          [
+            130,
+            338
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "HID_DM",
+        "points": [
+          [
+            420,
+            302
+          ],
+          [
+            390,
+            302
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "HID_DP",
+        "points": [
+          [
+            420,
+            314
+          ],
+          [
+            390,
+            314
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            420,
+            326
+          ],
+          [
+            390,
+            326
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H1_DM",
+        "points": [
+          [
+            940,
+            302
+          ],
+          [
+            910,
+            302
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H1_DP",
+        "points": [
+          [
+            940,
+            314
+          ],
+          [
+            910,
+            314
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            940,
+            326
+          ],
+          [
+            910,
+            326
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H2_DM",
+        "points": [
+          [
+            1200,
+            302
+          ],
+          [
+            1170,
+            302
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H2_DP",
+        "points": [
+          [
+            1200,
+            314
+          ],
+          [
+            1170,
+            314
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1200,
+            326
+          ],
+          [
+            1170,
+            326
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            160,
+            122
+          ],
+          [
+            130,
+            122
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "A_DM",
+        "points": [
+          [
+            160,
+            134
+          ],
+          [
+            130,
+            134
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "A_DP",
+        "points": [
+          [
+            160,
+            146
+          ],
+          [
+            130,
+            146
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            160,
+            158
+          ],
+          [
+            130,
+            158
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            680,
+            482
+          ],
+          [
+            650,
+            482
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SCL",
+        "points": [
+          [
+            680,
+            494
+          ],
+          [
+            650,
+            494
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SDA",
+        "points": [
+          [
+            680,
+            506
+          ],
+          [
+            650,
+            506
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            680,
+            518
+          ],
+          [
+            650,
+            518
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            905,
+            490
+          ],
+          [
+            875,
+            490
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DIO1",
+        "points": [
+          [
+            905,
+            500
+          ],
+          [
+            875,
+            500
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST1_N",
+        "points": [
+          [
+            905,
+            510
+          ],
+          [
+            875,
+            510
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1015,
+            490
+          ],
+          [
+            1045,
+            490
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DCK1",
+        "points": [
+          [
+            1015,
+            500
+          ],
+          [
+            1045,
+            500
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            1165,
+            490
+          ],
+          [
+            1135,
+            490
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DIO2",
+        "points": [
+          [
+            1165,
+            500
+          ],
+          [
+            1135,
+            500
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST2_N",
+        "points": [
+          [
+            1165,
+            510
+          ],
+          [
+            1135,
+            510
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            1275,
+            490
+          ],
+          [
+            1305,
+            490
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DCK2",
+        "points": [
+          [
+            1275,
+            500
+          ],
+          [
+            1305,
+            500
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST1_N",
+        "points": [
+          [
+            200,
+            140
+          ],
+          [
+            230,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            160,
+            140
+          ],
+          [
+            130,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST2_N",
+        "points": [
+          [
+            460,
+            140
+          ],
+          [
+            490,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            420,
+            140
+          ],
+          [
+            390,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SCL",
+        "points": [
+          [
+            720,
+            140
+          ],
+          [
+            750,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            680,
+            140
+          ],
+          [
+            650,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SDA",
+        "points": [
+          [
+            980,
+            140
+          ],
+          [
+            1010,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            940,
+            140
+          ],
+          [
+            910,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_NSS",
+        "points": [
+          [
+            1240,
+            140
+          ],
+          [
+            1270,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            1200,
+            140
+          ],
+          [
+            1170,
+            140
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SW_OE_N",
+        "points": [
+          [
+            200,
+            140
+          ],
+          [
+            230,
+            140
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            160,
+            140
+          ],
+          [
+            130,
+            140
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            460,
+            140
+          ],
+          [
+            490,
+            140
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "SW_SEL",
+        "points": [
+          [
+            420,
+            140
+          ],
+          [
+            390,
+            140
+          ]
+        ],
+        "sheet": 3,
+        "label": false
+      },
+      {
+        "net": "RST1_N",
+        "points": [
+          [
+            160,
+            134
+          ],
+          [
+            130,
+            134
+          ]
+        ],
+        "sheet": 4,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            160,
+            146
+          ],
+          [
+            130,
+            146
+          ]
+        ],
+        "sheet": 4,
+        "label": false
+      },
+      {
+        "net": "RST2_N",
+        "points": [
+          [
+            420,
+            134
+          ],
+          [
+            390,
+            134
+          ]
+        ],
+        "sheet": 4,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            420,
+            146
+          ],
+          [
+            390,
+            146
+          ]
+        ],
+        "sheet": 4,
+        "label": true
+      },
+      {
+        "net": "SPI_MISO",
+        "points": [
+          [
+            110,
+            455
+          ],
+          [
+            80,
+            455
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "HID_DM",
+        "points": [
+          [
+            110,
+            475
+          ],
+          [
+            80,
+            475
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            110,
+            485
+          ],
+          [
+            80,
+            485
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            110,
+            495
+          ],
+          [
+            80,
+            495
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_NSS",
+        "points": [
+          [
+            110,
+            545
+          ],
+          [
+            80,
+            545
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_MOSI",
+        "points": [
+          [
+            250,
+            455
+          ],
+          [
+            280,
+            455
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST1_N",
+        "points": [
+          [
+            250,
+            465
+          ],
+          [
+            280,
+            465
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "HID_DP",
+        "points": [
+          [
+            250,
+            475
+          ],
+          [
+            280,
+            475
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "DIO1",
+        "points": [
+          [
+            250,
+            485
+          ],
+          [
+            280,
+            485
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "DCK1",
+        "points": [
+          [
+            250,
+            535
+          ],
+          [
+            280,
+            535
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_SCK",
+        "points": [
+          [
+            250,
+            545
+          ],
+          [
+            280,
+            545
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_MISO",
+        "points": [
+          [
+            370,
+            455
+          ],
+          [
+            340,
+            455
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "CTRL_DM",
+        "points": [
+          [
+            370,
+            475
+          ],
+          [
+            340,
+            475
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            370,
+            485
+          ],
+          [
+            340,
+            485
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            370,
+            495
+          ],
+          [
+            340,
+            495
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SDA",
+        "points": [
+          [
+            370,
+            505
+          ],
+          [
+            340,
+            505
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SW_OE_N",
+        "points": [
+          [
+            370,
+            525
+          ],
+          [
+            340,
+            525
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "SPI_NSS",
+        "points": [
+          [
+            370,
+            545
+          ],
+          [
+            340,
+            545
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_MOSI",
+        "points": [
+          [
+            510,
+            455
+          ],
+          [
+            540,
+            455
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "RST2_N",
+        "points": [
+          [
+            510,
+            465
+          ],
+          [
+            540,
+            465
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "CTRL_DP",
+        "points": [
+          [
+            510,
+            475
+          ],
+          [
+            540,
+            475
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "DIO2",
+        "points": [
+          [
+            510,
+            485
+          ],
+          [
+            540,
+            485
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "OLED_SCL",
+        "points": [
+          [
+            510,
+            505
+          ],
+          [
+            540,
+            505
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SW_SEL",
+        "points": [
+          [
+            510,
+            515
+          ],
+          [
+            540,
+            515
+          ]
+        ],
+        "sheet": 1,
+        "label": false
+      },
+      {
+        "net": "DCK2",
+        "points": [
+          [
+            510,
+            535
+          ],
+          [
+            540,
+            535
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "SPI_SCK",
+        "points": [
+          [
+            510,
+            545
+          ],
+          [
+            540,
+            545
+          ]
+        ],
+        "sheet": 1,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            645,
+            300
+          ],
+          [
+            615,
+            300
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "A_DP",
+        "points": [
+          [
+            645,
+            310
+          ],
+          [
+            615,
+            310
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            645,
+            320
+          ],
+          [
+            615,
+            320
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H1_DP",
+        "points": [
+          [
+            645,
+            330
+          ],
+          [
+            615,
+            330
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H2_DP",
+        "points": [
+          [
+            645,
+            340
+          ],
+          [
+            615,
+            340
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "SW_SEL",
+        "points": [
+          [
+            755,
+            300
+          ],
+          [
+            785,
+            300
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "A_DM",
+        "points": [
+          [
+            755,
+            310
+          ],
+          [
+            785,
+            310
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H1_DM",
+        "points": [
+          [
+            755,
+            320
+          ],
+          [
+            785,
+            320
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "H2_DM",
+        "points": [
+          [
+            755,
+            330
+          ],
+          [
+            785,
+            330
+          ]
+        ],
+        "sheet": 2,
+        "label": true
+      },
+      {
+        "net": "SW_OE_N",
+        "points": [
+          [
+            755,
+            340
+          ],
+          [
+            785,
+            340
+          ]
+        ],
+        "sheet": 2,
+        "label": false
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            135,
+            310
+          ],
+          [
+            105,
+            310
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "CTRL_5V",
+        "points": [
+          [
+            135,
+            320
+          ],
+          [
+            105,
+            320
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            225,
+            310
+          ],
+          [
+            255,
+            310
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      },
+      {
+        "net": "3V3",
+        "points": [
+          [
+            225,
+            330
+          ],
+          [
+            255,
+            330
+          ]
+        ],
+        "sheet": 3,
+        "label": true
+      }
+    ],
+    "ports": [
+      {
+        "net": "3V3",
+        "at": [
+          130,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "GND",
+        "at": [
+          230,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "3V3",
+        "at": [
+          390,
+          140
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "GND",
+        "at": [
+          490,
+          140
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "CTRL_5V",
+        "at": [
+          390,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "GND",
+        "at": [
+          490,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "3V3",
+        "at": [
+          650,
+          320
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "CTRL_DM",
+        "at": [
+          130,
+          302
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "CTRL_DP",
+        "at": [
+          130,
+          314
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "CTRL_5V",
+        "at": [
+          130,
+          338
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "HID_DM",
+        "at": [
+          390,
+          302
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "HID_DP",
+        "at": [
+          390,
+          314
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "RST1_N",
+        "at": [
+          875,
+          510
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "RST2_N",
+        "at": [
+          1135,
+          510
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          230,
+          140
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          390,
+          140
+        ],
+        "kind": "BI",
+        "sheet": 3
+      },
+      {
+        "net": "RST1_N",
+        "at": [
+          130,
+          134
+        ],
+        "kind": "BI",
+        "sheet": 4
+      },
+      {
+        "net": "GND",
+        "at": [
+          130,
+          146
+        ],
+        "kind": "BI",
+        "sheet": 4
+      },
+      {
+        "net": "RST2_N",
+        "at": [
+          390,
+          134
+        ],
+        "kind": "BI",
+        "sheet": 4
+      },
+      {
+        "net": "HID_DM",
+        "at": [
+          80,
+          475
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "HID_DP",
+        "at": [
+          280,
+          475
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "CTRL_DM",
+        "at": [
+          340,
+          475
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          340,
+          525
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "CTRL_DP",
+        "at": [
+          540,
+          475
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          540,
+          515
+        ],
+        "kind": "BI",
+        "sheet": 1
+      },
+      {
+        "net": "SW_SEL",
+        "at": [
+          785,
+          300
+        ],
+        "kind": "BI",
+        "sheet": 2
+      },
+      {
+        "net": "SW_OE_N",
+        "at": [
+          785,
+          340
+        ],
+        "kind": "BI",
+        "sheet": 2
+      }
+    ]
+  },
+  "pcb": {
+    "place": {
+      "J1": [
+        78.74,
+        692.085,
+        270
+      ],
+      "J2": [
+        78.74,
+        237.36,
+        270
+      ],
+      "J3": [
+        1653.543,
+        237.36,
+        90
+      ],
+      "J4": [
+        1653.543,
+        692.085,
+        90
+      ],
+      "J5": [
+        1225.608,
+        62.992,
+        0
+      ],
+      "J6": [
+        968.846,
+        842.52,
+        0
+      ],
+      "U1": [
+        421.089,
+        281.807,
+        0
+      ],
+      "U2": [
+        421.089,
+        633.962,
+        0
+      ],
+      "U3": [
+        1318.042,
+        401.471,
+        0
+      ],
+      "J7": [
+        352.619,
+        59.573,
+        0
+      ],
+      "J8": [
+        386.854,
+        845.939,
+        0
+      ],
+      "U4": [
+        838.754,
+        695.504,
+        0
+      ],
+      "C1": [
+        614.944,
+        196.332,
+        90
+      ],
+      "C10": [
+        1088.668,
+        233.941,
+        90
+      ],
+      "C2": [
+        614.944,
+        296.83,
+        90
+      ],
+      "C3": [
+        284.149,
+        467.675,
+        0
+      ],
+      "C4": [
+        421.089,
+        452.756,
+        0
+      ],
+      "C5": [
+        1169.548,
+        848.943,
+        0
+      ],
+      "C6": [
+        1201.643,
+        498.964,
+        0
+      ],
+      "C7": [
+        722.783,
+        702.341,
+        90
+      ],
+      "C8": [
+        951.301,
+        692.085,
+        90
+      ],
+      "C9": [
+        849.452,
+        166.805,
+        90
+      ],
+      "SW2": [
+        621.79,
+        93.763,
+        0
+      ],
+      "SW4": [
+        652.174,
+        717.986,
+        90
+      ],
+      "R1": [
+        181.017,
+        487.982,
+        0
+      ],
+      "R19": [
+        1194.796,
+        554.496,
+        0
+      ],
+      "R2": [
+        200.702,
+        618.525,
+        0
+      ],
+      "R20": [
+        1159.278,
+        357.024,
+        90
+      ],
+      "R3": [
+        978.689,
+        774.14,
+        0
+      ],
+      "R4": [
+        1081.393,
+        774.14,
+        0
+      ],
+      "R5": [
+        635.484,
+        561.542,
+        0
+      ]
+    },
+    "mode": "placed-only",
+    "tracks": [],
+    "vias": [],
+    "rules": {
+      "clearance": 6,
+      "trackWidth": 6,
+      "edgeClearance": 12,
+      "minDrill": 12,
+      "minRing": 4
+    }
+  },
+  "expect": {
+    "pairs": [
+      [
+        "H1_DP",
+        "H1_DM"
+      ],
+      [
+        "H2_DP",
+        "H2_DM"
+      ],
+      [
+        "A_DP",
+        "A_DM"
+      ]
+    ]
+  }
+}

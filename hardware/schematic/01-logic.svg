@@ -1,0 +1,452 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 2100 1485" role="img" aria-label="双 MCU、SPI 与显示"><title>双 MCU、SPI 与显示</title>
+<rect x="0" y="0" width="2100" height="1485" rx="0" fill="#fafcfd" stroke="#fafcfd" stroke-width="0"/>
+<line x1="60" y1="34" x2="2040" y2="34" stroke="#132d49" stroke-width="4" />
+<text x="61" y="76" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="21" font-weight="700" fill="#135da4" text-anchor="start">SIMPLE  KVM     /     A1     +     ELECTRICAL</text>
+<text x="61" y="138" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="43" font-weight="700" fill="#132d49" text-anchor="start">双 MCU、SPI 与显示</text>
+<text x="625" y="137" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="23" font-weight="400" fill="#536a7b" text-anchor="start">键鼠输出与控制各走一组 USB 2.0 数据线。</text>
+<text x="2039" y="83" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="36" font-weight="700" fill="#132d49" text-anchor="end">01  /  06</text>
+<text x="2039" y="137" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" fill="#a33c16" text-anchor="end">设计稿 · 未实测 · 禁止直接投板</text>
+<line x1="60" y1="1410" x2="2040" y2="1410" stroke="#132d49" stroke-width="2.4" />
+<text x="60" y="1453" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="20" font-weight="400" fill="#536a7b" text-anchor="start">同名网络跨页相连   /   叉号表示不接   /   芯片为元件顶视；模块、接口、按键及板上焊盘见第 5、6 页。</text>
+<text x="2038" y="1453" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#132d49" text-anchor="end">simple-kvm   /   hardware/schematic   /   A1</text>
+<rect x="60" y="175" width="1980" height="657" rx="7" fill="#ffffff" stroke="#ccdae4" stroke-width="2"/>
+<line x1="82" y1="196" x2="82" y2="219" stroke="#007462" stroke-width="6" />
+<text x="100" y="217" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#132d49" text-anchor="start">01A    共用 3.3 V 逻辑域     /     U1 为从机，U2 为主机</text>
+<g id="U1"><title>U1 CH32X033F8P6</title>
+<rect x="339" y="256" width="432" height="522" rx="5" fill="#f2f7fb" stroke="#132d49" stroke-width="2.7"/>
+<rect x="340" y="257" width="430" height="46" rx="3" fill="#132d49" stroke="#132d49" stroke-width="0"/>
+<text x="354" y="288" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">U1</text>
+<text x="756" y="288" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" fill="#ffffff" text-anchor="end">CH32X033F8P6   /   HID</text>
+<circle cx="367" cy="317" r="5" fill="#a33c16"/>
+<text x="382" y="323" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" font-weight="400" fill="#536a7b" text-anchor="start">顶视 · 1 脚</text>
+<text x="351" y="359" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">1</text>
+<text x="392" y="360" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PA6</text>
+<circle id="U1-1" data-pin="1" data-ref="U1" data-net="SPI_MISO" data-function="PA6" cx="339" cy="353" r="3.5" fill="#135da4"/>
+<line x1="339" y1="353" x2="286" y2="353" stroke="#135da4" stroke-width="2.4" />
+<text x="276" y="360" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">SPI_MISO</text>
+<text x="351" y="403" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">2</text>
+<text x="392" y="404" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PA7</text>
+<circle id="U1-2" data-pin="2" data-ref="U1" data-net="SPI_MOSI" data-function="PA7" cx="339" cy="397" r="3.5" fill="#135da4"/>
+<line x1="339" y1="397" x2="286" y2="397" stroke="#135da4" stroke-width="2.4" />
+<text x="276" y="404" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">SPI_MOSI</text>
+<text x="351" y="447" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">3</text>
+<text x="392" y="448" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PB1</text>
+<circle id="U1-3" data-pin="3" data-ref="U1" data-net="" data-function="PB1" cx="339" cy="441" r="3.5" fill="#536a7b"/>
+<line x1="339" y1="441" x2="318" y2="441" stroke="#536a7b" stroke-width="2.4" />
+<line x1="312" y1="435" x2="324" y2="447" stroke="#536a7b" stroke-width="2.4" />
+<line x1="312" y1="447" x2="324" y2="435" stroke="#536a7b" stroke-width="2.4" />
+<text x="351" y="491" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">4</text>
+<text x="392" y="492" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PB7/RST</text>
+<circle id="U1-4" data-pin="4" data-ref="U1" data-net="RST1_N" data-function="PB7/RST" cx="339" cy="485" r="3.5" fill="#135da4"/>
+<line x1="339" y1="485" x2="286" y2="485" stroke="#135da4" stroke-width="2.4" />
+<text x="276" y="492" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">RST1_N</text>
+<text x="351" y="535" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">5</text>
+<text x="392" y="536" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PC16/D−</text>
+<circle id="U1-5" data-pin="5" data-ref="U1" data-net="HID_DM" data-function="PC16/DM" cx="339" cy="529" r="3.5" fill="#007462"/>
+<line x1="339" y1="529" x2="286" y2="529" stroke="#007462" stroke-width="2.4" />
+<text x="276" y="536" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#007462" text-anchor="end">HID D−</text>
+<text x="351" y="579" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">6</text>
+<text x="392" y="580" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PC17/D+</text>
+<circle id="U1-6" data-pin="6" data-ref="U1" data-net="HID_DP" data-function="PC17/DP" cx="339" cy="573" r="3.5" fill="#007462"/>
+<line x1="339" y1="573" x2="286" y2="573" stroke="#007462" stroke-width="2.4" />
+<text x="276" y="580" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#007462" text-anchor="end">HID D+</text>
+<text x="351" y="623" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">7</text>
+<text x="392" y="624" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">GND</text>
+<circle id="U1-7" data-pin="7" data-ref="U1" data-net="GND" data-function="GND" cx="339" cy="617" r="3.5" fill="#536a7b"/>
+<line x1="339" y1="617" x2="286" y2="617" stroke="#536a7b" stroke-width="2.4" />
+<text x="276" y="624" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#536a7b" text-anchor="end">GND</text>
+<text x="351" y="667" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">8</text>
+<text x="392" y="668" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PC18/DIO</text>
+<circle id="U1-8" data-pin="8" data-ref="U1" data-net="DIO1" data-function="PC18/DIO" cx="339" cy="661" r="3.5" fill="#135da4"/>
+<line x1="339" y1="661" x2="286" y2="661" stroke="#135da4" stroke-width="2.4" />
+<text x="276" y="668" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">DIO1</text>
+<text x="351" y="711" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">9</text>
+<text x="392" y="712" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">VDD</text>
+<circle id="U1-9" data-pin="9" data-ref="U1" data-net="3V3" data-function="VDD" cx="339" cy="705" r="3.5" fill="#a33c16"/>
+<line x1="339" y1="705" x2="286" y2="705" stroke="#a33c16" stroke-width="2.4" />
+<text x="276" y="712" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="351" y="755" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">10</text>
+<text x="392" y="756" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PA9</text>
+<circle id="U1-10" data-pin="10" data-ref="U1" data-net="" data-function="PA9" cx="339" cy="749" r="3.5" fill="#536a7b"/>
+<line x1="339" y1="749" x2="318" y2="749" stroke="#536a7b" stroke-width="2.4" />
+<line x1="312" y1="743" x2="324" y2="755" stroke="#536a7b" stroke-width="2.4" />
+<line x1="312" y1="755" x2="324" y2="743" stroke="#536a7b" stroke-width="2.4" />
+<text x="759" y="359" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">20</text>
+<text x="718" y="360" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA5</text>
+<circle id="U1-20" data-pin="20" data-ref="U1" data-net="SPI_SCK" data-function="PA5" cx="771" cy="353" r="3.5" fill="#135da4"/>
+<line x1="771" y1="353" x2="824" y2="353" stroke="#135da4" stroke-width="2.4" />
+<text x="834" y="360" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">SPI_SCK</text>
+<text x="759" y="403" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">19</text>
+<text x="718" y="404" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA4</text>
+<circle id="U1-19" data-pin="19" data-ref="U1" data-net="SPI_NSS" data-function="PA4" cx="771" cy="397" r="3.5" fill="#135da4"/>
+<line x1="771" y1="397" x2="824" y2="397" stroke="#135da4" stroke-width="2.4" />
+<text x="834" y="404" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">SPI_NSS</text>
+<text x="759" y="447" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">18</text>
+<text x="718" y="448" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PC19/DCK</text>
+<circle id="U1-18" data-pin="18" data-ref="U1" data-net="DCK1" data-function="PC19/DCK" cx="771" cy="441" r="3.5" fill="#135da4"/>
+<line x1="771" y1="441" x2="824" y2="441" stroke="#135da4" stroke-width="2.4" />
+<text x="834" y="448" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">DCK1</text>
+<text x="759" y="491" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">17</text>
+<text x="718" y="492" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA3</text>
+<circle id="U1-17" data-pin="17" data-ref="U1" data-net="" data-function="PA3" cx="771" cy="485" r="3.5" fill="#536a7b"/>
+<line x1="771" y1="485" x2="792" y2="485" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="479" x2="798" y2="491" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="491" x2="798" y2="479" stroke="#536a7b" stroke-width="2.4" />
+<text x="759" y="535" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">16</text>
+<text x="718" y="536" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA2</text>
+<circle id="U1-16" data-pin="16" data-ref="U1" data-net="" data-function="PA2" cx="771" cy="529" r="3.5" fill="#536a7b"/>
+<line x1="771" y1="529" x2="792" y2="529" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="523" x2="798" y2="535" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="535" x2="798" y2="523" stroke="#536a7b" stroke-width="2.4" />
+<text x="759" y="579" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">15</text>
+<text x="718" y="580" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA1</text>
+<circle id="U1-15" data-pin="15" data-ref="U1" data-net="" data-function="PA1" cx="771" cy="573" r="3.5" fill="#536a7b"/>
+<line x1="771" y1="573" x2="792" y2="573" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="567" x2="798" y2="579" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="579" x2="798" y2="567" stroke="#536a7b" stroke-width="2.4" />
+<text x="759" y="623" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">14</text>
+<text x="718" y="624" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA0</text>
+<circle id="U1-14" data-pin="14" data-ref="U1" data-net="" data-function="PA0" cx="771" cy="617" r="3.5" fill="#536a7b"/>
+<line x1="771" y1="617" x2="792" y2="617" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="611" x2="798" y2="623" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="623" x2="798" y2="611" stroke="#536a7b" stroke-width="2.4" />
+<text x="759" y="667" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">13</text>
+<text x="718" y="668" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PC3</text>
+<circle id="U1-13" data-pin="13" data-ref="U1" data-net="" data-function="PC3" cx="771" cy="661" r="3.5" fill="#536a7b"/>
+<line x1="771" y1="661" x2="792" y2="661" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="655" x2="798" y2="667" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="667" x2="798" y2="655" stroke="#536a7b" stroke-width="2.4" />
+<text x="759" y="711" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">12</text>
+<text x="718" y="712" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA10</text>
+<circle id="U1-12" data-pin="12" data-ref="U1" data-net="" data-function="PA10" cx="771" cy="705" r="3.5" fill="#536a7b"/>
+<line x1="771" y1="705" x2="792" y2="705" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="699" x2="798" y2="711" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="711" x2="798" y2="699" stroke="#536a7b" stroke-width="2.4" />
+<text x="759" y="755" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">11</text>
+<text x="718" y="756" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA11</text>
+<circle id="U1-11" data-pin="11" data-ref="U1" data-net="" data-function="PA11" cx="771" cy="749" r="3.5" fill="#536a7b"/>
+<line x1="771" y1="749" x2="792" y2="749" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="743" x2="798" y2="755" stroke="#536a7b" stroke-width="2.4" />
+<line x1="786" y1="755" x2="798" y2="743" stroke="#536a7b" stroke-width="2.4" />
+</g>
+<g id="U2"><title>U2 CH32X033F8P6</title>
+<rect x="1329" y="256" width="432" height="522" rx="5" fill="#f2f7fb" stroke="#132d49" stroke-width="2.7"/>
+<rect x="1330" y="257" width="430" height="46" rx="3" fill="#132d49" stroke="#132d49" stroke-width="0"/>
+<text x="1344" y="288" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">U2</text>
+<text x="1746" y="288" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" fill="#ffffff" text-anchor="end">CH32X033F8P6   /   CTRL</text>
+<circle cx="1357" cy="317" r="5" fill="#a33c16"/>
+<text x="1372" y="323" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="17" font-weight="400" fill="#536a7b" text-anchor="start">顶视 · 1 脚</text>
+<text x="1341" y="359" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">1</text>
+<text x="1382" y="360" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PA6</text>
+<circle id="U2-1" data-pin="1" data-ref="U2" data-net="SPI_MISO" data-function="PA6" cx="1329" cy="353" r="3.5" fill="#135da4"/>
+<line x1="1329" y1="353" x2="1276" y2="353" stroke="#135da4" stroke-width="2.4" />
+<text x="1266" y="360" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">SPI_MISO</text>
+<text x="1341" y="403" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">2</text>
+<text x="1382" y="404" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PA7</text>
+<circle id="U2-2" data-pin="2" data-ref="U2" data-net="SPI_MOSI" data-function="PA7" cx="1329" cy="397" r="3.5" fill="#135da4"/>
+<line x1="1329" y1="397" x2="1276" y2="397" stroke="#135da4" stroke-width="2.4" />
+<text x="1266" y="404" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">SPI_MOSI</text>
+<text x="1341" y="447" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">3</text>
+<text x="1382" y="448" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PB1</text>
+<circle id="U2-3" data-pin="3" data-ref="U2" data-net="" data-function="PB1" cx="1329" cy="441" r="3.5" fill="#536a7b"/>
+<line x1="1329" y1="441" x2="1308" y2="441" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1302" y1="435" x2="1314" y2="447" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1302" y1="447" x2="1314" y2="435" stroke="#536a7b" stroke-width="2.4" />
+<text x="1341" y="491" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">4</text>
+<text x="1382" y="492" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PB7/RST</text>
+<circle id="U2-4" data-pin="4" data-ref="U2" data-net="RST2_N" data-function="PB7/RST" cx="1329" cy="485" r="3.5" fill="#135da4"/>
+<line x1="1329" y1="485" x2="1276" y2="485" stroke="#135da4" stroke-width="2.4" />
+<text x="1266" y="492" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">RST2_N</text>
+<text x="1341" y="535" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">5</text>
+<text x="1382" y="536" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PC16/D−</text>
+<circle id="U2-5" data-pin="5" data-ref="U2" data-net="CTRL_DM" data-function="PC16/DM" cx="1329" cy="529" r="3.5" fill="#007462"/>
+<line x1="1329" y1="529" x2="1276" y2="529" stroke="#007462" stroke-width="2.4" />
+<text x="1266" y="536" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#007462" text-anchor="end">CTRL D−</text>
+<text x="1341" y="579" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">6</text>
+<text x="1382" y="580" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PC17/D+</text>
+<circle id="U2-6" data-pin="6" data-ref="U2" data-net="CTRL_DP" data-function="PC17/DP" cx="1329" cy="573" r="3.5" fill="#007462"/>
+<line x1="1329" y1="573" x2="1276" y2="573" stroke="#007462" stroke-width="2.4" />
+<text x="1266" y="580" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#007462" text-anchor="end">CTRL D+</text>
+<text x="1341" y="623" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">7</text>
+<text x="1382" y="624" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">GND</text>
+<circle id="U2-7" data-pin="7" data-ref="U2" data-net="GND" data-function="GND" cx="1329" cy="617" r="3.5" fill="#536a7b"/>
+<line x1="1329" y1="617" x2="1276" y2="617" stroke="#536a7b" stroke-width="2.4" />
+<text x="1266" y="624" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#536a7b" text-anchor="end">GND</text>
+<text x="1341" y="667" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">8</text>
+<text x="1382" y="668" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PC18/DIO</text>
+<circle id="U2-8" data-pin="8" data-ref="U2" data-net="DIO2" data-function="PC18/DIO" cx="1329" cy="661" r="3.5" fill="#135da4"/>
+<line x1="1329" y1="661" x2="1276" y2="661" stroke="#135da4" stroke-width="2.4" />
+<text x="1266" y="668" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="end">DIO2</text>
+<text x="1341" y="711" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">9</text>
+<text x="1382" y="712" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">VDD</text>
+<circle id="U2-9" data-pin="9" data-ref="U2" data-net="3V3" data-function="VDD" cx="1329" cy="705" r="3.5" fill="#a33c16"/>
+<line x1="1329" y1="705" x2="1276" y2="705" stroke="#a33c16" stroke-width="2.4" />
+<text x="1266" y="712" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="1341" y="755" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="start">10</text>
+<text x="1382" y="756" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="start">PA9</text>
+<circle id="U2-10" data-pin="10" data-ref="U2" data-net="" data-function="PA9" cx="1329" cy="749" r="3.5" fill="#536a7b"/>
+<line x1="1329" y1="749" x2="1308" y2="749" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1302" y1="743" x2="1314" y2="755" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1302" y1="755" x2="1314" y2="743" stroke="#536a7b" stroke-width="2.4" />
+<text x="1749" y="359" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">20</text>
+<text x="1708" y="360" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA5</text>
+<circle id="U2-20" data-pin="20" data-ref="U2" data-net="SPI_SCK" data-function="PA5" cx="1761" cy="353" r="3.5" fill="#135da4"/>
+<line x1="1761" y1="353" x2="1814" y2="353" stroke="#135da4" stroke-width="2.4" />
+<text x="1824" y="360" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">SPI_SCK</text>
+<text x="1749" y="403" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">19</text>
+<text x="1708" y="404" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA4</text>
+<circle id="U2-19" data-pin="19" data-ref="U2" data-net="SPI_NSS" data-function="PA4" cx="1761" cy="397" r="3.5" fill="#135da4"/>
+<line x1="1761" y1="397" x2="1814" y2="397" stroke="#135da4" stroke-width="2.4" />
+<text x="1824" y="404" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">SPI_NSS</text>
+<text x="1749" y="447" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">18</text>
+<text x="1708" y="448" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PC19/DCK</text>
+<circle id="U2-18" data-pin="18" data-ref="U2" data-net="DCK2" data-function="PC19/DCK" cx="1761" cy="441" r="3.5" fill="#135da4"/>
+<line x1="1761" y1="441" x2="1814" y2="441" stroke="#135da4" stroke-width="2.4" />
+<text x="1824" y="448" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">DCK2</text>
+<text x="1749" y="491" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">17</text>
+<text x="1708" y="492" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA3</text>
+<circle id="U2-17" data-pin="17" data-ref="U2" data-net="" data-function="PA3" cx="1761" cy="485" r="3.5" fill="#536a7b"/>
+<line x1="1761" y1="485" x2="1782" y2="485" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1776" y1="479" x2="1788" y2="491" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1776" y1="491" x2="1788" y2="479" stroke="#536a7b" stroke-width="2.4" />
+<text x="1749" y="535" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">16</text>
+<text x="1708" y="536" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA2</text>
+<circle id="U2-16" data-pin="16" data-ref="U2" data-net="" data-function="PA2" cx="1761" cy="529" r="3.5" fill="#536a7b"/>
+<line x1="1761" y1="529" x2="1782" y2="529" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1776" y1="523" x2="1788" y2="535" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1776" y1="535" x2="1788" y2="523" stroke="#536a7b" stroke-width="2.4" />
+<text x="1749" y="579" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">15</text>
+<text x="1708" y="580" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA1</text>
+<circle id="U2-15" data-pin="15" data-ref="U2" data-net="SW_OE_N" data-function="PA1" cx="1761" cy="573" r="3.5" fill="#135da4"/>
+<line x1="1761" y1="573" x2="1814" y2="573" stroke="#135da4" stroke-width="2.4" />
+<text x="1824" y="580" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">SW_OE_N</text>
+<text x="1749" y="623" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">14</text>
+<text x="1708" y="624" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA0</text>
+<circle id="U2-14" data-pin="14" data-ref="U2" data-net="SW_SEL" data-function="PA0" cx="1761" cy="617" r="3.5" fill="#135da4"/>
+<line x1="1761" y1="617" x2="1814" y2="617" stroke="#135da4" stroke-width="2.4" />
+<text x="1824" y="624" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">SW_SEL</text>
+<text x="1749" y="667" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">13</text>
+<text x="1708" y="668" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PC3</text>
+<circle id="U2-13" data-pin="13" data-ref="U2" data-net="" data-function="PC3" cx="1761" cy="661" r="3.5" fill="#536a7b"/>
+<line x1="1761" y1="661" x2="1782" y2="661" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1776" y1="655" x2="1788" y2="667" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1776" y1="667" x2="1788" y2="655" stroke="#536a7b" stroke-width="2.4" />
+<text x="1749" y="711" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">12</text>
+<text x="1708" y="712" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA10</text>
+<circle id="U2-12" data-pin="12" data-ref="U2" data-net="OLED_SCL" data-function="PA10" cx="1761" cy="705" r="3.5" fill="#135da4"/>
+<line x1="1761" y1="705" x2="1814" y2="705" stroke="#135da4" stroke-width="2.4" />
+<text x="1824" y="712" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">OLED_SCL</text>
+<text x="1749" y="755" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">11</text>
+<text x="1708" y="756" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">PA11</text>
+<circle id="U2-11" data-pin="11" data-ref="U2" data-net="OLED_SDA" data-function="PA11" cx="1761" cy="749" r="3.5" fill="#135da4"/>
+<line x1="1761" y1="749" x2="1814" y2="749" stroke="#135da4" stroke-width="2.4" />
+<text x="1824" y="756" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">OLED_SDA</text>
+</g>
+<text x="1050" y="485" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="20" font-weight="700" fill="#536a7b" text-anchor="middle">SPI 同名网直连</text>
+<text x="1050" y="521" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="17" font-weight="400" fill="#536a7b" text-anchor="middle">Mode 0 / MSB first / 12 B</text>
+<text x="1050" y="554" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="15" font-weight="400" fill="#536a7b" text-anchor="middle">NSS 闲置高；MISO 未选中时高阻</text>
+<text x="1050" y="809" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="20" font-weight="400" fill="#536a7b" text-anchor="middle">PA7 与 PB0 共用焊脚 2，不另接 PB0。PB7 复位功能须核对选项字节；调试口仅作电压参考，禁止向 3V3 注电。</text>
+<rect x="60" y="853" width="640" height="523" rx="7" fill="#ffffff" stroke="#ccdae4" stroke-width="2"/>
+<line x1="82" y1="874" x2="82" y2="897" stroke="#007462" stroke-width="6" />
+<text x="100" y="895" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#132d49" text-anchor="start">01B    U1 调试、复位与去耦</text>
+<g id="J7"><title>J7 WCH debug</title>
+<rect x="127" y="920" width="268" height="237" rx="5" fill="#f2f7fb" stroke="#132d49" stroke-width="2.7"/>
+<rect x="128" y="921" width="266" height="46" rx="3" fill="#132d49" stroke="#132d49" stroke-width="0"/>
+<text x="142" y="952" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">J7</text>
+<text x="380" y="952" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" fill="#ffffff" text-anchor="end">WCH-LinkE</text>
+<text x="383" y="999" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">1</text>
+<text x="342" y="1000" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">VTREF</text>
+<circle id="J7-1" data-pin="1" data-ref="J7" data-net="3V3" data-function="VTREF" cx="395" cy="993" r="3.5" fill="#a33c16"/>
+<line x1="395" y1="993" x2="448" y2="993" stroke="#a33c16" stroke-width="2.4" />
+<text x="458" y="1000" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#a33c16" text-anchor="start">3V3</text>
+<text x="383" y="1034" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">2</text>
+<text x="342" y="1035" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">GND</text>
+<circle id="J7-2" data-pin="2" data-ref="J7" data-net="GND" data-function="GND" cx="395" cy="1028" r="3.5" fill="#536a7b"/>
+<line x1="395" y1="1028" x2="448" y2="1028" stroke="#536a7b" stroke-width="2.4" />
+<text x="458" y="1035" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+<text x="383" y="1069" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">3</text>
+<text x="342" y="1070" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">DIO</text>
+<circle id="J7-3" data-pin="3" data-ref="J7" data-net="DIO1" data-function="DIO" cx="395" cy="1063" r="3.5" fill="#135da4"/>
+<line x1="395" y1="1063" x2="448" y2="1063" stroke="#135da4" stroke-width="2.4" />
+<text x="458" y="1070" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">DIO1</text>
+<text x="383" y="1104" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">4</text>
+<text x="342" y="1105" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">DCK</text>
+<circle id="J7-4" data-pin="4" data-ref="J7" data-net="DCK1" data-function="DCK" cx="395" cy="1098" r="3.5" fill="#135da4"/>
+<line x1="395" y1="1098" x2="448" y2="1098" stroke="#135da4" stroke-width="2.4" />
+<text x="458" y="1105" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">DCK1</text>
+<text x="383" y="1139" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">5</text>
+<text x="342" y="1140" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">/RST</text>
+<circle id="J7-5" data-pin="5" data-ref="J7" data-net="RST1_N" data-function="/RST" cx="395" cy="1133" r="3.5" fill="#135da4"/>
+<line x1="395" y1="1133" x2="448" y2="1133" stroke="#135da4" stroke-width="2.4" />
+<text x="458" y="1140" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">RST1_N</text>
+</g>
+<g id="R1"><title>R1 10k</title>
+<line x1="272" y1="1204" x2="331" y2="1204" stroke="#a33c16" stroke-width="2.4" />
+<line x1="403" y1="1204" x2="462" y2="1204" stroke="#135da4" stroke-width="2.4" />
+<rect x="331" y="1196" width="72" height="16" rx="0" fill="#ffffff" stroke="#132d49" stroke-width="2.5"/>
+<circle id="R1-1" data-pin="1" data-ref="R1" data-net="3V3" data-function="R1" cx="331" cy="1204" r="3.5" fill="#a33c16"/>
+<circle id="R1-2" data-pin="2" data-ref="R1" data-net="RST1_N" data-function="R2" cx="403" cy="1204" r="3.5" fill="#135da4"/>
+<text x="367" y="1187" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">R1  10k</text>
+<text x="262" y="1211" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="472" y="1211" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#135da4" text-anchor="start">RST1_N</text>
+</g>
+<g id="C1"><title>C1 100nF</title>
+<line x1="272" y1="1272" x2="360" y2="1272" stroke="#a33c16" stroke-width="2.4" />
+<line x1="374" y1="1272" x2="462" y2="1272" stroke="#536a7b" stroke-width="2.4" />
+<line x1="360" y1="1256" x2="360" y2="1288" stroke="#132d49" stroke-width="4" />
+<line x1="374" y1="1256" x2="374" y2="1288" stroke="#132d49" stroke-width="4" />
+<circle id="C1-1" data-pin="1" data-ref="C1" data-net="3V3" data-function="C1" cx="360" cy="1272" r="3.5" fill="#a33c16"/>
+<circle id="C1-2" data-pin="2" data-ref="C1" data-net="GND" data-function="C2" cx="374" cy="1272" r="3.5" fill="#536a7b"/>
+<text x="367" y="1247" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C1  100nF</text>
+<text x="262" y="1279" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="472" y="1279" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<g id="C2"><title>C2 1µF</title>
+<line x1="272" y1="1340" x2="360" y2="1340" stroke="#a33c16" stroke-width="2.4" />
+<line x1="374" y1="1340" x2="462" y2="1340" stroke="#536a7b" stroke-width="2.4" />
+<line x1="360" y1="1324" x2="360" y2="1356" stroke="#132d49" stroke-width="4" />
+<line x1="374" y1="1324" x2="374" y2="1356" stroke="#132d49" stroke-width="4" />
+<circle id="C2-1" data-pin="1" data-ref="C2" data-net="3V3" data-function="C1" cx="360" cy="1340" r="3.5" fill="#a33c16"/>
+<circle id="C2-2" data-pin="2" data-ref="C2" data-net="GND" data-function="C2" cx="374" cy="1340" r="3.5" fill="#536a7b"/>
+<text x="367" y="1315" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C2  1µF</text>
+<text x="262" y="1347" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="472" y="1347" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<rect x="1400" y="853" width="640" height="523" rx="7" fill="#ffffff" stroke="#ccdae4" stroke-width="2"/>
+<line x1="1422" y1="874" x2="1422" y2="897" stroke="#007462" stroke-width="6" />
+<text x="1440" y="895" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#132d49" text-anchor="start">01D    U2 调试、复位与去耦</text>
+<g id="J8"><title>J8 WCH debug</title>
+<rect x="1467" y="920" width="268" height="237" rx="5" fill="#f2f7fb" stroke="#132d49" stroke-width="2.7"/>
+<rect x="1468" y="921" width="266" height="46" rx="3" fill="#132d49" stroke="#132d49" stroke-width="0"/>
+<text x="1482" y="952" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">J8</text>
+<text x="1720" y="952" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" fill="#ffffff" text-anchor="end">WCH-LinkE</text>
+<text x="1723" y="999" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">1</text>
+<text x="1682" y="1000" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">VTREF</text>
+<circle id="J8-1" data-pin="1" data-ref="J8" data-net="3V3" data-function="VTREF" cx="1735" cy="993" r="3.5" fill="#a33c16"/>
+<line x1="1735" y1="993" x2="1788" y2="993" stroke="#a33c16" stroke-width="2.4" />
+<text x="1798" y="1000" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#a33c16" text-anchor="start">3V3</text>
+<text x="1723" y="1034" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">2</text>
+<text x="1682" y="1035" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">GND</text>
+<circle id="J8-2" data-pin="2" data-ref="J8" data-net="GND" data-function="GND" cx="1735" cy="1028" r="3.5" fill="#536a7b"/>
+<line x1="1735" y1="1028" x2="1788" y2="1028" stroke="#536a7b" stroke-width="2.4" />
+<text x="1798" y="1035" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+<text x="1723" y="1069" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">3</text>
+<text x="1682" y="1070" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">DIO</text>
+<circle id="J8-3" data-pin="3" data-ref="J8" data-net="DIO2" data-function="DIO" cx="1735" cy="1063" r="3.5" fill="#135da4"/>
+<line x1="1735" y1="1063" x2="1788" y2="1063" stroke="#135da4" stroke-width="2.4" />
+<text x="1798" y="1070" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">DIO2</text>
+<text x="1723" y="1104" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">4</text>
+<text x="1682" y="1105" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">DCK</text>
+<circle id="J8-4" data-pin="4" data-ref="J8" data-net="DCK2" data-function="DCK" cx="1735" cy="1098" r="3.5" fill="#135da4"/>
+<line x1="1735" y1="1098" x2="1788" y2="1098" stroke="#135da4" stroke-width="2.4" />
+<text x="1798" y="1105" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">DCK2</text>
+<text x="1723" y="1139" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">5</text>
+<text x="1682" y="1140" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end">/RST</text>
+<circle id="J8-5" data-pin="5" data-ref="J8" data-net="RST2_N" data-function="/RST" cx="1735" cy="1133" r="3.5" fill="#135da4"/>
+<line x1="1735" y1="1133" x2="1788" y2="1133" stroke="#135da4" stroke-width="2.4" />
+<text x="1798" y="1140" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">RST2_N</text>
+</g>
+<g id="R2"><title>R2 10k</title>
+<line x1="1612" y1="1204" x2="1671" y2="1204" stroke="#a33c16" stroke-width="2.4" />
+<line x1="1743" y1="1204" x2="1802" y2="1204" stroke="#135da4" stroke-width="2.4" />
+<rect x="1671" y="1196" width="72" height="16" rx="0" fill="#ffffff" stroke="#132d49" stroke-width="2.5"/>
+<circle id="R2-1" data-pin="1" data-ref="R2" data-net="3V3" data-function="R1" cx="1671" cy="1204" r="3.5" fill="#a33c16"/>
+<circle id="R2-2" data-pin="2" data-ref="R2" data-net="RST2_N" data-function="R2" cx="1743" cy="1204" r="3.5" fill="#135da4"/>
+<text x="1707" y="1187" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">R2  10k</text>
+<text x="1602" y="1211" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="1812" y="1211" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#135da4" text-anchor="start">RST2_N</text>
+</g>
+<g id="C3"><title>C3 100nF</title>
+<line x1="1612" y1="1272" x2="1700" y2="1272" stroke="#a33c16" stroke-width="2.4" />
+<line x1="1714" y1="1272" x2="1802" y2="1272" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1700" y1="1256" x2="1700" y2="1288" stroke="#132d49" stroke-width="4" />
+<line x1="1714" y1="1256" x2="1714" y2="1288" stroke="#132d49" stroke-width="4" />
+<circle id="C3-1" data-pin="1" data-ref="C3" data-net="3V3" data-function="C1" cx="1700" cy="1272" r="3.5" fill="#a33c16"/>
+<circle id="C3-2" data-pin="2" data-ref="C3" data-net="GND" data-function="C2" cx="1714" cy="1272" r="3.5" fill="#536a7b"/>
+<text x="1707" y="1247" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C3  100nF</text>
+<text x="1602" y="1279" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="1812" y="1279" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<g id="C4"><title>C4 1µF</title>
+<line x1="1612" y1="1340" x2="1700" y2="1340" stroke="#a33c16" stroke-width="2.4" />
+<line x1="1714" y1="1340" x2="1802" y2="1340" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1700" y1="1324" x2="1700" y2="1356" stroke="#132d49" stroke-width="4" />
+<line x1="1714" y1="1324" x2="1714" y2="1356" stroke="#132d49" stroke-width="4" />
+<circle id="C4-1" data-pin="1" data-ref="C4" data-net="3V3" data-function="C1" cx="1700" cy="1340" r="3.5" fill="#a33c16"/>
+<circle id="C4-2" data-pin="2" data-ref="C4" data-net="GND" data-function="C2" cx="1714" cy="1340" r="3.5" fill="#536a7b"/>
+<text x="1707" y="1315" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C4  1µF</text>
+<text x="1602" y="1347" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="1812" y="1347" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<rect x="720" y="853" width="660" height="523" rx="7" fill="#ffffff" stroke="#ccdae4" stroke-width="2"/>
+<line x1="742" y1="874" x2="742" y2="897" stroke="#007462" stroke-width="6" />
+<text x="760" y="895" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#132d49" text-anchor="start">01C    OLED 与总线默认状态</text>
+<g id="J6"><title>J6 SSD1306 128x32</title>
+<rect x="776" y="920" width="276" height="207" rx="5" fill="#f2f7fb" stroke="#132d49" stroke-width="2.7"/>
+<rect x="777" y="921" width="274" height="46" rx="3" fill="#132d49" stroke="#132d49" stroke-width="0"/>
+<text x="791" y="952" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">J6</text>
+<text x="1037" y="952" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" fill="#ffffff" text-anchor="end">I²C · 128×32</text>
+<text x="1040" y="999" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">GND</text>
+<text x="999" y="1000" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end"></text>
+<circle id="J6-GND" data-pin="GND" data-ref="J6" data-net="GND" data-function="GND" cx="1052" cy="993" r="3.5" fill="#536a7b"/>
+<line x1="1052" y1="993" x2="1105" y2="993" stroke="#536a7b" stroke-width="2.4" />
+<text x="1115" y="1000" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+<text x="1040" y="1034" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">VCC</text>
+<text x="999" y="1035" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end"></text>
+<circle id="J6-VCC" data-pin="VCC" data-ref="J6" data-net="3V3" data-function="VCC" cx="1052" cy="1028" r="3.5" fill="#a33c16"/>
+<line x1="1052" y1="1028" x2="1105" y2="1028" stroke="#a33c16" stroke-width="2.4" />
+<text x="1115" y="1035" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#a33c16" text-anchor="start">3V3</text>
+<text x="1040" y="1069" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">SCL</text>
+<text x="999" y="1070" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end"></text>
+<circle id="J6-SCL" data-pin="SCL" data-ref="J6" data-net="OLED_SCL" data-function="SCL" cx="1052" cy="1063" r="3.5" fill="#135da4"/>
+<line x1="1052" y1="1063" x2="1105" y2="1063" stroke="#135da4" stroke-width="2.4" />
+<text x="1115" y="1070" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">OLED_SCL</text>
+<text x="1040" y="1104" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="18" font-weight="400" fill="#536a7b" text-anchor="end">SDA</text>
+<text x="999" y="1105" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#132d49" text-anchor="end"></text>
+<circle id="J6-SDA" data-pin="SDA" data-ref="J6" data-net="OLED_SDA" data-function="SDA" cx="1052" cy="1098" r="3.5" fill="#135da4"/>
+<line x1="1052" y1="1098" x2="1105" y2="1098" stroke="#135da4" stroke-width="2.4" />
+<text x="1115" y="1105" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="20" font-weight="700" fill="#135da4" text-anchor="start">OLED_SDA</text>
+</g>
+<g id="R3"><title>R3 4.7k *</title>
+<line x1="929" y1="1176" x2="988" y2="1176" stroke="#a33c16" stroke-width="2.4" />
+<line x1="1060" y1="1176" x2="1119" y2="1176" stroke="#135da4" stroke-width="2.4" />
+<rect x="988" y="1168" width="72" height="16" rx="0" fill="#ffffff" stroke="#132d49" stroke-width="2.5"/>
+<circle id="R3-1" data-pin="1" data-ref="R3" data-net="3V3" data-function="R1" cx="988" cy="1176" r="3.5" fill="#a33c16"/>
+<circle id="R3-2" data-pin="2" data-ref="R3" data-net="OLED_SCL" data-function="R2" cx="1060" cy="1176" r="3.5" fill="#135da4"/>
+<text x="1024" y="1159" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">R3  4.7k *</text>
+<text x="919" y="1183" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="1129" y="1183" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#135da4" text-anchor="start">OLED_SCL</text>
+</g>
+<g id="R4"><title>R4 4.7k *</title>
+<line x1="929" y1="1227" x2="988" y2="1227" stroke="#a33c16" stroke-width="2.4" />
+<line x1="1060" y1="1227" x2="1119" y2="1227" stroke="#135da4" stroke-width="2.4" />
+<rect x="988" y="1219" width="72" height="16" rx="0" fill="#ffffff" stroke="#132d49" stroke-width="2.5"/>
+<circle id="R4-1" data-pin="1" data-ref="R4" data-net="3V3" data-function="R1" cx="988" cy="1227" r="3.5" fill="#a33c16"/>
+<circle id="R4-2" data-pin="2" data-ref="R4" data-net="OLED_SDA" data-function="R2" cx="1060" cy="1227" r="3.5" fill="#135da4"/>
+<text x="1024" y="1210" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">R4  4.7k *</text>
+<text x="919" y="1234" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="1129" y="1234" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#135da4" text-anchor="start">OLED_SDA</text>
+</g>
+<g id="R5"><title>R5 10k</title>
+<line x1="929" y1="1278" x2="988" y2="1278" stroke="#a33c16" stroke-width="2.4" />
+<line x1="1060" y1="1278" x2="1119" y2="1278" stroke="#135da4" stroke-width="2.4" />
+<rect x="988" y="1270" width="72" height="16" rx="0" fill="#ffffff" stroke="#132d49" stroke-width="2.5"/>
+<circle id="R5-1" data-pin="1" data-ref="R5" data-net="3V3" data-function="R1" cx="988" cy="1278" r="3.5" fill="#a33c16"/>
+<circle id="R5-2" data-pin="2" data-ref="R5" data-net="SPI_NSS" data-function="R2" cx="1060" cy="1278" r="3.5" fill="#135da4"/>
+<text x="1024" y="1261" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">R5  10k</text>
+<text x="919" y="1285" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="1129" y="1285" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#135da4" text-anchor="start">SPI_NSS</text>
+</g>
+<g id="C5"><title>C5 100nF</title>
+<line x1="929" y1="1340" x2="1017" y2="1340" stroke="#a33c16" stroke-width="2.4" />
+<line x1="1031" y1="1340" x2="1119" y2="1340" stroke="#536a7b" stroke-width="2.4" />
+<line x1="1017" y1="1324" x2="1017" y2="1356" stroke="#132d49" stroke-width="4" />
+<line x1="1031" y1="1324" x2="1031" y2="1356" stroke="#132d49" stroke-width="4" />
+<circle id="C5-1" data-pin="1" data-ref="C5" data-net="3V3" data-function="C1" cx="1017" cy="1340" r="3.5" fill="#a33c16"/>
+<circle id="C5-2" data-pin="2" data-ref="C5" data-net="GND" data-function="C2" cx="1031" cy="1340" r="3.5" fill="#536a7b"/>
+<text x="1024" y="1315" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="700" fill="#132d49" text-anchor="middle">C5  100nF</text>
+<text x="919" y="1347" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#a33c16" text-anchor="end">3V3</text>
+<text x="1129" y="1347" font-family="'DejaVu Sans Mono','Liberation Mono',monospace" font-size="19" font-weight="700" fill="#536a7b" text-anchor="start">GND</text>
+</g>
+<text x="1050" y="1401" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-size="18" font-weight="400" fill="#536a7b" text-anchor="middle">* OLED 电源与上拉仅 3.3 V；按模块丝印连接，若已有合适的上拉，R3/R4 不装。</text>
+</svg>

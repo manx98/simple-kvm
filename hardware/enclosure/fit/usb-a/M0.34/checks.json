@@ -1,0 +1,38 @@
+{
+  "source_revision": "M0.34",
+  "source_fcstd_sha256": "710e58f004cd61ac567c1bfb14ae4ce13687e681ea4c930bfc5eab1f1248607d",
+  "assembled_size_mm": [
+    18.4,
+    19.0,
+    16.5
+  ],
+  "opening_mm": [
+    13.95,
+    5.5
+  ],
+  "capture_length_mm": 1.0,
+  "exports": {
+    "M0.34_USB-A-fit_tray.stl": {
+      "triangles": 560,
+      "cad_mm3": 1431.018,
+      "size_mm": [
+        18.4,
+        19.0,
+        8.5
+      ],
+      "sha256": "68cf5c6fe71422b82dd7d9f1efda786aebcee52045b4763a01c96194559af271"
+    },
+    "M0.34_USB-A-fit_lid.stl": {
+      "triangles": 1668,
+      "cad_mm3": 1327.905,
+      "size_mm": [
+        18.4,
+        19.0,
+        8.0
+      ],
+      "sha256": "63527c7ff8bb0eb10fec4c590b8b481f420194c2d1ff144dd3ffe0a683d8bdaa"
+    }
+  },
+  "coupon_total_cad_mm3": 2758.923,
+  "full_shell_total_cad_mm3": 30407.236
+}
