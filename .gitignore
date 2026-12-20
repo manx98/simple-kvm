@@ -4,7 +4,6 @@
 node_modules/
 /kvm/*.pyz
 /kvm/*.fat
-/kvm/simple-kvm-control
 /hardware/enclosure/output/
 
 # Local assistant setup, editor files and runtime data

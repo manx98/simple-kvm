@@ -27,4 +27,4 @@ python3 host/utils/kvmctl.py --device /dev/hidraw2 oled-init
 
 ## 网页控制端
 
-[Python 3.6 标准库客户端](kvm/python/README.md)支持启动到浏览器、J1 控制、OLED 和 UVC MJPEG 设备选择；无需安装 pip 包或 FFmpeg。原 [Go / React 版](kvm/README.md)保留作回退。
+[Python 3.6 标准库客户端](kvm/python/README.md)支持启动到浏览器、J1 控制、OLED 和 UVC MJPEG 设备选择；无需安装 pip 包或 FFmpeg。[构建与测试说明](kvm/README.md)。

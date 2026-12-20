@@ -393,7 +393,7 @@ def main():
     p.add_argument('--tls-cert')
     p.add_argument('--tls-key')
     p.add_argument('--public-host', help='non-loopback: additional Host, with port if needed')
-    p.add_argument('--web-dir', help='optional full existing Go/React web/dist')
+    p.add_argument('--web-dir', help='optional directory with the built React frontend')
     p.add_argument('--mock', action='store_true')
     p.add_argument('--no-browser', action='store_true')
     p.add_argument('--list-devices',action='store_true',help='list CTRL and video devices without opening a camera stream')

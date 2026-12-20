@@ -1,6 +1,6 @@
 # Simple KVM：Python 3.6 标准库版
 
-运行目标：Linux x86-64 / AArch64（AArch64 尚未实机验证）和原生 Windows，已装 Python 3.6 或更高版本。运行无需 pip、Node、Go 或 FFmpeg。Linux 使用 hidraw 与 V4L2；Windows 使用系统 HID 类和 Media Foundation 原生 MJPEG。Go 版保留作回退，不要同时占用同一个 J1 或视频设备。
+运行目标：Linux x86-64 / AArch64（AArch64 尚未实机验证）和原生 Windows，已装 Python 3.6 或更高版本。运行无需 pip、Node 或 FFmpeg。Linux 使用 hidraw 与 V4L2；Windows 使用系统 HID 类和 Media Foundation 原生 MJPEG。同一 J1 或视频设备不应被多个进程同时占用。
 
 项目根目录执行：
 
@@ -12,9 +12,9 @@
     python3 kvm/python/build.py --mock --output /tmp/simple-kvm-test.pyz
     python3 /tmp/simple-kvm-test.pyz --mock
 
-如需沿用原 React 页面，可使用已构建的 kvm/web/dist 生成完整版。运行仍没有 Python 第三方依赖，但网页包含原有 React，且完整包不适合当前 U2 内置 Flash。
+完整版使用 React 前端。可通过项目根目录的 `sh kvm/build.sh` 构建前端并打包成单个 Python 程序，或使用已构建的 kvm/web/dist 单独打包。用 `--xz` 压缩后可放入双芯片配对盘。
 
-    python3 kvm/python/build.py --full --output kvm/simple-kvm-control-full.pyz
+    python3 kvm/python/build.py --full --xz --output kvm/simple-kvm-control-full.pyz
 
 ## U2 内置只读盘可行性
 

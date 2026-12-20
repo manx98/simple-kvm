@@ -23,9 +23,10 @@ const env={...process.env,DISPLAY:':999',DE:'generic',BROWSER:opener,KVM_OPENED_
 delete env.XDG_CURRENT_DESKTOP
 delete env.DESKTOP_SESSION
 const pyz=process.env.KVM_PYZ
+assert(pyz,'Set KVM_PYZ to the Python client package; see kvm/README.md')
 const compact=process.env.KVM_COMPACT==='1'
-const child=spawn(pyz?(process.env.PYTHON||'python3'):'./simple-kvm-control',
- [...(pyz?[pyz]:[]),'--mock','--listen','127.0.0.1:0','--token-file',tokenFile],
+const child=spawn(process.env.PYTHON||'python3',
+ [pyz,'--mock','--listen','127.0.0.1:0','--token-file',tokenFile],
  {env,stdio:['ignore','ignore','pipe']})
 const exited=once(child,'exit')
 let log='',browser

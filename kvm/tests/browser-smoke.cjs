@@ -16,9 +16,10 @@ const hardware=process.env.KVM_REAL==='1'
 const realVideo=process.env.KVM_REAL_VIDEO==='1'
 const noVideo=hardware||realVideo||process.env.KVM_SKIP_VIDEO==='1'
 const pyz=process.env.KVM_PYZ
-const child=spawn(pyz?(process.env.PYTHON||'python3'):'./simple-kvm-control',
- [...(pyz?[pyz]:[]),...(hardware||realVideo?[]:['--mock']),'--listen','127.0.0.1:'+port,'--token-file',tokenFile,'--no-browser'],
- {stdio:['ignore',pyz?'pipe':'ignore','pipe']})
+assert(pyz,'Set KVM_PYZ to the Python client package; see kvm/README.md')
+const child=spawn(process.env.PYTHON||'python3',
+ [pyz,...(hardware||realVideo?[]:['--mock']),'--listen','127.0.0.1:'+port,'--token-file',tokenFile,'--no-browser'],
+ {stdio:['ignore','pipe','pipe']})
 let log=''
 child.stderr.setEncoding('utf8').on('data',s=>log+=s)
 child.stdout?.setEncoding('utf8').on('data',s=>log+=s)
