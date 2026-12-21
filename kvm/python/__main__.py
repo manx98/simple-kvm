@@ -100,11 +100,11 @@ class App:
         while not self.stopping.is_set():
             try:
                 stats = sample()
-                cpu, used, total = dashboard.reading(previous, stats)
+                cpu, free, total = dashboard.reading(previous, stats)
                 previous = stats
             except (OSError, ValueError, KeyError, IndexError):
-                previous, cpu, used, total = None, None, 0, 0
-            frame = dashboard.render(dashboard.local_ip(), cpu, used, total)
+                previous, cpu, free, total = None, None, 0, 0
+            frame = dashboard.render(dashboard.local_ip(), cpu, free, total)
             ctrl = self.ctrl
             epoch = self.oled_epoch
             if self.io.acquire(False):

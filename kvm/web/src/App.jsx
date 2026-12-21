@@ -2,25 +2,28 @@ import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {FullscreenToolbar} from './FullscreenToolbar'
 import {ShortcutPanel} from './ShortcutPanel'
 import {ScreenCrop,FULL,valid,suggest} from './ScreenCrop'
+import {readSetting as saved,writeSetting as save} from './hooks/browserSettings'
 import {createNativeFullscreen} from './hooks/nativeFullscreen'
 import {toolbarPixels,toolbarFraction,toolbarDragMoved,validToolbarPosition} from './hooks/toolbarPosition'
 import {keyReport,supports,clamp,routeName} from './hid.js'
 
 const exitPositionKey='simple-kvm.capture-exit'
 const cursorKey='simple-kvm.local-cursor'
-function saved(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
-function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+const fillKey='simple-kvm.fill',wheelKey='simple-kvm.wheel',sourceKey='simple-kvm.video-source'
+const sizes=['640x480','1280x720','1920x1080','2560x1440','3840x2160']
+const sizeKey=id=>'simple-kvm.video-size.'+id
+function savedSize(id){const value=saved(sizeKey(id));return sizes.includes(value)?value:''}
 function textBytes(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(1)+' MiB'}
 export default function App(){
  const [token,setToken]=useState(''),[connecting,setConnecting]=useState(false)
  const [session,setSession]=useState(false),[mock,setMock]=useState(false),[hw,setHW]=useState(null)
  const [sources,setSources]=useState([]),[source,setSource]=useState(''),[size,setSize]=useState(''),[videoPending,setVideoPending]=useState(false),[videoRunning,setVideoRunning]=useState(false)
  const [videoError,setVideoError]=useState(''),[error,setError]=useState(''),[notice,setNotice]=useState('')
- const [full,setFull]=useState(false),[fill,setFill]=useState(false),[grabbed,setGrabbed]=useState(false),[sensitivity,setSensitivity]=useState(100)
+ const [full,setFull]=useState(false),[fill,setFill]=useState(()=>saved(fillKey)===true),[grabbed,setGrabbed]=useState(false),[sensitivity,setSensitivity]=useState(()=>{const n=saved(wheelKey);return Number.isInteger(n)&&n>=10&&n<=300?n:100})
  const [showCursor,setShowCursor]=useState(()=>saved(cursorKey)!==false)
  const [frames,setFrames]=useState(0),[fps,setFPS]=useState(0),[bytes,setBytes]=useState(0)
  const [pending,setPending]=useState(false),[draft,setDraft]=useState(null)
- const bezel=useRef(null),screen=useRef(null),canvas=useRef(null),exit=useRef(null),cursor=useRef(null),native=useRef(null),socket=useRef(null),video=useRef(null)
+ const bezel=useRef(null),screen=useRef(null),canvas=useRef(null),exit=useRef(null),fpsButton=useRef(null),cursor=useRef(null),native=useRef(null),socket=useRef(null),video=useRef(null)
  const ctx=useRef({seq:0,chosen:'',initialVideoList:true,gen:0,running:false,waiting:false,timer:0,keys:new Set(),buttons:0,dx:0,dy:0,dw:0,raf:0,grabbed:false,shortcut:0,hw:null,lastPoll:0})
  const c=ctx.current
  const [exitPosition]=useState(()=>{const v=saved(exitPositionKey);return validToolbarPosition(v)?v:{x:1,y:1}})
@@ -41,6 +44,7 @@ export default function App(){
  function release(report=true,force=false){
   const had=c.grabbed||c.keys.size||c.buttons||c.shortcut
   c.grabbed=false;c.menu=null;c.keys.clear();c.buttons=c.sentButtons=c.dw=0
+  fpsButton.current?.classList.remove('virtual-hover')
   setGrabbed(false); clearTimeout(c.shortcut); c.shortcut=0
   cancelAnimationFrame(c.raf);c.raf=0
   if(report&&(had||force))send('release',{},true)
@@ -97,17 +101,18 @@ export default function App(){
   c.running=true;c.waiting=false;c.rateFrames=0;c.rateStart=performance.now()
   setVideoError('');setVideoRunning(true);requestFrame()
  }
- function choose(id,size=""){
+ function choose(id,size=savedSize(id),remember=true){
   if(!id||c.videoRequest)return
   invalidateVideo()
   setVideoError('')
   c.videoRequest=++c.seq
+  c.requested={id,size,remember}
   if(send('videoSelect',{Source:id,size,id:c.videoRequest},true)){setVideoPending(true)}
   else{c.videoRequest=0;setVideoError('连接已断开')}
  }
  const cropKey=()=> 'simple-kvm.crop.'+c.chosen
  function loadCrop(){
-  try{const r=JSON.parse(localStorage.getItem(cropKey()));return valid(r)?r:FULL}catch{return FULL}
+  const r=saved(cropKey());return valid(r)?r:FULL
  }
  function paint(){
   const bmp=c.bitmap,cv=canvas.current
@@ -126,7 +131,7 @@ export default function App(){
  function endCrop(value){
   if(value&&valid(value)){
    c.crop=value
-   try{localStorage.setItem(cropKey(),JSON.stringify(value))}catch{}
+   save(cropKey(),value)
   }
   c.edit=false;setDraft(null);paint()
  }
@@ -170,7 +175,13 @@ export default function App(){
      release();invalidateVideo();c.chosen='';setSource('');setVideoError('原采集设备已断开，请重新选择')
      break
     }
-    if(allowDefault&&!c.chosen&&r.selected&&list.some(x=>x.id===r.selected))choose(r.selected)
+    if(allowDefault&&!c.chosen){
+     const preferred=saved(sourceKey)
+     if(typeof preferred==='string'&&preferred){
+      if(list.some(x=>x.id===preferred))choose(preferred,savedSize(preferred),false)
+      else setVideoError('上次的采集设备未连接，请重新选择')
+     }else if(r.selected&&list.some(x=>x.id===r.selected))choose(r.selected,savedSize(r.selected),false)
+    }
     break
    }
    case 'videoWait':c.waiting=false;requestFrame(35);break
@@ -178,9 +189,14 @@ export default function App(){
    case 'result':{
     if(r.action==='videoSelect'){
      if(r.id!==c.videoRequest)return
-     c.videoRequest=0;setVideoPending(false)
-     if(r.error){setVideoError(r.error);return}
-     c.chosen=r.selected||'';c.crop=loadCrop();setSource(c.chosen);setSize(r.size||'');start()
+     const request=c.requested
+     c.videoRequest=0;c.requested=null;setVideoPending(false)
+     if(r.error){
+      c.chosen='';setSource(request.id);setSize(request.size);setVideoError(r.error);return
+     }
+     c.chosen=r.selected||'';c.crop=loadCrop();setSource(c.chosen);setSize(r.size||'')
+     if(c.chosen&&request.remember){save(sourceKey,c.chosen);save(sizeKey(c.chosen),r.size||'')}
+     start()
      return
     }
     if(r.id&&r.id===c.action){setPending(false);c.action=0}
@@ -222,6 +238,7 @@ export default function App(){
   if(!space)return
   const pos=toolbarPixels(c.menu?.next||c.exitPosition||exitPosition,space)
   Object.assign(exit.current.style,{left:pos.x+'px',top:pos.y+'px'})
+  exit.current.dataset.tip=pos.x<90?'right':'left'
  }
  useLayoutEffect(()=>{
   if(!grabbed||full||!exit.current)return
@@ -230,6 +247,8 @@ export default function App(){
   observer.observe(canvas.current);observer.observe(exit.current)
   return ()=>observer.disconnect()
  },[grabbed,full])
+ const changeFill=value=>{setFill(value);save(fillKey,value)}
+ const changeSensitivity=value=>{setSensitivity(value);save(wheelKey,value)}
  const toggleCursor=e=>{const value=e.target.checked;setShowCursor(value);save(cursorKey,value)}
  const cursorToggle=()=><label className="checkbox-row"><input type="checkbox" checked={showCursor} onChange={toggleCursor}/>显示本地光标</label>
  useEffect(()=>{
@@ -255,17 +274,17 @@ export default function App(){
    if(e.type==='keydown')c.keys.add(e.code);else c.keys.delete(e.code)
    if(!send('keyboard',keyReport(c.keys)))release()
   }
-  const overExit=rect=>{
-   const button=exit.current?.getBoundingClientRect()
+  const overMenu=rect=>{
+   const button=exit.current||fpsButton.current,box=button?.getBoundingClientRect()
    const x=rect.left+c.x*rect.width,y=rect.top+c.y*rect.height
-   return button&&x>=button.left&&x<=button.right&&y>=button.top&&y<=button.bottom
+   return box&&x>=box.left&&x<=box.right&&y>=box.top&&y<=box.bottom?button:null
   }
   const sendMouse=()=>{
    const rect=canvas.current.getBoundingClientRect()
    if(!rect.width||!rect.height){release();return}
-   const local=overExit(rect),el=cursor.current
+   const local=overMenu(rect),el=cursor.current,button=exit.current||fpsButton.current
    if(el){el.style.left=c.x*100+'%';el.style.top=c.y*100+'%'}
-   exit.current?.classList.toggle('virtual-hover',!!local)
+   button?.classList.toggle('virtual-hover',!!local)
    const wheel=clamp(c.dw)
    if(c.menu||(local&&!c.buttons&&!c.sentButtons)){c.dw=0;return}
    if(!send('mouseAbs',{buttons:c.buttons,x:Math.round(c.x*32767),y:Math.round(c.y*32767),wheel})){release();return}
@@ -276,12 +295,12 @@ export default function App(){
   const press=e=>{
    if(!c.grabbed||e.button<0||e.button>2)return
    e.preventDefault();e.stopPropagation()
-   const b=[1,4,2][e.button],rect=canvas.current.getBoundingClientRect(),local=overExit(rect)
+   const b=[1,4,2][e.button],rect=canvas.current.getBoundingClientRect(),local=overMenu(rect)
    if(e.type==='mousedown'){
     if(local&&!c.buttons){
      if(e.button===0){
-      const box=exit.current.getBoundingClientRect()
-      c.menu={x:c.x,y:c.y,dx:c.x*rect.width+rect.left-box.left,dy:c.y*rect.height+rect.top-box.top}
+      const box=local.getBoundingClientRect()
+      c.menu={button:local,x:c.x,y:c.y,dx:c.x*rect.width+rect.left-box.left,dy:c.y*rect.height+rect.top-box.top}
       c.dw=0
      }
      return
@@ -290,10 +309,10 @@ export default function App(){
     c.buttons|=b
    }else{
     if(c.menu&&e.button===0){
-     const {next}=c.menu
+     const {next,button}=c.menu
      c.menu=null
      if(next){c.exitPosition=next;save(exitPositionKey,next);layoutExit();exit.current?.classList.remove('virtual-drag')}
-     else if(local){c.skipCapture=performance.now()+350;release()}
+     else if(local===button){c.skipCapture=performance.now()+350;button===fpsButton.current?button.click():release()}
      return
     }
     if(!(c.buttons&b))return
@@ -361,11 +380,11 @@ export default function App(){
     <div className={'screen-container'+(fill&&!draft?' fill-video':'')+(grabbed?' kvm-grabbed':'')} ref={screen} onClick={capture} tabIndex={0}>
      <div className="crt-content">
       {frames===0&&<div className="kvm-signal" role="status">{videoError||(!session?'连接控制端后查看画面':videoRunning?'等待 MJPEG 帧…':sources.length?'请选择采集设备，或点击启动画面':'没有可用的 MJPEG 采集设备')}</div>}
-      <div className="video-viewport" hidden={frames===0}><canvas ref={canvas} className="display-surface" aria-label="远程画面"/>{grabbed&&!full&&<button ref={exit} type="button" className="fullscreen-exit-btn kvm-float-exit" title="点击退出，按住拖动" onClick={e=>{if(!e.detail)release()}}><span aria-hidden="true">⠿</span>退出捕获</button>}{grabbed&&<i ref={cursor} className="kvm-virtual-cursor" hidden={!showCursor} aria-hidden="true"/>}{draft&&<ScreenCrop value={draft} onChange={setDraft} source={canvas} apply={()=>{if(valid(draft))endCrop(draft)}}/>}</div>
+      <div className="video-viewport" hidden={frames===0}><canvas ref={canvas} className="display-surface" aria-label="远程画面"/>{grabbed&&!full&&<button ref={exit} type="button" className="kvm-float-exit" aria-label="退出捕获" onClick={e=>{if(!e.detail)release()}}><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3H4v14h5m4-11 4 4-4 4m4-4H8"/></svg></button>}{grabbed&&<i ref={cursor} className="kvm-virtual-cursor" hidden={!showCursor} aria-hidden="true"/>}{draft&&<ScreenCrop value={draft} onChange={setDraft} source={canvas} apply={()=>{if(valid(draft))endCrop(draft)}}/>}</div>
      </div>
     </div>
-    {full&&<FullscreenToolbar fps={fps} onDragStart={()=>release()} onSaveFailure={()=>{}}>
-     <button className="fullscreen-exit-btn" onClick={()=>setFill(x=>!x)}>{fill?'填满':'等比'}</button>
+    {full&&<FullscreenToolbar fps={fps} captureArea={grabbed?canvas.current:null} badgeRef={fpsButton} onDragStart={()=>release()} onSaveFailure={()=>{}}>
+     <button className="fullscreen-exit-btn" onClick={()=>changeFill(!fill)}>{fill?'填满':'等比'}</button>
      {cursorToggle()}{cropButtons('fullscreen-exit-btn')}
      {usb(true)}<ShortcutPanel fullscreen disabled={!hidReady||grabbed||!!draft} onSend={shortcut} onRelease={()=>release(true,true)}/>
      <button type="button" className="fullscreen-exit-btn" title="退出全屏 (Esc)" onClick={()=>{release();void native.current?.exit()}}>退出全屏</button>
@@ -388,10 +407,10 @@ export default function App(){
      <option value="" disabled>{sources.length?'请选择采集卡':'没有可用设备'}</option>
      {sources.map(s=><option value={s.id} key={s.id}>{s.label}{s.node?' · '+s.node:''}</option>)}
     </select><button className="retro-btn" onClick={refresh} disabled={videoPending}>刷新设备</button></div>
-    <div className="kvm-row"><button className="retro-btn" disabled={!source||videoPending} onClick={()=>videoRunning?invalidateVideo():start()}>{videoRunning?'停止画面':'启动画面'}</button><button className="retro-btn" title="按 Esc 退出全屏" onClick={()=>native.current?.enter()}>全屏</button><label className="checkbox-row"><input type="checkbox" checked={fill} onChange={e=>setFill(e.target.checked)}/>填满</label></div>
+    <div className="kvm-row"><button className="retro-btn" disabled={!c.chosen||videoPending} onClick={()=>videoRunning?invalidateVideo():start()}>{videoRunning?'停止画面':'启动画面'}</button><button className="retro-btn" title="按 Esc 退出全屏" onClick={()=>native.current?.enter()}>全屏</button><label className="checkbox-row"><input type="checkbox" checked={fill} onChange={e=>changeFill(e.target.checked)}/>填满</label></div>
     <div className="source-picker"><select className="quality-select" aria-label="采集分辨率" value={size} disabled={!source||videoPending} onChange={e=>choose(source,e.target.value)}>
      <option value="">默认分辨率</option>
-     {['640x480','1280x720','1920x1080','2560x1440','3840x2160'].map(x=><option key={x} value={x}>{x.replace('x','×')}</option>)}
+     {sizes.map(x=><option key={x} value={x}>{x.replace('x','×')}</option>)}
     </select>{!full&&cropButtons('retro-btn')}</div>
    </section>}
    <section className="panel-group lcd-panel">
@@ -404,7 +423,7 @@ export default function App(){
      <button className="retro-btn" disabled={!ready} onClick={()=>release(true,true)}>释放输入</button>
      {ready&&!hidReady&&<button className="retro-btn" disabled={pending} onClick={()=>act('release')}>检查键鼠连接</button>}</div>
     <ShortcutPanel disabled={!hidReady||grabbed||!!draft} onSend={shortcut} onRelease={()=>release(true,true)}/>
-    <div className="kvm-row kvm-pointer-settings">{cursorToggle()}<label className="checkbox-row">滚轮 {sensitivity}% <input aria-label="滚轮灵敏度" type="range" min="10" max="300" value={sensitivity} onChange={e=>setSensitivity(Number(e.target.value))}/></label></div>
+    <div className="kvm-row kvm-pointer-settings">{cursorToggle()}<label className="checkbox-row">滚轮 {sensitivity}% <input aria-label="滚轮灵敏度" type="range" min="10" max="300" value={sensitivity} onChange={e=>changeSensitivity(Number(e.target.value))}/></label></div>
    </section>
    <section className="panel-group">{usb()}</section>
    <section className="panel-group kvm-stack">

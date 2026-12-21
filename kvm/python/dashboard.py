@@ -3,12 +3,14 @@ import os
 import socket
 from pathlib import Path
 
-FONT = dict(zip('0123456789.IPCUME -%/GT', (
+FONT = dict(zip('0123456789.IPCUME -%/GTALOFRBiK', (
     (31,17,31),(18,31,16),(29,21,23),(21,21,31),(7,4,31),
     (23,21,29),(31,21,29),(1,1,31),(31,21,31),(23,21,31),
     (0,16,0),(17,31,17),(31,5,7),(31,17,17),(31,16,31),
     (31,6,31),(31,21,17),(0,0,0),(4,4,4),(25,4,19),
-    (24,4,3),(31,21,29),(1,31,1),
+    (24,4,3),(14,31,17,21,29,12),(1,31,1),  # G has a separate crossbar, not the digit 6.
+    (30,5,30),(31,16,16),(14,17,14),(31,5,1),(31,5,26),
+    (31,21,10),(0,29,0),(31,4,27),
 )))
 
 
@@ -79,8 +81,8 @@ def linux_stats():
         key, value = line.split(':', 1)
         mem[key] = int(value.split()[0])
     total = mem['MemTotal']
-    avail = mem.get('MemAvailable', sum(mem.get(k, 0) for k in ('MemFree','Buffers','Cached')))
-    return sum(values), sum(values[3:5]), total*1024, avail*1024
+    # Match top's free field, not its separate estimate of available memory.
+    return sum(values), sum(values[3:5]), total*1024, mem['MemFree']*1024
 
 
 def windows_stats():
@@ -101,31 +103,35 @@ def percent(used, total):
 
 
 def reading(previous, stats):
-    total, idle, mem, avail = stats
+    total, idle, mem, free = stats
     cpu = None
     if previous and idle >= previous[1]:
         elapsed = total - previous[0]
         cpu = percent(elapsed - (idle - previous[1]), elapsed)
-    return cpu, max(0,min(mem,mem-avail)), mem
+    return cpu, max(0, min(mem, free)), mem
 
 
-def render(ip, cpu, used, total):
+def capacity(size):
+    if size <= 0:
+        return '0KiB'
+    scale = 1024
+    for unit in 'KMGTP':
+        if size < scale*1024 or unit == 'P':
+            break
+        scale *= 1024
+    return '{:.1f}{}iB'.format(size/scale, unit)
+
+
+def render(ip, cpu, free, total):
     out = bytearray(512)
-    fmt = lambda n: '--' if n is None else str(n) + '%'
-    capacity = '--'
-    if total:
-        scale = 1024**2
-        for unit in 'MGTP':
-            if total < scale*1024 or unit == 'P':
-                break
-            scale *= 1024
-        capacity = '{:.1f}/{:.1f}{}'.format(used/scale,total/scale,unit)
-        if len(capacity) > 14:
-            capacity = '{:.0f}/{:.0f}{}'.format(used/scale,total/scale,unit)
-    rows = ('IP '+ip, 'CPU '+fmt(cpu), 'MEM '+capacity, 'MEM '+fmt(percent(used,total)))
+    cpu_text = '--' if cpu is None else str(cpu) + '%'
+    rows = ('IP '+ip, 'CPU '+cpu_text,
+            'TOTAL '+(capacity(total) if total else '--'),
+            'FREE  '+(capacity(free) if total else '--'))
     for page, row in enumerate(rows):
         for i, char in enumerate(row):
             x = page*128+1+7*i
-            for col, bits in enumerate(FONT[char]):
-                out[x+col*2:x+col*2+2] = bytes([bits<<1])*2
+            columns = FONT[char]
+            width = 6 // len(columns)
+            out[x:x+6] = bytes(bits << 1 for bits in columns for _ in range(width))
     return bytes(out)

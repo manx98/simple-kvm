@@ -1,5 +1,4 @@
 """Small zipapp entry point for the LZMA-compressed disk distribution."""
-import importlib.abc
 import importlib.util
 import io
 import sys
@@ -24,7 +23,7 @@ while True:
 del records
 
 
-class Modules(importlib.abc.MetaPathFinder,importlib.abc.Loader):
+class Modules:
     def find_spec(self, fullname, path=None, target=None):
         return importlib.util.spec_from_loader(fullname,self) if 'code/'+fullname+'.py' in payload else None
 
