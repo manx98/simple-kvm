@@ -43,7 +43,7 @@ def packet(m):
 
 
 def state(route, flags, ready):
-    return dict(route=route, oledReady=bool(flags & 1), oledOn=bool(flags & 2),
+    return dict(route=route, oledReady=bool(flags & 1), oledOn=bool(flags & 2), oledOffline=bool(flags & 16),
                 releasePending=bool(flags & 4), switchAvailable=bool(flags & 8),
                 hidReady=ready and not bool(flags & 4))
 

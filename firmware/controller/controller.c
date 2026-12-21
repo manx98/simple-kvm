@@ -222,6 +222,39 @@ static bool oled_init(kvm_controller_t *c)
     return true;
 }
 
+/* Called outside the HID dispatcher. Only a host OLED report renews the
+ * lease, not generic status queries or MSC traffic. */
+void kvm_controller_oled_idle(kvm_controller_t *c, uint32_t now)
+{
+    static const uint8_t message[] = {
+        0x46,0x49,0x49,0x49,0x31,0, /* S */
+        0x7f,0x49,0x49,0x49,0x41,0, /* E */
+        0x7f,0x09,0x19,0x29,0x46,0, /* R */
+        0x1f,0x20,0x40,0x20,0x1f,0, /* V */
+        0x7f,0x49,0x49,0x49,0x41,0,
+        0x7f,0x09,0x19,0x29,0x46,0,
+        0,0,0,0,0,0,
+        0x3e,0x41,0x41,0x41,0x3e,0, /* O */
+        0x7f,0x09,0x09,0x09,0x01,0, /* F */
+        0x7f,0x09,0x09,0x09,0x01,0,
+        0x7f,0x40,0x40,0x40,0x40,0, /* L */
+        0x00,0x41,0x7f,0x41,0x00,0, /* I */
+        0x7f,0x02,0x04,0x08,0x7f,0, /* N */
+        0x7f,0x49,0x49,0x49,0x41      /* E */
+    };
+    if (!c->io.i2c || (c->io.oled_addr != 0x3c && c->io.oled_addr != 0x3d) ||
+        c->oled_offline || c->oled_user_off ||
+        now - c->oled_attempt_ms < 500u ||
+        (c->oled_seen && now - c->oled_last_ms < KVM_CTRL_OLED_TIMEOUT_MS))
+        return;
+    c->oled_attempt_ms = now;
+    /* Clear stale IP/metrics and show the local fallback in the center. */
+    if (oled_init(c) &&
+        oled_chunk(c, 1, 22, message, 48) &&
+        oled_chunk(c, 1, 70, message + 48, sizeof message - 48))
+        c->oled_offline = true;
+}
+
 static uint8_t execute(kvm_controller_t *c, const uint8_t *req, uint32_t now)
 {
     const uint8_t op = req[2], n = req[3], *p = req + 4;
@@ -239,6 +272,15 @@ static uint8_t execute(kvm_controller_t *c, const uint8_t *req, uint32_t now)
         return n ? KVM_CTRL_INVALID : release_inputs(c, now);
     case KVM_CTRL_SWITCH:
         return n != 1 || p[0] > 2 ? KVM_CTRL_INVALID : route_to(c, p[0], now);
+    case KVM_CTRL_OLED_HEARTBEAT:
+        if (n > 1 || (n && p[0] > 1)) return KVM_CTRL_INVALID;
+        if (n && p[0] && c->oled_offline) {
+            if (!oled_display(c, false)) return KVM_CTRL_I2C_ERROR;
+            c->oled_offline = false;
+        }
+        c->oled_seen = true;
+        c->oled_last_ms = now;
+        return KVM_CTRL_OK;
     case KVM_CTRL_OLED_INIT:
     case KVM_CTRL_OLED_CHUNK:
     case KVM_CTRL_OLED_DISPLAY:
@@ -246,17 +288,28 @@ static uint8_t execute(kvm_controller_t *c, const uint8_t *req, uint32_t now)
             return KVM_CTRL_UNSUPPORTED;
         if (op == KVM_CTRL_OLED_INIT) {
             if (n) return KVM_CTRL_INVALID;
-            return oled_init(c) ? KVM_CTRL_OK : KVM_CTRL_I2C_ERROR;
+            if (!oled_init(c)) return KVM_CTRL_I2C_ERROR;
+            c->oled_user_off = c->oled_offline = false;
+            c->oled_seen = true;
+            c->oled_last_ms = now;
+            return KVM_CTRL_OK;
         }
         if (op == KVM_CTRL_OLED_DISPLAY) {
             if (n != 1 || p[0] > 1) return KVM_CTRL_INVALID;
             if (!c->oled_ready) return KVM_CTRL_OLED_NOT_READY;
-            return oled_display(c, p[0] != 0) ? KVM_CTRL_OK : KVM_CTRL_I2C_ERROR;
+            if (!oled_display(c, p[0] != 0)) return KVM_CTRL_I2C_ERROR;
+            c->oled_user_off = !p[0];
+            c->oled_seen = true;
+            c->oled_last_ms = now;
+            return KVM_CTRL_OK;
         }
         if (n < 3 || p[0] > 3 || p[1] + n - 2 > 128) return KVM_CTRL_INVALID;
         if (!c->oled_ready) return KVM_CTRL_OLED_NOT_READY;
-        return oled_chunk(c, p[0], p[1], p + 2, n - 2)
-               ? KVM_CTRL_OK : KVM_CTRL_I2C_ERROR;
+        if (!oled_chunk(c, p[0], p[1], p + 2, n - 2)) return KVM_CTRL_I2C_ERROR;
+        c->oled_offline = false;
+        c->oled_seen = true;
+        c->oled_last_ms = now;
+        return KVM_CTRL_OK;
     default:
         return c->io.maintenance && ((op >= 0x40 && op <= 0x46) || (op >= 0x48 && op <= 0x4f)) ?
                c->io.maintenance(c->io.ctx,op,p,n) : KVM_CTRL_INVALID;
@@ -317,7 +370,8 @@ void kvm_controller_report(kvm_controller_t *c, const uint8_t *req, size_t len,
     reply[5] = 1;
     reply[6] = c->route;
     reply[7] = (uint8_t)(c->oled_ready | (c->display_on << 1) |
-                         (c->release_pending << 2) | ((c->io.oe != NULL) << 3));
+                         (c->release_pending << 2) | ((c->io.oe != NULL) << 3) |
+                         (c->oled_offline << 4));
     reply[63] = kvm_spi_crc8(reply, 63);
     if (cache) {
         memcpy(c->last_reply, reply, KVM_CTRL_SIZE);

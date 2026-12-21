@@ -23,7 +23,8 @@ import time
 from urllib.parse import urlsplit
 import zipfile
 
-from controller import Controller, packet
+from controller import Controller, DeviceRejected, packet
+import dashboard
 from video import Feed, sources
 
 GUID = b'258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
@@ -83,6 +84,71 @@ class App:
         self.args, self.token, self.assets = args, token, assets
         self.owner, self.launch_lock = threading.Lock(), threading.Lock()
         self.stopping = threading.Event()
+        self.ctrl = Controller(args.device, args.mock)
+        self.io = threading.Lock()
+        self.oled_auto = not args.no_oled_status
+        self.oled_frame = None
+        self.oled_epoch = 0
+
+    def show_status(self):
+        previous = None
+        sample = dashboard.windows_stats if os.name == 'nt' else dashboard.linux_stats
+        while not self.stopping.is_set():
+            try:
+                stats = sample()
+                cpu, used, total = dashboard.reading(previous, stats)
+                previous = stats
+            except (OSError, ValueError, KeyError, IndexError):
+                previous, cpu, used, total = None, None, 0, 0
+            frame = dashboard.render(dashboard.local_ip(), cpu, used, total)
+            ctrl = self.ctrl
+            epoch = self.oled_epoch
+            if self.io.acquire(False):
+                try:
+                    if ctrl.device is None:
+                        self.oled_frame = None
+                    try:
+                        ctrl.command(0x23, bytes([self.args.no_oled_status]))
+                    except DeviceRejected as exc:
+                        if exc.status != 2:  # Earlier firmware has no OLED lease command.
+                            raise
+                    if self.oled_auto:
+                        if not ctrl.last_state or not ctrl.last_state['oledReady'] or ctrl.last_state.get('oledOffline'):
+                            self.oled_frame = None
+                            ctrl.command(0x20)
+                        elif not ctrl.last_state['oledOn']:
+                            self.oled_frame = None
+                            ctrl.command(0x22, b'\1')
+                except (OSError, ValueError, RuntimeError):
+                    self.oled_frame = None
+                finally:
+                    self.io.release()
+            for page in range(4):
+                for col in range(0, 128, 57):
+                    with self.io:
+                        if (self.stopping.is_set() or not self.oled_auto or epoch != self.oled_epoch or
+                                ctrl.device is None or not ctrl.last_state or not ctrl.last_state['oledOn']):
+                            break
+                        start = page * 128 + col
+                        end = min(start+57,page*128+128)
+                        if self.oled_frame is not None and self.oled_frame[start:end] == frame[start:end]:
+                            continue
+                        try:
+                            ctrl.command(0x21, bytes([page,col]) + frame[start:end])
+                        except (OSError, ValueError, RuntimeError):
+                            self.oled_frame = None
+                            break
+                    # Yield between reports so OLED redraws don't queue ahead of HID input.
+                    if self.stopping.wait(.006):
+                        break
+                else:
+                    continue
+                break
+            else:
+                with self.io:
+                    if self.oled_auto and epoch == self.oled_epoch and ctrl.device is not None:
+                        self.oled_frame = frame
+            self.stopping.wait(3)
         self.launch, self.launch_until = '', 0
 
     def source_list(self):
@@ -111,7 +177,7 @@ class App:
         if not self.owner.acquire(False):
             wire.json('fatal', error='已有控制会话，请先在另一个窗口断开')
             return
-        ctrl = Controller(self.args.device, self.args.mock)
+        ctrl = self.ctrl
         selected, feed, seen, held = '', None, 0, False
         try:
             wire.json('ready', mock=self.args.mock, video=True)
@@ -160,21 +226,31 @@ class App:
                         feed, seen, selected = None, 0, src
                         result['selected'] = selected
                     elif op == 'oledTest':
-                        result['state'] = ctrl.oled_test()
+                        with self.io:
+                            self.oled_auto = False
+                            self.oled_epoch += 1
+                            result['state'] = dict(ctrl.oled_test())
                     else:
                         code, payload = packet(m)
                         if code in (1, 2):
                             held = True
-                        result['state'] = ctrl.command(code, payload)
+                        with self.io:
+                            result['state'] = dict(ctrl.command(code, payload))
+                            if code in (0x20, 0x22):
+                                self.oled_frame = None
+                                self.oled_epoch += 1
+                                self.oled_auto = not self.args.no_oled_status and (code == 0x20 or bool(payload[0]))
                         if code == 3:
                             held = False
                 except (OSError, ValueError, RuntimeError) as exc:
                     result['error'] = str(exc)
                     if op != 'videoSelect':
-                        result['state'] = ctrl.last_state
+                        with self.io:
+                            result['state'] = None if ctrl.last_state is None else dict(ctrl.last_state)
                     if held and op in ('mouse', 'keyboard', 'status') and ctrl.device is not None:
                         try:
-                            result['state'] = ctrl.command(3)
+                            with self.io:
+                                result['state'] = dict(ctrl.command(3))
                             held = False
                         except (OSError, ValueError, RuntimeError):
                             pass
@@ -183,12 +259,15 @@ class App:
             try:
                 if held and (ctrl.device is not None or ctrl.mock):
                     try:
-                        ctrl.command(3)
+                        with self.io:
+                            ctrl.command(3)
                     except (OSError, ValueError, RuntimeError):
                         pass
                 if feed:
                     feed.close()
-                ctrl.close()
+                if self.args.mock:
+                    with self.io:
+                        ctrl.close()
             finally:
                 self.owner.release()
 
@@ -396,6 +475,7 @@ def main():
     p.add_argument('--web-dir', help='optional directory with the built React frontend')
     p.add_argument('--mock', action='store_true')
     p.add_argument('--no-browser', action='store_true')
+    p.add_argument('--no-oled-status', action='store_true', help='disable automatic OLED host status')
     p.add_argument('--list-devices',action='store_true',help='list CTRL and video devices without opening a camera stream')
     args = p.parse_args()
     if args.list_devices:
@@ -467,13 +547,21 @@ def main():
                     app.launch = ''
                     print('未自动打开浏览器，请手动访问 ' + url, flush=True)
             old_term = signal.signal(signal.SIGTERM, signal.default_int_handler)
+            monitor = None
+            if not args.mock:
+                monitor = threading.Thread(target=app.show_status, daemon=True)
+                monitor.start()
             try:
                 server.serve_forever()
             except KeyboardInterrupt:
                 pass
             finally:
                 app.stopping.set()
+                if monitor:
+                    monitor.join(timeout=2)
                 if app.owner.acquire(timeout=3):
+                    with app.io:
+                        app.ctrl.close()
                     app.owner.release()
                 signal.signal(signal.SIGTERM, old_term)
     except (OSError, ValueError) as exc:

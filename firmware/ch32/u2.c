@@ -123,7 +123,7 @@ static bool oled(void *p, uint8_t address, const uint8_t *bytes, size_t n)
         .context = p, .scl = scl, .sda = sda, .read_scl = read_scl,
         .read_sda = read_sda, .delay_us = delay_us
     };
-    return usb_online() && kvm_i2c_gpio_write(&bus, address, bytes, n);
+    return kvm_i2c_gpio_write(&bus, address, bytes, n);
 }
 
 #ifdef KVM_SINGLE_UPDATE
@@ -287,6 +287,10 @@ void board_run(void)
 {
     pump();
     usb_controller_service(&app, board_ms());
+#ifdef KVM_SINGLE_UPDATE
+    if (!rom_pending)
+#endif
+        kvm_controller_oled_idle(&app, board_ms());
 #ifdef KVM_MSC
     if (!rom_pending) usb_disk_service(disk_read8);
 #endif

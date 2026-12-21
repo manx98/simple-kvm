@@ -304,6 +304,45 @@ static void oled(void)
     }
 }
 
+static void oled_offline(void)
+{
+    mock_t m;
+    start(&m);
+    kvm_controller_oled_idle(&m.c, 499u);
+    assert(!m.i2c_calls);
+    m.i2c_error_at = 1;
+    kvm_controller_oled_idle(&m.c, 500u);
+    assert(!m.c.oled_offline);
+    kvm_controller_oled_idle(&m.c, 1000u);
+    assert(m.c.oled_offline && m.c.display_on);
+    assert(m.screen[1][22] == 0x46 && m.screen[1][104] == 0x41);
+    const uint8_t blank[128] = {0};
+    assert(!memcmp(m.screen[0],blank,128) && !memcmp(m.screen[3],blank,128));
+    unsigned count = m.i2c_calls;
+    kvm_controller_oled_idle(&m.c, 2000u);
+    assert(m.i2c_calls == count);
+    m.now = UINT32_MAX - 1000u;
+    assert(cmd(&m,KVM_CTRL_OLED_HEARTBEAT,NULL,0) == 0 && (m.reply[7] & 16));
+    assert(cmd(&m,KVM_CTRL_OLED_INIT,NULL,0) == 0 && !(m.reply[7] & 16));
+    m.now += KVM_CTRL_OLED_TIMEOUT_MS - 1;
+    kvm_controller_oled_idle(&m.c,m.now);
+    assert(!m.c.oled_offline);
+    assert(cmd(&m,KVM_CTRL_STATUS,NULL,0) == 0);
+    kvm_controller_oled_idle(&m.c,++m.now);
+    assert(m.c.oled_offline);
+    const uint8_t one = 1, zero = 0;
+    assert(cmd(&m,KVM_CTRL_OLED_HEARTBEAT,&one,1) == 0);
+    assert(!m.c.oled_offline && !m.c.display_on);
+    m.now += KVM_CTRL_OLED_TIMEOUT_MS;
+    kvm_controller_oled_idle(&m.c,m.now);
+    assert(m.c.oled_offline && m.c.display_on);
+    assert(cmd(&m,KVM_CTRL_OLED_DISPLAY,&zero,1) == 0);
+    m.now += KVM_CTRL_OLED_TIMEOUT_MS;
+    count = m.i2c_calls;
+    kvm_controller_oled_idle(&m.c,m.now);
+    assert(m.i2c_calls == count && !m.c.display_on);
+}
+
 int main(void)
 {
     reports();
@@ -311,5 +350,6 @@ int main(void)
     timers();
     switch_faults();
     oled();
+    oled_offline();
     puts("controller: framing, SPI faults, watchdog, RS2227 and OLED tests passed");
 }

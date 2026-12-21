@@ -3,13 +3,25 @@ import importlib.abc
 import importlib.util
 import io
 import sys
-import tarfile
+import lzma
+import struct
 import types
 import zipfile
 
 with zipfile.ZipFile(__loader__.archive) as bundle:
-    with tarfile.open(fileobj=io.BytesIO(bundle.read('payload.tar.xz')),mode='r:xz') as items:
-        payload={entry.name:items.extractfile(entry).read() for entry in items if entry.isfile()}
+    records = io.BytesIO(lzma.decompress(bundle.read('payload.xz')))
+payload = {}
+while True:
+    header = records.read(5)
+    if not header:
+        break
+    namesize,size = struct.unpack('<BI',header)
+    name = records.read(namesize).decode('utf8')
+    data = records.read(size)
+    if not name or name in payload or len(data) != size:
+        raise ValueError('Invalid client package')
+    payload[name] = data
+del records
 
 
 class Modules(importlib.abc.MetaPathFinder,importlib.abc.Loader):
