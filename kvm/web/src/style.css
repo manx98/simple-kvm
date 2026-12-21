@@ -533,14 +533,12 @@ body {
 .video-viewport .crop-lens{position:absolute;bottom:8px;right:8px;width:min(112px,22%);height:auto;aspect-ratio:1;image-rendering:pixelated;pointer-events:none;border:1px solid #48f3a0}
 .crop-lens[data-side=left]{left:8px;right:auto}
 
-.kvm-grabbed,.kvm-grabbed *{cursor:none!important}
-.kvm-grabbed+.fullscreen-toolbar{visibility:hidden;pointer-events:none}
-.kvm-grabbed+.fullscreen-toolbar .toolbar-fps-badge{visibility:visible}
-.toolbar-fps-badge.virtual-hover{outline:2px solid #9ff}
+.kvm-grabbed canvas{cursor:none}
+.kvm-virtual-cursor{position:absolute;z-index:3;width:11px;height:11px;border:2px solid #b7ffd5;border-radius:50%;box-shadow:0 0 2px 1px #000;transform:translate(-50%,-50%);pointer-events:none}
+.screen-container:not(.kvm-grabbed.show-local-cursor) .kvm-virtual-cursor,.kvm-virtual-cursor[hidden]{display:none}
 .kvm-pointer-settings{display:grid;grid-template-columns:auto minmax(0,1fr)}
 .kvm-pointer-settings label{white-space:nowrap}
 .kvm-pointer-settings input[type=range]{min-width:24px;width:100%}
-.kvm-float-exit:is(.virtual-hover,:focus-visible){outline:2px solid #9ff}
-.kvm-float-exit:is(.virtual-hover,:focus-visible):not(.virtual-drag)::after{visibility:visible}
+.kvm-float-exit:is(:hover,:focus-visible){outline:2px solid #9ff}
+.kvm-float-exit:is(:hover,:focus-visible):not(.virtual-drag)::after{visibility:visible}
 .kvm-float-exit.virtual-drag{background:#254658}
-.kvm-virtual-cursor{position:absolute;z-index:3;left:50%;top:50%;width:11px;height:11px;border:2px solid #b7ffd5;border-radius:50%;box-shadow:0 0 2px 1px #000;transform:translate(-50%,-50%);pointer-events:none}

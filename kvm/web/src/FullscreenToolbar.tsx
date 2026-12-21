@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { ReactNode, Ref, PointerEvent as ReactPointerEvent } from 'react';
+import type { ReactNode, PointerEvent as ReactPointerEvent } from 'react';
 import { readSetting, writeSetting, readSettingsCookie, clearSettingsCookie } from './hooks/browserSettings';
 import { DEFAULT_TOOLBAR_POSITION, validToolbarPosition, toolbarPixels, toolbarFraction, toolbarDragMoved, type ToolbarPosition } from './hooks/toolbarPosition';
 
@@ -12,11 +12,10 @@ function loadPosition():ToolbarPosition {
   return validToolbarPosition(legacy)?legacy:DEFAULT_TOOLBAR_POSITION;
 }
 
-export function FullscreenToolbar({children,fps,captureArea,badgeRef,onDragStart,onSaveFailure}:{
+export function FullscreenToolbar({children,fps,captured,onDragStart,onSaveFailure}:{
   children:ReactNode;
   fps:number;
-  captureArea:HTMLCanvasElement|null;
-  badgeRef:Ref<HTMLButtonElement>;
+  captured:boolean;
   onDragStart:()=>void;
   onSaveFailure:()=>void;
 }) {
@@ -27,19 +26,18 @@ export function FullscreenToolbar({children,fps,captureArea,badgeRef,onDragStart
   const suppressClick=useRef(false);
   const [dragging,setDragging]=useState(false);
   const [expanded,setExpanded]=useState(false);
-  const collapsed=!expanded||!!captureArea;
+  const collapsed=!expanded||captured;
   const space=()=>{
     const el=root.current;
     if(!el)return null;
-    const r=captureArea?.getBoundingClientRect();
-    return {left:r?.left??0,top:r?.top??0,width:r?.width??window.innerWidth,height:r?.height??window.innerHeight,toolbarWidth:el.offsetWidth,toolbarHeight:el.offsetHeight};
+    return {width:window.innerWidth,height:window.innerHeight,toolbarWidth:el.offsetWidth,toolbarHeight:el.offsetHeight};
   };
   const layout=()=>{
     const s=space(),el=root.current;
     if(!s||!el)return;
     const p=toolbarPixels(position.current,s);
-    el.style.left=s.left+p.x+'px';
-    el.style.top=s.top+p.y+'px';
+    el.style.left=p.x+'px';
+    el.style.top=p.y+'px';
     el.style.right='auto';
   };
   useLayoutEffect(()=>{
@@ -47,10 +45,10 @@ export function FullscreenToolbar({children,fps,captureArea,badgeRef,onDragStart
     if(validToolbarPosition(readSettingsCookie(COOKIE)) && writeSetting(PREF,position.current))clearSettingsCookie(COOKIE);
     const observer=new ResizeObserver(layout);
     if(root.current)observer.observe(root.current);
-    if(captureArea){setExpanded(false);observer.observe(captureArea);}
     window.addEventListener('resize',layout);
     return ()=>{observer.disconnect();window.removeEventListener('resize',layout);};
-  },[captureArea]);
+  },[]);
+  useLayoutEffect(()=>{if(captured)setExpanded(false);},[captured]);
   const save=()=>{
     if(!writeSetting(PREF,position.current))onSaveFailure();
   };
@@ -116,7 +114,7 @@ export function FullscreenToolbar({children,fps,captureArea,badgeRef,onDragStart
         {[5,11,17].map(y=><g key={y}><circle cx="6" cy={y} r="1.6"/><circle cx="12" cy={y} r="1.6"/></g>)}
       </svg>
     </button>}
-    <button ref={collapsed?badgeRef:null} type="button" className={collapsed?'toolbar-fps-badge':'fullscreen-exit-btn toolbar-collapse-toggle'}
+    <button type="button" className={collapsed?'toolbar-fps-badge':'fullscreen-exit-btn toolbar-collapse-toggle'}
       aria-expanded={!collapsed} aria-label={collapsed?'展开全屏工具栏':'折叠全屏工具栏'}
       title={collapsed?'点击展开工具栏 · 拖动调整位置':'折叠工具栏'}
       onPointerDown={collapsed?start:undefined}

@@ -23,8 +23,8 @@ export default function App(){
  const [showCursor,setShowCursor]=useState(()=>saved(cursorKey)!==false)
  const [frames,setFrames]=useState(0),[fps,setFPS]=useState(0),[bytes,setBytes]=useState(0)
  const [pending,setPending]=useState(false),[draft,setDraft]=useState(null)
- const bezel=useRef(null),screen=useRef(null),canvas=useRef(null),exit=useRef(null),fpsButton=useRef(null),cursor=useRef(null),native=useRef(null),socket=useRef(null),video=useRef(null)
- const ctx=useRef({seq:0,chosen:'',initialVideoList:true,gen:0,running:false,waiting:false,timer:0,keys:new Set(),buttons:0,dx:0,dy:0,dw:0,raf:0,grabbed:false,shortcut:0,hw:null,lastPoll:0})
+ const bezel=useRef(null),screen=useRef(null),canvas=useRef(null),exit=useRef(null),cursor=useRef(null),native=useRef(null),socket=useRef(null),video=useRef(null)
+ const ctx=useRef({seq:0,chosen:'',initialVideoList:true,gen:0,running:false,waiting:false,timer:0,keys:new Set(),buttons:0,dw:0,raf:0,grabbed:false,shortcut:0,hw:null,lastPoll:0})
  const c=ctx.current
  const [exitPosition]=useState(()=>{const v=saved(exitPositionKey);return validToolbarPosition(v)?v:{x:1,y:1}})
  const ready=!!hw, hidReady=!!hw?.hidReady
@@ -43,12 +43,11 @@ export default function App(){
  }
  function release(report=true,force=false){
   const had=c.grabbed||c.keys.size||c.buttons||c.shortcut
-  c.grabbed=false;c.menu=null;c.keys.clear();c.buttons=c.sentButtons=c.dw=0
-  fpsButton.current?.classList.remove('virtual-hover')
+  c.grabbed=false;c.menu=c.point=null;c.inside=false;c.keys.clear();c.buttons=c.dw=0
+  if(cursor.current)cursor.current.hidden=true
   setGrabbed(false); clearTimeout(c.shortcut); c.shortcut=0
   cancelAnimationFrame(c.raf);c.raf=0
   if(report&&(had||force))send('release',{},true)
-  if(screen.current&&document.pointerLockElement===screen.current)document.exitPointerLock()
  }
  function disconnect(){
   release();invalidateVideo();void native.current?.exit()
@@ -214,13 +213,10 @@ export default function App(){
   const id=++c.seq
   if(send(type,{...data,id})){c.action=id;setPending(true)}
  }
- const unit=x=>Math.max(0,Math.min(1,x))
- async function capture(e){
-  if(!c.hw?.hidReady||!c.bitmap||c.grabbed||c.edit||(e?.currentTarget===screen.current&&performance.now()<(c.skipCapture||0)))return
-  const rect=canvas.current.getBoundingClientRect(), hit=e?.target===canvas.current
-  c.x=hit?unit((e.clientX-rect.left)/rect.width):.5
-  c.y=hit?unit((e.clientY-rect.top)/rect.height):.5
-  try{await screen.current.requestPointerLock()}catch{setError('浏览器拒绝捕获鼠标')}
+ function capture(e){
+  if(!c.hw?.hidReady||!c.bitmap||c.grabbed||c.edit)return
+  if(e.currentTarget===screen.current&&(e.target!==canvas.current||performance.now()<(c.skipCapture||0)))return
+  screen.current.focus({preventScroll:true});c.grabbed=true;setGrabbed(true)
  }
  function shortcut(s){
   if(!c.hw?.hidReady||c.grabbed||c.shortcut||c.edit)return
@@ -254,11 +250,6 @@ export default function App(){
  useEffect(()=>{
   const v=bezel.current
   native.current=createNativeFullscreen(document,v,x=>{setFull(x);if(!x)release()},setError)
-  const lock=()=>{
-   if(document.pointerLockElement!==screen.current){if(c.grabbed)release();return}
-   if(!c.hw?.hidReady||!c.bitmap||c.edit){document.exitPointerLock();return}
-   c.grabbed=true;setGrabbed(true);schedule()
-  }
   const key=e=>{
    if(c.edit&&e.code==='Escape'&&e.type==='keydown'){e.preventDefault();endCrop();return}
    if(e.code==='Escape'&&document.fullscreenElement===v){
@@ -269,73 +260,81 @@ export default function App(){
     }
     return
    }
-   if(!c.grabbed||e.code==='Escape'||!supports(e.code))return
+   if(!c.grabbed||document.activeElement!==screen.current)return
+   if(e.code==='Escape'){if(e.type==='keydown')release();return}
+   if(!supports(e.code))return
    e.preventDefault();if(e.repeat)return
    if(e.type==='keydown')c.keys.add(e.code);else c.keys.delete(e.code)
    if(!send('keyboard',keyReport(c.keys)))release()
   }
-  const overMenu=rect=>{
-   const button=exit.current||fpsButton.current,box=button?.getBoundingClientRect()
-   const x=rect.left+c.x*rect.width,y=rect.top+c.y*rect.height
-   return box&&x>=box.left&&x<=box.right&&y>=box.top&&y<=box.bottom?button:null
+  const point=e=>{
+   if(e.target!==canvas.current)return null
+   const r=canvas.current.getBoundingClientRect()
+   const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+   return x>=0&&x<=1&&y>=0&&y<=1?{x:Math.round(x*32767),y:Math.round(y*32767)}:null
   }
-  const sendMouse=()=>{
-   const rect=canvas.current.getBoundingClientRect()
-   if(!rect.width||!rect.height){release();return}
-   const local=overMenu(rect),el=cursor.current,button=exit.current||fpsButton.current
-   if(el){el.style.left=c.x*100+'%';el.style.top=c.y*100+'%'}
-   button?.classList.toggle('virtual-hover',!!local)
+  const sendMouse=(p,wheel=0)=>{
+   if(p&&!send('mouseAbs',{...p,buttons:c.buttons,wheel}))release()
+  }
+  const schedule=()=>{if(!c.raf)c.raf=requestAnimationFrame(()=>{
+   c.raf=0;if(!c.grabbed||!c.inside||c.menu)return
    const wheel=clamp(c.dw)
-   if(c.menu||(local&&!c.buttons&&!c.sentButtons)){c.dw=0;return}
-   if(!send('mouseAbs',{buttons:c.buttons,x:Math.round(c.x*32767),y:Math.round(c.y*32767),wheel})){release();return}
-   c.dw-=wheel;c.sentButtons=c.buttons
-  }
-  const flush=()=>{c.raf=0;if(c.grabbed){sendMouse();if(Math.abs(c.dw)>=1)schedule()}}
-  const schedule=()=>{if(!c.raf)c.raf=requestAnimationFrame(flush)}
+   c.dw-=wheel;sendMouse(c.point,wheel)
+   if(Math.abs(c.dw)>=1)schedule()
+  })}
   const press=e=>{
    if(!c.grabbed||e.button<0||e.button>2)return
-   e.preventDefault();e.stopPropagation()
-   const b=[1,4,2][e.button],rect=canvas.current.getBoundingClientRect(),local=overMenu(rect)
+   const b=[1,4,2][e.button],p=point(e),local=exit.current?.contains(e.target)
    if(e.type==='mousedown'){
     if(local&&!c.buttons){
      if(e.button===0){
-      const box=local.getBoundingClientRect()
-      c.menu={button:local,x:c.x,y:c.y,dx:c.x*rect.width+rect.left-box.left,dy:c.y*rect.height+rect.top-box.top}
+      const box=exit.current.getBoundingClientRect()
+      c.menu={x:e.clientX,y:e.clientY,dx:e.clientX-box.left,dy:e.clientY-box.top}
       c.dw=0
      }
-     return
-    }
-    if(c.menu)return
-    c.buttons|=b
-   }else{
-    if(c.menu&&e.button===0){
-     const {next,button}=c.menu
-     c.menu=null
-     if(next){c.exitPosition=next;save(exitPositionKey,next);layoutExit();exit.current?.classList.remove('virtual-drag')}
-     else if(local===button){c.skipCapture=performance.now()+350;button===fpsButton.current?button.click():release()}
-     return
-    }
-    if(!(c.buttons&b))return
+    }else if(p&&!c.menu){
+     c.buttons|=b;c.point=p;sendMouse(p)
+    }else return
+   }else if(c.menu&&e.button===0){
+    const {next}=c.menu;c.menu=null
+    exit.current?.classList.remove('virtual-drag')
+    if(next){c.exitPosition=next;save(exitPositionKey,next);layoutExit()}
+    else if(local){c.skipCapture=performance.now()+350;release()}
+   }else if(c.buttons&b){
     c.buttons&=~b
-   }
-   sendMouse()
+    if(p)c.point=p
+    sendMouse(c.point)
+   }else return
+   e.preventDefault();e.stopPropagation()
   }
   const handlers={
-   pointerlockchange:lock,keydown:key,keyup:key,mousedown:press,mouseup:press,
+   keydown:key,keyup:key,mousedown:press,mouseup:press,
+   focusout:e=>{if(c.grabbed&&e.target===screen.current)release()},
    mousemove:e=>{
+    const p=point(e),marker=cursor.current
+    if(marker){
+     marker.hidden=!p||!!c.menu
+     if(p){marker.style.left=p.x/327.67+'%';marker.style.top=p.y/327.67+'%'}
+    }
     if(!c.grabbed)return
-    const rect=canvas.current.getBoundingClientRect()
-    if(!rect.width||!rect.height){release();return}
-    c.x=unit(c.x+e.movementX/rect.width);c.y=unit(c.y+e.movementY/rect.height)
     const d=c.menu,space=d&&exitSpace()
-    if(space&&(d.next||toolbarDragMoved((c.x-d.x)*rect.width,(c.y-d.y)*rect.height))){
-     d.next=toolbarFraction(c.x*rect.width-d.dx,c.y*rect.height-d.dy,space)
+    if(space&&(d.next||toolbarDragMoved(e.clientX-d.x,e.clientY-d.y))){
+     const r=canvas.current.getBoundingClientRect()
+     d.next=toolbarFraction(e.clientX-r.left-d.dx,e.clientY-r.top-d.dy,space)
      exit.current.classList.add('virtual-drag');layoutExit()
     }
-    schedule()
+    c.inside=!!p
+    if(p&&!d){c.point=p;schedule()}else c.dw=0
    },
-   wheel:e=>{if(!c.grabbed)return;e.preventDefault();const unit=e.deltaMode===1?3:e.deltaMode===2?1:100;c.dw=Math.max(-254,Math.min(254,c.dw-e.deltaY/unit*(c.sensitivity??100)/100));if(Math.abs(c.dw)>=1)schedule()},
-   contextmenu:e=>{if(c.grabbed)e.preventDefault()},
+   wheel:e=>{
+    if(!c.grabbed||c.menu)return
+    const p=point(e);if(!p)return
+    e.preventDefault();c.point=p;c.inside=true
+    const scale=e.deltaMode===1?3:e.deltaMode===2?1:100
+    c.dw=Math.max(-254,Math.min(254,c.dw-e.deltaY/scale*(c.sensitivity??100)/100))
+    if(Math.abs(c.dw)>=1)schedule()
+   },
+   contextmenu:e=>{if(c.grabbed&&point(e))e.preventDefault()},
    visibilitychange:()=>{if(document.hidden)release()}
   }
   const blur=()=>release()
@@ -377,13 +376,13 @@ export default function App(){
  return <main className="main-console">
   <section className="monitor-unit"><div className="monitor-casing">
    <div className="monitor-bezel-inner" ref={bezel}>
-    <div className={'screen-container'+(fill&&!draft?' fill-video':'')+(grabbed?' kvm-grabbed':'')} ref={screen} onClick={capture} tabIndex={0}>
+    <div className={'screen-container'+(fill&&!draft?' fill-video':'')+(grabbed?' kvm-grabbed':'')+(showCursor?' show-local-cursor':'')} ref={screen} onClick={capture} tabIndex={0}>
      <div className="crt-content">
       {frames===0&&<div className="kvm-signal" role="status">{videoError||(!session?'连接控制端后查看画面':videoRunning?'等待 MJPEG 帧…':sources.length?'请选择采集设备，或点击启动画面':'没有可用的 MJPEG 采集设备')}</div>}
-      <div className="video-viewport" hidden={frames===0}><canvas ref={canvas} className="display-surface" aria-label="远程画面"/>{grabbed&&!full&&<button ref={exit} type="button" className="kvm-float-exit" aria-label="退出捕获" onClick={e=>{if(!e.detail)release()}}><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3H4v14h5m4-11 4 4-4 4m4-4H8"/></svg></button>}{grabbed&&<i ref={cursor} className="kvm-virtual-cursor" hidden={!showCursor} aria-hidden="true"/>}{draft&&<ScreenCrop value={draft} onChange={setDraft} source={canvas} apply={()=>{if(valid(draft))endCrop(draft)}}/>}</div>
+      <div className="video-viewport" hidden={frames===0}><canvas ref={canvas} className="display-surface" aria-label="远程画面" onMouseLeave={()=>{if(cursor.current)cursor.current.hidden=true;c.inside=false;c.dw=0}}/><i ref={cursor} className="kvm-virtual-cursor" hidden aria-hidden="true"/>{grabbed&&!full&&<button ref={exit} type="button" className="kvm-float-exit" aria-label="退出捕获" onClick={e=>{if(!e.detail)release()}}><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3H4v14h5m4-11 4 4-4 4m4-4H8"/></svg></button>}{draft&&<ScreenCrop value={draft} onChange={setDraft} source={canvas} apply={()=>{if(valid(draft))endCrop(draft)}}/>}</div>
      </div>
     </div>
-    {full&&<FullscreenToolbar fps={fps} captureArea={grabbed?canvas.current:null} badgeRef={fpsButton} onDragStart={()=>release()} onSaveFailure={()=>{}}>
+    {full&&<FullscreenToolbar fps={fps} captured={grabbed} onDragStart={()=>release()} onSaveFailure={()=>{}}>
      <button className="fullscreen-exit-btn" onClick={()=>changeFill(!fill)}>{fill?'填满':'等比'}</button>
      {cursorToggle()}{cropButtons('fullscreen-exit-btn')}
      {usb(true)}<ShortcutPanel fullscreen disabled={!hidReady||grabbed||!!draft} onSend={shortcut} onRelease={()=>release(true,true)}/>

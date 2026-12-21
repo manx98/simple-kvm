@@ -5,7 +5,7 @@ const ctx=canvas.getContext('2d',{alpha:false}), keys=new Map()
 const shortcuts=Array.from(document.querySelectorAll('[data-key]'))
 const routes=Array.from(document.querySelectorAll('[data-route]'))
 let ws, video, state, chosen='', sourceRequest=0, id=0, initial=true, online=false, running=false, awaiting=false
-let generation=0, next, grabbed=false, buttons=0, x=.5, y=.5, wheel=0, timer=0, shortcut=0
+let generation=0, next, grabbed=false, buttons=0, point=null, inside=false, wheel=0, timer=0, shortcut=0
 let frames=0, started=0
 function send(type, payload={}, critical=false){
  const conn=type.startsWith('video')?video:ws
@@ -23,12 +23,11 @@ function status(){
 }
 function release(force=false){
  const had=grabbed||keys.size||buttons||shortcut
- grabbed=false;keys.clear();buttons=wheel=0
+ grabbed=inside=false;point=null;keys.clear();buttons=wheel=0
  cancelAnimationFrame(timer);timer=0
  clearTimeout(shortcut);shortcut=0
  if(force||had)send('release',{},true)
  box.classList.remove('grabbed')
- if(document.pointerLockElement===box)document.exitPointerLock()
  status()
 }
 function stop(text='画面已停止', notify=true){
@@ -146,7 +145,10 @@ src.onchange=()=>select(src.value)
 $('play').onclick=()=>running?stop():start()
 $('fill').onchange=()=>box.classList.toggle('fill',$('fill').checked)
 $('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else box.requestFullscreen().catch(()=>report('无法进入全屏'))}
-function capture(){if(state?.hidReady&&!canvas.hidden&&!grabbed)Promise.resolve(box.requestPointerLock()).catch(()=>report('无法捕获鼠标'))}
+function capture(e){
+ if(!state?.hidReady||canvas.hidden||grabbed||(e.currentTarget===box&&!pointAt(e)))return
+ box.focus({preventScroll:true});grabbed=true;box.classList.add('grabbed');status()
+}
 $('capture').onclick=capture;box.onclick=capture;$('release').onclick=()=>release(true)
 routes.forEach(b=>b.onclick=()=>send('switch',{route:+b.dataset.route}))
 $('oled-init').onclick=()=>send('oledInit')
@@ -170,17 +172,20 @@ function keyboard(){
  send('keyboard',{modifiers:mod,keys:pressed.length<=6?pressed:[]})
 }
 const step=v=>Math.max(-127,Math.min(127,Math.trunc(v)))
-const unit=v=>Math.max(0,Math.min(1,v))
+function pointAt(e){
+ if(e.target!==canvas)return null
+ const r=canvas.getBoundingClientRect(), fit=Math.min(r.width/canvas.width,r.height/canvas.height)
+ const fill=box.classList.contains('fill'),w=fill?r.width:canvas.width*fit,h=fill?r.height:canvas.height*fit
+ const x=(e.clientX-r.left-(r.width-w)/2)/w,y=(e.clientY-r.top-(r.height-h)/2)/h
+ return x>=0&&x<=1&&y>=0&&y<=1?{x:Math.round(x*32767),y:Math.round(y*32767)}:null
+}
+function mouse(w=0){if(point&&!send('mouseAbs',{...point,wheel:w,buttons}))release()}
 function move(){
- timer=0;if(!grabbed)return
- const w=step(wheel)
- if(send('mouseAbs',{x:Math.round(x*32767),y:Math.round(y*32767),wheel:w,buttons}))wheel-=w
- else release()
+ timer=0;if(!grabbed||!inside)return
+ const w=step(wheel);wheel-=w;mouse(w)
  if(grabbed&&Math.abs(wheel)>=1)timer=requestAnimationFrame(move)
 }
-document.addEventListener('pointerlockchange',()=>{
- if(document.pointerLockElement===box){x=y=.5;grabbed=true;box.classList.add('grabbed');status();move()}else release()
-})
+box.addEventListener('blur',()=>{if(grabbed)release()})
 for(const type of ['keydown','keyup'])document.addEventListener(type,e=>{
  if(!grabbed)return
  if(e.code==='Escape'){release();return}
@@ -190,25 +195,30 @@ for(const type of ['keydown','keyup'])document.addEventListener(type,e=>{
 },true)
 for(const type of ['mousedown','mouseup'])document.addEventListener(type,e=>{
  if(!grabbed)return
- e.preventDefault();e.stopPropagation()
- const bit=[1,4,2][e.button]||0
- if(type==='mousedown')buttons|=bit;else buttons&=~bit
- move()
+ const bit=[1,4,2][e.button],p=pointAt(e)
+ if(!bit)return
+ if(type==='mousedown'){
+  if(!p)return
+  buttons|=bit
+ }else{
+  if(!(buttons&bit))return
+  buttons&=~bit
+ }
+ if(p)point=p
+ e.preventDefault();e.stopPropagation();mouse()
 },true)
 document.addEventListener('mousemove',e=>{
  if(!grabbed)return
- const rect=canvas.getBoundingClientRect(), scale=+$('speed').value/100
- const fit=Math.min(rect.width/canvas.width,rect.height/canvas.height)
- const fill=box.classList.contains('fill')
- x=unit(x+e.movementX*scale/(fill?rect.width:canvas.width*fit))
- y=unit(y+e.movementY*scale/(fill?rect.height:canvas.height*fit))
- if(!timer)timer=requestAnimationFrame(move)
+ const p=pointAt(e);inside=!!p
+ if(p){point=p;if(!timer)timer=requestAnimationFrame(move)}else wheel=0
 })
 document.addEventListener('wheel',e=>{
- if(!grabbed)return
- e.preventDefault();wheel-=Math.sign(e.deltaY);move()
+ const p=grabbed&&pointAt(e)
+ if(!p)return
+ e.preventDefault();point=p;inside=true;wheel-=Math.sign(e.deltaY)
+ if(!timer)timer=requestAnimationFrame(move)
 },{passive:false})
-document.addEventListener('contextmenu',e=>{if(grabbed)e.preventDefault()})
+document.addEventListener('contextmenu',e=>{if(grabbed&&pointAt(e))e.preventDefault()})
 window.addEventListener('blur',()=>release())
 document.addEventListener('visibilitychange',()=>{if(document.hidden)release()})
 window.addEventListener('pagehide',close)
