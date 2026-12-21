@@ -100,11 +100,11 @@ def sources(mock=False):
 
 
 class Feed:
-    def __init__(self, path, size, fps, mock_image=None):
+    def __init__(self, path, size, fps, mock_image=None, exact=False):
         self.stop = threading.Event()
         self.seq, self.frame, self.error = 0, None, ''
         self.lock = threading.Lock()
-        self.worker = threading.Thread(target=self._run, args=(path,size,fps,mock_image), daemon=True)
+        self.worker = threading.Thread(target=self._run, args=(path,size,fps,mock_image,exact), daemon=True)
         self.worker.start()
 
     def get(self):
@@ -120,7 +120,7 @@ class Feed:
             self.seq += 1
             self.frame = data
 
-    def _run(self, path, size, fps, mock_image):
+    def _run(self, path, size, fps, mock_image, exact):
         try:
             if mock_image is not None:
                 while not self.stop.is_set():
@@ -128,17 +128,17 @@ class Feed:
                     self.stop.wait(1/12)
                 return
             if os.name=='nt':
-                self.capture_windows(path,size,fps)
+                self.capture_windows(path,size,fps,exact)
             else:
-                self.capture(path,size,fps)
+                self.capture(path,size,fps,exact)
         except (OSError, ValueError) as exc:
             if not self.stop.is_set():
                 with self.lock:
                     self.error = 'MJPEG 采集失败：{}'.format(exc)
 
-    def capture_windows(self,path,size,fps):
+    def capture_windows(self,path,size,fps,exact):
         # A driver can block ReadSample. A disposable child makes release bounded.
-        argv=[sys.executable,sys.argv[0],'--_windows-capture',path,str(size[0]),str(size[1]),str(fps)]
+        argv=[sys.executable,sys.argv[0],'--_windows-capture',path,str(size[0]),str(size[1]),str(fps),str(int(exact))]
         proc=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                               stdin=subprocess.DEVNULL,creationflags=0x08000000)
         last=[time.monotonic()]
@@ -180,7 +180,7 @@ class Feed:
             proc.stdout.close();proc.stderr.close()
             worker.join()
 
-    def capture(self, path, size, fps):
+    def capture(self, path, size, fps, exact=False):
         fd = open_node(path)
         mapped, started = [], False
         try:
@@ -189,6 +189,8 @@ class Feed:
             fmt = ioctl(fd, 5, fmt)
             if fmt.fmt.raw[2] != M:
                 raise OSError('驱动未提供 MJPEG 格式')
+            if exact and tuple(fmt.fmt.raw[:2]) != size:
+                raise OSError('采集卡不支持所选分辨率')
             rate = Parm(type=1)
             rate.raw[2], rate.raw[3] = 1, fps
             try:

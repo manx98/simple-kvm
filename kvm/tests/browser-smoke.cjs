@@ -32,20 +32,28 @@ async function test(){
   assert(log.includes('Simple KVM '+url),log)
   browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',headless:true})
   const page=await browser.newPage()
+  page.setDefaultTimeout(10000)
   const errors=[]
-  const controls=[]
-  page.on('websocket',s=>s.on('framesent',event=>{
-    if(typeof event.payload==='string'){
-      const frame=JSON.parse(event.payload)
-      if(frame.type!=='hello')controls.push(frame)
-    }
-  }))
+  const controls=[], videoTraffic=[], replies=[]; let stall=false, withheld
+  page.on('websocket',s=>{
+    const video=new URL(s.url()).pathname==='/video'
+    s.on('framesent',event=>{
+      if(typeof event.payload==='string'){
+        const frame=JSON.parse(event.payload)
+        if(frame.type!=='hello')(video?videoTraffic:controls).push(frame)
+      }
+    })
+    if(!video)s.on('framereceived',event=>{
+      if(typeof event.payload==='string')replies.push(JSON.parse(event.payload))
+    })
+  })
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
   let onlyB=false, failFrame=false, listReplies=0
-  if(!noVideo)await page.routeWebSocket('**/ws',client=>{
+  if(!noVideo)await page.routeWebSocket('**/video',client=>{
     const server=client.connectToServer()
     server.onMessage(data=>{
+      if(stall&&typeof data!=='string'){withheld=()=>client.send(data);return}
       let msg
       if(typeof data==='string')try{msg=JSON.parse(data)}catch{}
       if(failFrame&&(typeof data!=='string'||msg?.type==='videoWait')){
@@ -124,6 +132,11 @@ async function test(){
       return [css.animationName,css.opacity,css.filter]
     }),['none','1','none'])
     await expectColor('green')
+    const resolution=page.getByLabel('采集分辨率')
+    await resolution.selectOption('1920x1080')
+    await page.waitForFunction(()=>document.querySelector('[aria-label="采集分辨率"]').value==='1920x1080')
+    assert(videoTraffic.some(m=>m.type==='videoSelect'&&m.size==='1920x1080'))
+    await expectColor('green')
     const calib=page.getByRole('button',{name:'屏幕校正',exact:true})
     const dimensions=(w,h)=>page.waitForFunction(([x,y])=>{
       const c=document.querySelector('canvas')
@@ -153,7 +166,7 @@ async function test(){
     await page.keyboard.press('ArrowUp')
     await page.keyboard.press('Enter')
     await dimensions(321,189)
-    assert(!controls.slice(beforeCrop).some(m=>m.type==='mouse'||m.type==='keyboard'),'crop edit leaked HID input')
+    assert(!controls.slice(beforeCrop).some(m=>['mouse','mouseAbs','keyboard'].includes(m.type)),'crop edit leaked HID input')
     await calib.click()
     await dimensions(640,360)
     await page.keyboard.press('Escape')
@@ -174,13 +187,13 @@ async function test(){
     await expectColor('green')
     assert(await page.locator('canvas').evaluate(c=>c.width===640&&c.height===360))
     await page.getByRole('button',{name:'捕获键鼠',exact:true}).click()
-    await page.getByText('输入已捕获 · Esc 退出').waitFor()
-    const beforeLoss=controls.length
+    await page.getByRole('button',{name:'退出捕获',exact:true}).and(page.locator(':enabled')).waitFor()
+    const beforeLoss=controls.length, beforeVideo=videoTraffic.length
     onlyB=true
     failFrame=true
     const refresh=page.getByRole('button',{name:'刷新设备',exact:true})
     await page.getByText('原采集设备已断开，请重新选择').waitFor()
-    await page.getByText('输入已捕获 · Esc 退出').waitFor({state:'hidden'})
+    await page.getByRole('button',{name:'退出捕获',exact:true}).and(page.locator(':enabled')).waitFor({state:'hidden'})
     const beforeRefresh=listReplies
     await refresh.click()
     for(let i=0;i<20&&listReplies===beforeRefresh;i++)await page.waitForTimeout(50)
@@ -189,7 +202,7 @@ async function test(){
     assert(await page.locator('canvas').isHidden())
     const lossTraffic=controls.slice(beforeLoss)
     assert(lossTraffic.some(m=>m.type==='release'))
-    assert(!lossTraffic.some(m=>m.type==='videoSelect'),'automatically switched after unplug')
+    assert(!videoTraffic.slice(beforeVideo).some(m=>m.type==='videoSelect'),'automatically switched after unplug')
     await page.getByLabel('视频输入设备').selectOption('mock-b')
     await expectColor('red')
     await page.getByRole('button',{name:'断开连接',exact:true}).click()
@@ -226,23 +239,111 @@ async function test(){
   await page.waitForTimeout(150)
   assert(controls.some(x=>x.type==='keyboard'&&x.modifiers===5&&x.keys[0]===0x4c))
   assert(controls.some(x=>x.type==='release'))
+  const cursorPref=panel.getByLabel('显示本地光标')
+  await cursorPref.uncheck()
+  assert.equal(await page.evaluate(()=>localStorage.getItem('simple-kvm.local-cursor')),'false')
   await page.getByRole('button',{name:'捕获键鼠',exact:true}).click()
-  await page.getByText('输入已捕获 · Esc 退出').waitFor()
-  assert(!controls.some(x=>x.type==='mouse'&&x.buttons!==0),'capture click leaked')
+  await page.getByRole('button',{name:'退出捕获',exact:true}).and(page.locator(':enabled')).waitFor()
+  assert(!controls.some(x=>['mouse','mouseAbs'].includes(x.type)&&x.buttons!==0),'capture click leaked')
   await page.keyboard.down('KeyA')
   await page.keyboard.up('KeyA')
+  for(let i=0;i<30&&!controls.some(x=>x.type==='keyboard'&&x.keys[0]===4);i++)await page.waitForTimeout(25)
   assert(controls.some(x=>x.type==='keyboard'&&x.keys[0]===4))
-  const releases=controls.filter(x=>x.type==='release').length
-  await page.evaluate(()=>document.exitPointerLock())
-  await page.getByText('输入已捕获 · Esc 退出').waitFor({state:'hidden'})
-  assert(controls.filter(x=>x.type==='release').length>releases)
+  const exitCapture=page.getByRole('button',{name:'退出捕获',exact:true})
+  const captureButton=page.getByRole('button',{name:'捕获键鼠',exact:true})
+  const move=(x,y)=>screen.evaluate((node,[movementX,movementY])=>node.dispatchEvent(
+    new MouseEvent('mousemove',{bubbles:true,movementX,movementY})),[x,y])
+  const waitTraffic=async(fn)=>{
+    for(let i=0;i<50&&!fn();i++)await page.waitForTimeout(20)
+    assert(fn())
+  }
+  const checkExit=async(showCursor)=>{
+    await exitCapture.waitFor()
+    assert(await screen.evaluate(el=>document.pointerLockElement===el))
+    assert.equal(await page.locator('.kvm-virtual-cursor').isVisible(),showCursor)
+    const beforeMove=controls.length
+    await move(-100000,100000)
+    await waitTraffic(()=>controls.slice(beforeMove).some(m=>m.type==='mouseAbs'&&m.x===0&&m.y===32767))
+    const rect=await page.locator('canvas').boundingBox(), menu=await exitCapture.boundingBox()
+    await move(menu.x+menu.width/2-rect.x,menu.y+menu.height/2-rect.y-rect.height)
+    await page.locator('.virtual-hover').waitFor()
+    const beforeDrag=controls.length
+    await page.mouse.down()
+    await move(-95,-65)
+    await page.locator('.virtual-drag').waitFor()
+    await page.mouse.up()
+    await page.locator('.virtual-drag').waitFor({state:'hidden'})
+    const after=await exitCapture.boundingBox()
+    assert(after.x<menu.x-70&&after.y<menu.y-40,'exit box did not follow drag')
+    assert(await screen.evaluate(el=>document.pointerLockElement===el),'drag ended capture')
+    assert(!controls.slice(beforeDrag).some(m=>['release','mouseAbs','mouse'].includes(m.type)),'drag leaked to remote')
+    assert(await page.evaluate(()=>localStorage.getItem('simple-kvm.capture-exit')))
+    const beforeShift=controls.length
+    await page.keyboard.down('ShiftLeft')
+    await waitTraffic(()=>controls.slice(beforeShift).some(m=>m.type==='keyboard'&&m.modifiers===2))
+    const before=controls.length
+    await page.mouse.down()
+    await page.mouse.up()
+    await exitCapture.waitFor({state:'hidden'})
+    await waitTraffic(()=>controls.slice(before).some(m=>m.type==='release'))
+    await page.keyboard.up('ShiftLeft')
+    await page.keyboard.press('KeyB')
+    await page.waitForTimeout(120)
+    assert.equal(controls.slice(before).filter(m=>m.type==='release').length,1)
+    assert(!controls.slice(before).some(m=>['mouse','mouseAbs','keyboard'].includes(m.type)),'menu click leaked: '+JSON.stringify(controls.slice(before)))
+  }
+  if(!noVideo){
+    stall=true
+    await waitTraffic(()=>withheld)
+    const before=controls.length, beforeReply=replies.length
+    await page.keyboard.press('KeyC')
+    await waitTraffic(()=>controls.slice(before).some(m=>m.type==='keyboard'&&m.keys[0]===6))
+    await waitTraffic(()=>replies.slice(beforeReply).some(m=>m.action==='keyboard'&&m.state?.hidReady&&!m.error))
+    stall=false;withheld()
+  }
+  await checkExit(false)
+  await cursorPref.check()
+  await captureButton.click()
+  await exitCapture.waitFor()
+  await page.evaluate(()=>document.exitPointerLock()) // Chromium Escape is browser-owned
+  await exitCapture.waitFor({state:'hidden'})
+  await page.getByRole('button',{name:'全屏',exact:true}).click()
+  await page.waitForFunction(()=>!!document.fullscreenElement)
+  const standaloneExit=page.getByRole('button',{name:'退出全屏',exact:true})
+  await standaloneExit.waitFor()
+  const fpsBadge=page.getByRole('button',{name:'展开全屏工具栏'})
+  assert.equal(await page.getByText(/^[0-9.]+ FPS$/).count(),0,'expanded toolbar duplicated FPS')
+  await page.getByRole('button',{name:'折叠全屏工具栏'}).click()
+  await fpsBadge.waitFor()
+  assert.match(await fpsBadge.innerText(),/^[0-9.]+ FPS$/)
+  await page.waitForTimeout(350)
+  await page.locator('canvas').click({position:{x:40,y:130}})
+  assert(await fpsBadge.isVisible(),'collapsed FPS hidden by capture')
+  await page.waitForFunction(()=>!!document.pointerLockElement)
+  assert.equal(await page.locator('.kvm-float-exit').count(),0,'fullscreen showed a separate capture exit')
+  await page.locator('.kvm-virtual-cursor').waitFor()
+  const hidBeforeEscape=controls.length
+  await page.evaluate(()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true})))
+  await page.waitForFunction(()=>!document.pointerLockElement)
+  assert(await page.evaluate(()=>!!document.fullscreenElement),'releasing capture closed fullscreen')
+  assert(!controls.slice(hidBeforeEscape).some(m=>m.type==='keyboard'&&m.keys?.includes(0x29)),'Escape was sent to remote HID')
+  await fpsBadge.click()
+  assert.equal(await page.getByText(/^[0-9.]+ FPS$/).count(),0,'re-expanded toolbar duplicated FPS')
+  await standaloneExit.click()
+  await page.waitForFunction(()=>!document.fullscreenElement)
+  await page.getByRole('button',{name:'全屏',exact:true}).click()
+  await page.waitForFunction(()=>!!document.fullscreenElement)
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(()=>!document.fullscreenElement)
+  assert(!controls.some(f=>f.type.startsWith('video')),'video used control socket')
+  assert(!videoTraffic.some(f=>!f.type.startsWith('video')),'HID used video socket')
   await page.getByRole('button',{name:'断开连接',exact:true}).click()
   await page.getByRole('button',{name:'连接',exact:true}).waitFor()
   assert.equal(await toggle.getAttribute('data-smoke-marker'),'same-button')
   assert(await page.getByLabel('访问令牌').isEnabled())
   assert.equal(await page.getByLabel('访问令牌').inputValue(),token)
   assert.deepEqual(errors,[])
-  console.log('Chromium: token / PC2 / disconnect / OLED / shortcut / pointer lock / key + release OK' + (noVideo?' (video not tested)':' / MJPEG 640x360'))
+  console.log('Chromium: token / PC2 / disconnect / OLED / shortcut / bounded absolute pointer / cursor switch / draggable exit / fullscreen FPS / isolated video + HID OK' + (noVideo?' (video not tested)':' / MJPEG 640x360'))
 }
 test().catch(e=>{console.error(e,log);process.exitCode=1}).finally(async()=>{
   await browser?.close()

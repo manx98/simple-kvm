@@ -1,0 +1,2 @@
+#define DISK_U1_ADDR UP_FREE
+#define DISK_REMOTE_BYTES 256u

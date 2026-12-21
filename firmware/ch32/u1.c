@@ -17,6 +17,9 @@ static volatile struct {
 #ifdef KVM_MSC
 #include "../msc/disk.h"
 _Static_assert(DISK_U1_ADDR==UP_FREE && DISK_U1_ADDR+DISK_REMOTE_BYTES<=UP_DISK_RECORD,"U1 disk overlaps partitions");
+static _Alignas(4) uint8_t tx[KVM_SPI_SIZE], rx[KVM_DISK_FRAME+1];
+static _Alignas(4) uint8_t disk_reply[KVM_DISK_FRAME];
+static bool disk_block_reply, disk_ready;
 #endif
 static up_receive updater;
 static uint32_t commit_ms;
@@ -30,6 +33,14 @@ static void handle_frame(const uint8_t *frame, uint32_t now)
     }
     unsigned op=frame[2];
     if (op==KVM_SPI_POLL) { DIAG(poll); return; }
+#ifdef KVM_MSC
+    if (op==KVM_SPI_DISK_CLOCK) {
+        disk_block_reply=disk_ready && frame[1]==disk_reply[1];
+        disk_ready=false;
+        return;
+    }
+    disk_ready=false;
+#endif
     if (op<UP_BEGIN) {
         if (!updater.committed && (!updater.active
 #ifdef KVM_MSC
@@ -46,12 +57,22 @@ static void handle_frame(const uint8_t *frame, uint32_t now)
     }
     const uint8_t *p=frame+3;
 #ifdef KVM_MSC
-    if (op==KVM_SPI_DISK_READ) {
+    if (op==KVM_SPI_DISK_READ || op==KVM_SPI_DISK_BLOCK) {
         const uint32_t at=up_u16(p);
         const uint16_t n=up_u16(p+6);
-        const bool allow=!updater.active&&!updater.committed && !(at&7u) &&
-            at<n && up_disk_valid(&up_board_flash,n,up_u32(p+2));
+        const unsigned size=op==KVM_SPI_DISK_BLOCK?KVM_DISK_CHUNK:8;
+        const bool allow=!updater.active&&!updater.committed && !(at&(size-1)) &&
+            at+size<=n && up_disk_valid(&up_board_flash,n,up_u32(p+2));
         const uint8_t *bytes=allow?up_board_flash.read(DISK_U1_ADDR+at):NULL;
+        if (allow && op==KVM_SPI_DISK_BLOCK) {
+            disk_reply[0]=KVM_DISK_MARKER; disk_reply[1]=frame[1]; disk_reply[2]=p[0]; disk_reply[3]=p[1];
+            memcpy(disk_reply+KVM_DISK_HEADER,bytes,KVM_DISK_CHUNK);
+            uint32_t crc=kvm_disk_crc32(disk_reply);
+            for (unsigned i=0;i<4;++i) { disk_reply[KVM_DISK_BODY+i]=(uint8_t)crc; crc>>=8; }
+            kvm_spi_pack(upgrade_ack,KVM_SPI_ACK,frame[1],KVM_SPI_OK,NULL);
+            upgrade_reply=disk_ready=true;
+            return;
+        }
         kvm_spi_pack(upgrade_ack,KVM_SPI_ACK,frame[1],allow?KVM_SPI_OK:KVM_SPI_INVALID,bytes);
         upgrade_reply=true;return;
     }
@@ -86,7 +107,9 @@ static void handle_frame(const uint8_t *frame, uint32_t now)
 }
 #endif
 
+#ifndef KVM_MSC
 static _Alignas(4) uint8_t tx[KVM_SPI_SIZE], rx[KVM_SPI_SIZE + 1];
+#endif
 static bool armed, seen_low;
 static uint32_t low_since;
 
@@ -156,13 +179,21 @@ static void stop_dma(void)
     dma_barrier();
     spi_reset(); /* clear stale preloaded bytes even after a partial frame */
     armed = seen_low = false;
+#ifdef KVM_MSC
+    disk_block_reply=false;
+#endif
 }
 
 static void arm(void)
 {
     if (!pa_read(NSS)) return;
+    unsigned len=KVM_SPI_SIZE;
+#ifdef KVM_MSC
+    if (disk_block_reply) len=KVM_DISK_FRAME;
+    else
+#endif
 #ifdef KVM_SINGLE_UPDATE
-    if (upgrade_reply) memcpy(tx,upgrade_ack,sizeof tx);
+    if (upgrade_reply) memcpy(tx,upgrade_ack,KVM_SPI_SIZE);
     else
 #endif
     kvm_hid_spi_preload(&target, tx);
@@ -175,9 +206,14 @@ static void arm(void)
     DMA1_Channel2->PADDR = (uint32_t)(uintptr_t)&SPI1->DATAR;
     DMA1_Channel3->PADDR = (uint32_t)(uintptr_t)&SPI1->DATAR;
     DMA1_Channel2->MADDR = (uint32_t)(uintptr_t)rx;
-    DMA1_Channel3->MADDR = (uint32_t)(uintptr_t)tx;
-    DMA1_Channel2->CNTR = sizeof rx; /* extra byte catches an overlong transaction */
-    DMA1_Channel3->CNTR = sizeof tx;
+    DMA1_Channel3->MADDR = (uint32_t)(uintptr_t)
+#ifdef KVM_MSC
+        (disk_block_reply?disk_reply:tx);
+#else
+        tx;
+#endif
+    DMA1_Channel2->CNTR = len+1; /* extra byte catches an overlong transaction */
+    DMA1_Channel3->CNTR = len;
     dma_barrier();
     DMA1_Channel2->CFGR = DMA_CFGR2_PL | DMA_CFGR2_MINC | DMA_CFGR2_EN;
     DMA1_Channel3->CFGR = DMA_CFGR3_PL_1 | DMA_CFGR3_DIR | DMA_CFGR3_MINC | DMA_CFGR3_EN;
@@ -212,7 +248,12 @@ void board_start(void)
 void board_run(void)
 {
     usb_poll(true); /* self powered from J1; J2 VBUS is not wired */
-    if (usb_take_link_change()) { DIAG(usb_rearm); stop_dma(); }
+    if (usb_take_link_change()) {
+        DIAG(usb_rearm); stop_dma();
+#ifdef KVM_MSC
+        disk_ready=false;
+#endif
+    }
     uint32_t now = board_ms();
     /* Sample the sticky rise before the pin. If NSS rises between the
      * samples, a stale low must never be paired with the new pending edge.
@@ -230,7 +271,13 @@ void board_run(void)
         if (rise) {
             DIAG(nss_overlap);
             stop_dma();
-        } else if (now - low_since >= 3) {
+        } else if (now - low_since >=
+#ifdef KVM_MSC
+                   (disk_block_reply?8u:3u)
+#else
+                   3u
+#endif
+        ) {
             DIAG(nss_timeout);
             stop_dma();
         }
@@ -253,10 +300,17 @@ void board_run(void)
         if (bad_count) DIAG(dma_count);
         if (bad_dma) DIAG(dma_error);
         if (bad_spi) DIAG(spi_error);
+#ifdef KVM_MSC
+        const bool was_disk_block=disk_block_reply;
+#endif
         stop_dma();
         /* USB bus reset/suspend still clears or blocks HID reports; no VBUS sense. */
 #ifdef KVM_SINGLE_UPDATE
-        if (valid) handle_frame(rx,now);
+        if (valid
+#ifdef KVM_MSC
+            && !was_disk_block
+#endif
+        ) handle_frame(rx,now);
 #else
         if (valid) {
             if (!kvm_spi_valid(rx,KVM_SPI_SIZE,KVM_SPI_REQ)) DIAG(invalid_packet);

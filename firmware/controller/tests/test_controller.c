@@ -304,6 +304,20 @@ static void oled(void)
     }
 }
 
+static void release_after_storage_reply(void)
+{
+    mock_t m;
+    const uint8_t disk[KVM_SPI_PAYLOAD] = {0x55,0x66,0x77};
+    start(&m);
+    m.c.next_seq = 11;
+    kvm_spi_pack(m.ack, KVM_SPI_ACK, 11, KVM_SPI_OK, disk);
+    assert(cmd(&m, 3, NULL, 0) == KVM_CTRL_OK);
+    assert(m.last_tx[1] != 11 && m.releases == 1 && !(m.reply[7] & 4));
+    m.fault = BAD_PAD;
+    assert(cmd(&m, 3, NULL, 0) == KVM_CTRL_SPI_UNKNOWN);
+    assert(m.reply[7] & 4);
+}
+
 static void oled_offline(void)
 {
     mock_t m;
@@ -343,13 +357,36 @@ static void oled_offline(void)
     assert(m.i2c_calls == count && !m.c.display_on);
 }
 
+static void absolute_spi(void)
+{
+    mock_t m;
+    start(&m);
+    const uint8_t absolute[6] = { 1, 0x56, 0x12, 0xff, 0x7f, 0xff };
+    const uint8_t invalid[6] = { 0, 0, 0x80, 0, 0, 0 };
+    assert(cmd(&m, KVM_CTRL_MOUSE_ABS, invalid, 6) == KVM_CTRL_INVALID);
+    assert(cmd(&m, KVM_CTRL_MOUSE_ABS, absolute, 5) == KVM_CTRL_INVALID);
+    assert(cmd(&m, KVM_CTRL_MOUSE_ABS, absolute, 6) == KVM_CTRL_OK);
+    assert(m.last_tx[2] == KVM_SPI_MOUSE_ABS && !memcmp(m.last_tx+3, absolute, 6));
+    assert(!m.last_tx[9] && !m.last_tx[10]);
+    assert(cmd(&m, KVM_CTRL_MOUSE, move, 4) == KVM_CTRL_BUSY);
+    m.now += 300;
+    assert(cmd(&m, KVM_CTRL_STATUS, NULL, 0) == KVM_CTRL_OK);
+    assert(m.last_tx[2] == KVM_SPI_KEEPALIVE);
+    assert(!memcmp(m.last_tx+3, (const uint8_t[8]){0}, 8));
+    assert(cmd(&m, KVM_CTRL_RELEASE, NULL, 0) == KVM_CTRL_OK);
+    assert(m.last_tx[2] == KVM_SPI_RELEASE);
+    assert(cmd(&m, KVM_CTRL_MOUSE, move, 4) == KVM_CTRL_OK);
+}
+
 int main(void)
 {
+    absolute_spi();
     reports();
     spi_faults();
     timers();
     switch_faults();
     oled();
     oled_offline();
+    release_after_storage_reply();
     puts("controller: framing, SPI faults, watchdog, RS2227 and OLED tests passed");
 }

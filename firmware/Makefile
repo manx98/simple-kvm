@@ -76,7 +76,7 @@ build: verify-sdk
 	@sed -E 's/^([[:space:]]*li[[:space:]]+t0,[[:space:]]*)0x88([[:space:]]|$$)/\10x1800\2/' "$(STARTUP)" > "$(DIR)/u1-boot-startup.S"
 	@grep -Eq '^[[:space:]]*li[[:space:]]+t0,[[:space:]]*0x1800([[:space:]]|$$)' "$(DIR)/u1-boot-startup.S"
 	$(CROSS)gcc $(filter-out -T$(S)/Ld/Link.ld,$(FLAGS)) -T$(DIR)/u1-boot.ld -DKVM_U1=1 $(DIR)/u1-boot-startup.S $(BOOT) -Wl,-Map=$(DIR)/u1-boot.map -o $(DIR)/u1-boot.elf
-	$(CROSS)gcc $(filter-out -T$(S)/Ld/Link.ld,$(FLAGS)) -T$(DIR)/u1-app.ld $(if $(filter 1,$(SPI_DIAG)),-DKVM_SPI_DIAGNOSTICS) $(if $(filter 1,$(SPI_TRACE)),-DKVM_SPI_EDGE_TRACE) $(DISK_FLAGS) -DKVM_SINGLE_UPDATE -DKVM_U1=1 -DKVM_ENUMERATE=$(ENABLE) -DKVM_VID=$(VID) \
+	$(CROSS)gcc $(filter-out -T$(S)/Ld/Link.ld,$(FLAGS)) -T$(DIR)/u1-app.ld -flto $(if $(filter 1,$(SPI_DIAG)),-DKVM_SPI_DIAGNOSTICS) $(if $(filter 1,$(SPI_TRACE)),-DKVM_SPI_EDGE_TRACE) $(DISK_FLAGS) -DKVM_SINGLE_UPDATE -DKVM_U1=1 -DKVM_ENUMERATE=$(ENABLE) -DKVM_VID=$(VID) \
 	  -DKVM_PID=$(HID_PID) -DKVM_OTHER_PID=$(CTRL_PID) $(COMMON) $(U1) \
 	  -Wl,-Map=$(DIR)/u1-hid.map -o $(DIR)/u1-hid.elf
 	$(CROSS)gcc $(FLAGS) $(DISK_FLAGS) -DKVM_SINGLE_UPDATE -DKVM_U1=0 -DKVM_ENUMERATE=$(ENABLE) -DKVM_VID=$(VID) \
@@ -89,12 +89,17 @@ test: verify-sdk
 	@mkdir -p .build/test
 	@$(CC) -std=gnu11 -O2 $(WARN) $(INC) -DKVM_U1=1 ch32/tests/registers.c \
 	  hid/kvm_hid.c hid/hid_usb.c -o .build/test/u1
+	@$(CC) -std=gnu11 -O2 $(WARN) $(INC) -Ich32/tests -DKVM_U1=1 -DKVM_MSC -DKVM_SINGLE_UPDATE \
+	  ch32/tests/registers.c hid/kvm_hid.c hid/hid_usb.c update/receive.c -o .build/test/u1-disk
 	@$(CC) -std=gnu11 -O2 $(WARN) $(INC) -DKVM_U1=0 -DKVM_OLED_ADDR=$(OLED_ADDR) \
 	  ch32/tests/registers.c controller/controller.c controller/usb_queue.c \
 	  shared/i2c_bitbang.c -o .build/test/u2
 	@$(CC) -std=c11 -O2 $(WARN) ../tests/test_msc_bot.c msc/bot.c -o .build/test/msc
 	@.build/test/msc
+	@$(CC) -std=c11 -O2 $(WARN) ../tests/test_msc_read_exchange.c -o .build/test/msc-read
+	@.build/test/msc-read
 	@$(CC) -std=c11 -O2 $(WARN) -DKVM_MSC ../tests/test_storage_update.c update/receive.c -o .build/test/storage
 	@.build/test/storage
 	@.build/test/u1
+	@.build/test/u1-disk
 	@.build/test/u2

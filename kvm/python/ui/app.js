@@ -4,17 +4,18 @@ const box=$('video'), canvas=$('screen'), signal=$('signal'), src=$('source'), e
 const ctx=canvas.getContext('2d',{alpha:false}), keys=new Map()
 const shortcuts=Array.from(document.querySelectorAll('[data-key]'))
 const routes=Array.from(document.querySelectorAll('[data-route]'))
-let ws, state, chosen='', sourceRequest=0, id=0, initial=true, online=false, running=false, awaiting=false
-let generation=0, next, grabbed=false, buttons=0, dx=0, dy=0, wheel=0, timer=0, shortcut=0
+let ws, video, state, chosen='', sourceRequest=0, id=0, initial=true, online=false, running=false, awaiting=false
+let generation=0, next, grabbed=false, buttons=0, x=.5, y=.5, wheel=0, timer=0, shortcut=0
 let frames=0, started=0
 function send(type, payload={}, critical=false){
- if(ws?.readyState!==WebSocket.OPEN||(!critical&&ws.bufferedAmount>65536))return false
- ws.send(JSON.stringify({type,...payload}));return true
+ const conn=type.startsWith('video')?video:ws
+ if(conn?.readyState!==WebSocket.OPEN||(!critical&&conn.bufferedAmount>65536))return false
+ conn.send(JSON.stringify({type,...payload}));return true
 }
 function report(message){error.textContent=message||''}
 function status(){
  $('state').textContent=state?(state.hidReady?'J1 已连接 · 键鼠已应答':'J1 已连接 · 键鼠待验证'):(online?'等待 J1':'未连接')
- $('capture').disabled=!state?.hidReady||grabbed
+ $('capture').disabled=!state?.hidReady||canvas.hidden||grabbed
  shortcuts.forEach(b=>b.disabled=!state?.hidReady||grabbed)
  routes.forEach(b=>{b.disabled=!state?.switchAvailable;b.setAttribute('aria-pressed',+b.dataset.route===state?.route)})
  $('release').disabled=!online
@@ -22,7 +23,7 @@ function status(){
 }
 function release(force=false){
  const had=grabbed||keys.size||buttons||shortcut
- grabbed=false;keys.clear();buttons=dx=dy=wheel=0
+ grabbed=false;keys.clear();buttons=wheel=0
  cancelAnimationFrame(timer);timer=0
  clearTimeout(shortcut);shortcut=0
  if(force||had)send('release',{},true)
@@ -33,7 +34,7 @@ function release(force=false){
 function stop(text='画面已停止', notify=true){
  if(running&&notify)send('videoStop')
  generation++;running=awaiting=false;clearTimeout(next)
- canvas.hidden=true;signal.hidden=false;signal.textContent=text;$('play').textContent='启动画面';$('stats').textContent=''
+ if(grabbed)release();canvas.hidden=true;status();signal.hidden=false;signal.textContent=text;$('play').textContent='启动画面';$('stats').textContent=''
 }
 function request(delay=0){
  clearTimeout(next)
@@ -67,7 +68,7 @@ async function draw(data){
   if(gen!==generation||!running)return
   if(canvas.width!==bitmap.width||canvas.height!==bitmap.height){canvas.width=bitmap.width;canvas.height=bitmap.height}
   ctx.drawImage(bitmap,0,0)
-  canvas.hidden=false;signal.hidden=true
+  canvas.hidden=false;signal.hidden=true;status()
   frames++
   const elapsed=performance.now()-started
   $('stats').textContent=canvas.width+'×'+canvas.height+' · '+(frames*1000/Math.max(1,elapsed)).toFixed(1)+' fps'
@@ -76,7 +77,7 @@ async function draw(data){
 }
 function close(){
  release();stop('请连接控制端')
- const old=ws;ws=null;if(old&&old.readyState<2)old.close()
+ const old=ws,stream=video;ws=video=null;if(old&&old.readyState<2)old.close();if(stream&&stream.readyState<2)stream.close()
  initial=true;chosen='';sourceRequest=0;state=null;online=false
  $('panel').hidden=true;connectionButton();status()
 }
@@ -85,13 +86,24 @@ function connectionButton(){
  $('connect').disabled=!!ws&&!online
  $('token').disabled=!!ws
 }
+function openVideo(key){
+ const primary=ws,w=new WebSocket((location.protocol==='https:'?'wss:':'ws:')+'//'+location.host+'/video')
+ video=w;w.binaryType='arraybuffer'
+ w.onopen=()=>{if(video===w)w.send(JSON.stringify({type:'hello',token:key}))}
+ w.onmessage=e=>{if(video===w)receive(e.data)}
+ w.onclose=()=>{if(video===w){
+  video=null;release();stop('视频连接中断，正在重连',false);chosen='';sourceRequest=0;initial=true
+  setTimeout(()=>{if(ws===primary)openVideo(key)},750)
+ }}
+}
 function receive(data){
  if(typeof data!=='string'){void draw(data);return}
  const m=JSON.parse(data)
  if(m.type==='ready'){
   online=true;$('panel').hidden=false;connectionButton();status()
-  send('status');send('videoList')
- } else if(m.type==='fatal'){close();report(m.error)}
+  send('status');openVideo(m.videoKey)
+ } else if(m.type==='videoReady'){send('videoList')}
+ else if(m.type==='fatal'){close();report(m.error)}
  else if(m.type==='videoSources'){
   const list=m.sources||[], wasInitial=initial;initial=false
   src.replaceChildren(new Option('请选择采集设备',''),...list.map(x=>new Option(x.label+(x.node?' · '+x.node:''),x.id)))
@@ -134,7 +146,7 @@ src.onchange=()=>select(src.value)
 $('play').onclick=()=>running?stop():start()
 $('fill').onchange=()=>box.classList.toggle('fill',$('fill').checked)
 $('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else box.requestFullscreen().catch(()=>report('无法进入全屏'))}
-function capture(){if(state?.hidReady&&!grabbed)Promise.resolve(box.requestPointerLock()).catch(()=>report('无法捕获鼠标'))}
+function capture(){if(state?.hidReady&&!canvas.hidden&&!grabbed)Promise.resolve(box.requestPointerLock()).catch(()=>report('无法捕获鼠标'))}
 $('capture').onclick=capture;box.onclick=capture;$('release').onclick=()=>release(true)
 routes.forEach(b=>b.onclick=()=>send('switch',{route:+b.dataset.route}))
 $('oled-init').onclick=()=>send('oledInit')
@@ -158,14 +170,16 @@ function keyboard(){
  send('keyboard',{modifiers:mod,keys:pressed.length<=6?pressed:[]})
 }
 const step=v=>Math.max(-127,Math.min(127,Math.trunc(v)))
+const unit=v=>Math.max(0,Math.min(1,v))
 function move(){
  timer=0;if(!grabbed)return
- const x=step(dx), y=step(dy), w=step(wheel)
- if(send('mouse',{x,y,wheel:w,buttons})){dx-=x;dy-=y;wheel-=w}
- if(Math.max(Math.abs(dx),Math.abs(dy),Math.abs(wheel))>=1&&!timer)timer=requestAnimationFrame(move)
+ const w=step(wheel)
+ if(send('mouseAbs',{x:Math.round(x*32767),y:Math.round(y*32767),wheel:w,buttons}))wheel-=w
+ else release()
+ if(grabbed&&Math.abs(wheel)>=1)timer=requestAnimationFrame(move)
 }
 document.addEventListener('pointerlockchange',()=>{
- if(document.pointerLockElement===box){grabbed=true;box.classList.add('grabbed');status()}else release()
+ if(document.pointerLockElement===box){x=y=.5;grabbed=true;box.classList.add('grabbed');status();move()}else release()
 })
 for(const type of ['keydown','keyup'])document.addEventListener(type,e=>{
  if(!grabbed)return
@@ -183,9 +197,11 @@ for(const type of ['mousedown','mouseup'])document.addEventListener(type,e=>{
 },true)
 document.addEventListener('mousemove',e=>{
  if(!grabbed)return
- const scale=+$('speed').value/100
- dx+=e.movementX*scale;dy+=e.movementY*scale
- dx=Math.max(-1024,Math.min(1024,dx));dy=Math.max(-1024,Math.min(1024,dy))
+ const rect=canvas.getBoundingClientRect(), scale=+$('speed').value/100
+ const fit=Math.min(rect.width/canvas.width,rect.height/canvas.height)
+ const fill=box.classList.contains('fill')
+ x=unit(x+e.movementX*scale/(fill?rect.width:canvas.width*fit))
+ y=unit(y+e.movementY*scale/(fill?rect.height:canvas.height*fit))
  if(!timer)timer=requestAnimationFrame(move)
 })
 document.addEventListener('wheel',e=>{
@@ -197,5 +213,5 @@ window.addEventListener('blur',()=>release())
 document.addEventListener('visibilitychange',()=>{if(document.hidden)release()})
 window.addEventListener('pagehide',close)
 let poll=0
-setInterval(()=>{if(online&&(grabbed||shortcut||++poll%4===0))send('status')},160)
+setInterval(()=>{if(online&&++poll%4===0&&!running)send('videoKeep');if(online&&(grabbed||shortcut||poll%4===0))send('status')},160)
 status()

@@ -19,19 +19,24 @@ static struct {
 #if defined(KVM_MSC) && !KVM_U1
     bool halt[6], busy[6];
 #else
-    bool halt[3], busy[3];
+    bool halt[3 + KVM_U1], busy[3 + KVM_U1];
 #endif
     uint8_t configured, address;
     enum phase phase;
     enum action commit;
     uint8_t argument;
     bool need_zlp;
+#if KVM_U1
+    const uint8_t *control_rest;
+    uint16_t control_remaining;
+#endif
 } dev;
 static _Alignas(4) uint8_t ep0[64], ep1[64], ep2[64];
 
 #if KVM_U1
 kvm_hid_t target;
-enum { SECOND_EP = 0x82, INTERFACES = 2, OUTPUT_SIZE = 1 };
+enum { SECOND_EP = 0x82, INTERFACES = KVM_HID_INTERFACES, OUTPUT_SIZE = 1 };
+static _Alignas(4) uint8_t ep3[64];
 static uint8_t neutral_needed;
 #else
 #ifdef KVM_MSC
@@ -98,6 +103,9 @@ static void flags_clear(uint8_t bits)
 static void endpoint_response(unsigned n, bool data0)
 {
     volatile uint16_t *reg = n == 1 ? &USBFSD->UEP1_CTRL_H : &USBFSD->UEP2_CTRL_H;
+#if KVM_U1
+    if (n == 3) reg = &USBFSD->UEP3_CTRL_H;
+#endif
     uint16_t toggle = data0 ? 0 : *reg & (T_ONE | R_ONE);
     bool active = dev.configured && !dev.suspended;
 #if !KVM_U1
@@ -133,11 +141,18 @@ static bool start_in(void *unused, uint8_t endpoint, const uint8_t *data, uint8_
 {
     (void)unused;
     unsigned n = endpoint & 0x7f;
-    if ((endpoint != 0x81 && !(KVM_U1 && endpoint == 0x82)) ||
+    if (endpoint < 0x81 || endpoint > 0x81 + 2*KVM_U1 ||
         !usb_online() || dev.halt[n] || dev.busy[n] || length > 64) return false;
+#if KVM_U1
+    if (n == 3) memcpy(ep3, data, length);
+    else
+#endif
     memcpy(n == 1 ? ep1 : ep2, data, length);
     dma_barrier();
     if (n == 1) USBFSD->UEP1_TX_LEN = length;
+#if KVM_U1
+    else if (n == 3) USBFSD->UEP3_TX_LEN = length;
+#endif
     else USBFSD->UEP2_TX_LEN = length;
     dev.busy[n] = true;
     endpoint_response(n, false);
@@ -204,6 +219,8 @@ static void configure(uint8_t value)
     endpoint_response(1, true);
     endpoint_response(2, true);
 #if KVM_U1
+    dev.halt[3] = dev.busy[3] = false;
+    endpoint_response(3, true);
     kvm_hid_usb_configured(&target, value != 0);
     neutral_needed = 0;
 #else
@@ -223,6 +240,10 @@ static void reset_bus(void)
     USBFSD->DEV_ADDR = 0;
     USBFSD->UEP4_1_MOD = USBFS_UEP1_TX_EN;
     USBFSD->UEP2_3_MOD = KVM_U1 ? USBFS_UEP2_TX_EN : USBFS_UEP2_RX_EN;
+#if KVM_U1
+    USBFSD->UEP2_3_MOD |= USBFS_UEP3_TX_EN;
+    USBFSD->UEP3_DMA = (uint32_t)(uintptr_t)ep3;
+#endif
     USBFSD->UEP0_DMA = (uint32_t)(uintptr_t)ep0;
     USBFSD->UEP1_DMA = (uint32_t)(uintptr_t)ep1;
     USBFSD->UEP2_DMA = (uint32_t)(uintptr_t)ep2;
@@ -246,14 +267,20 @@ static void sleep_change(bool sleep)
      * Do not deliver queued input/motion from before suspend on wake. */
     dev.busy[1] = dev.busy[2] = false;
 #if KVM_U1
-    uint8_t leds = target.leds, idle[2], proto[2];
-    memcpy(idle, target.idle, 2);
+    dev.busy[3] = false;
+    uint8_t leds = target.leds, idle[3], proto[2], absolute[5];
+    bool abs_seen = target.abs_seen;
+    memcpy(absolute, target.current[KVM_HID_ABS], 5);
+    memcpy(idle, target.idle, 3);
     memcpy(proto, target.protocol, 2);
     kvm_hid_usb_configured(&target, dev.configured && !sleep);
     target.leds = leds;
-    memcpy(target.idle, idle, 2);
+    memcpy(target.idle, idle, 3);
+    memcpy(target.current[KVM_HID_ABS], absolute, 5);
+    target.abs_seen = abs_seen;
     memcpy(target.protocol, proto, 2);
-    neutral_needed = target.configured ? 3 : 0;
+    neutral_needed = target.configured ? (3u | (absolute[0] ? 4u : 0)) : 0;
+    endpoint_response(3, false);
 #else
     uint8_t idle = box.idle;
     memset(&box, 0, sizeof box);
@@ -284,12 +311,17 @@ static void status_in(enum action action, uint8_t value)
 
 static void control_reply(const uint8_t *p, uint16_t n, uint16_t requested)
 {
-    if (!p || !n || n > 64 || !requested) { stall(); return; }
+    if (!p || !n || (!KVM_U1 && n > 64) || !requested) { stall(); return; }
     if (n > requested) n = requested;
+    dev.need_zlp = !(n & 63u) && requested > n;
+#if KVM_U1
+    /* Long descriptors point to static tables; request-local replies are <=64. */
+    dev.control_remaining = n > 64 ? n - 64 : 0;
+    if (n > 64) { dev.control_rest = p + 64; n = 64; }
+#endif
     if (p != ep0) memcpy(ep0, p, n);
     dma_barrier();
     dev.phase = DATA_IN;
-    dev.need_zlp = n == 64 && requested > n;
     USBFSD->UEP0_TX_LEN = n;
     USBFSD->UEP0_CTRL_H = T_ONE | R_NAK | USBFS_UEP_T_RES_ACK;
 }
@@ -399,7 +431,7 @@ static void setup(void)
     uint8_t bm = ep0[0], req = ep0[1];
     uint16_t val = le16(ep0+2), idx = le16(ep0+4), n = le16(ep0+6);
     bool iface = dev.configured && idx < INTERFACES;
-    bool endpoint = dev.configured && (idx == 0x81 || idx == SECOND_EP
+    bool endpoint = dev.configured && (idx == 0x81 || idx == SECOND_EP || (KVM_U1 && idx == 0x83)
 #if defined(KVM_MSC) && !KVM_U1
         || idx==0x83 || idx==0x05
 #endif
@@ -438,10 +470,22 @@ static void setup(void)
 
 static void control_in_done(void)
 {
+#if KVM_U1
+    if (dev.phase == DATA_IN && dev.control_remaining) {
+        unsigned n = dev.control_remaining > 64 ? 64 : dev.control_remaining;
+        memcpy(ep0, dev.control_rest, n);
+        dev.control_rest += n;
+        dev.control_remaining -= n;
+        dma_barrier();
+        USBFSD->UEP0_TX_LEN = n;
+        USBFSD->UEP0_CTRL_H = ((USBFSD->UEP0_CTRL_H ^ T_ONE) & T_ONE) | R_NAK | USBFS_UEP_T_RES_ACK;
+        return;
+    }
+#endif
     if (dev.phase == DATA_IN && dev.need_zlp) {
         dev.phase = ZERO_IN;
         USBFSD->UEP0_TX_LEN = 0;
-        USBFSD->UEP0_CTRL_H = R_NAK | USBFS_UEP_T_RES_ACK; /* DATA0 after 64 bytes */
+        USBFSD->UEP0_CTRL_H = ((USBFSD->UEP0_CTRL_H ^ T_ONE) & T_ONE) | R_NAK | USBFS_UEP_T_RES_ACK;
         return;
     }
     if (dev.phase == DATA_IN || dev.phase == ZERO_IN) {
@@ -534,9 +578,12 @@ static void token(void)
         dev.busy[DISK_IN]=false;USBFSD->UEP3_CTRL_H^=T_ONE;disk_response(false);
     }
 #endif
-    else if (type == USBFS_UIS_TOKEN_IN && (n == 1 || (KVM_U1 && n == 2)) && dev.busy[n]) {
+    else if (type == USBFS_UIS_TOKEN_IN && (n >= 1 && n <= 1 + 2*KVM_U1) && dev.busy[n]) {
         dev.busy[n] = false;
         if (n == 1) USBFSD->UEP1_CTRL_H ^= T_ONE;
+#if KVM_U1
+        else if (n == 3) USBFSD->UEP3_CTRL_H ^= T_ONE;
+#endif
         else USBFSD->UEP2_CTRL_H ^= T_ONE;
         endpoint_response(n, false);
 #if !KVM_U1
@@ -607,6 +654,14 @@ void usb_poll(bool vbus_present)
         if ((neutral_needed & 1) && start_in(NULL, 0x81, empty, 8)) neutral_needed &= ~1u;
         if ((neutral_needed & 2) && start_in(NULL, 0x82, empty, target.protocol[1] ? 4 : 3))
             neutral_needed &= ~2u;
+        if (neutral_needed & 4) {
+            uint8_t *abs = target.current[KVM_HID_ABS];
+            uint8_t release[6] = {0,abs[1],abs[2],abs[3],abs[4],0};
+            if (start_in(NULL, KVM_HID_EP_ABS, release, 6)) {
+                abs[0] = 0;
+                neutral_needed &= ~4u;
+            }
+        }
     }
 #endif
 }

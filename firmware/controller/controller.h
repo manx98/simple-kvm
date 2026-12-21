@@ -8,7 +8,7 @@
 enum {
     KVM_CTRL_SIZE = 64, KVM_CTRL_DATA = 59,
     KVM_CTRL_STATUS = 0, KVM_CTRL_KEYBOARD = 1, KVM_CTRL_MOUSE = 2,
-    KVM_CTRL_RELEASE = 3, KVM_CTRL_SWITCH = 0x10, KVM_CTRL_OLED_INIT = 0x20,
+    KVM_CTRL_RELEASE = 3, KVM_CTRL_MOUSE_ABS = 0x08, KVM_CTRL_SWITCH = 0x10, KVM_CTRL_OLED_INIT = 0x20,
     KVM_CTRL_OLED_CHUNK = 0x21, KVM_CTRL_OLED_DISPLAY = 0x22,
     KVM_CTRL_OLED_HEARTBEAT = 0x23, KVM_CTRL_OLED_TIMEOUT_MS = 10000,
     KVM_CTRL_OK = 0, KVM_CTRL_BUSY = 1, KVM_CTRL_INVALID = 2,
@@ -37,7 +37,7 @@ typedef struct {
     kvm_controller_io_t io;
     uint8_t last_request[KVM_CTRL_SIZE], last_reply[KVM_CTRL_SIZE];
     uint8_t keyboard[8], buttons, next_seq, route;
-    bool cached, oled_ready, display_on, sync_needed, release_pending;
+    bool abs_mouse, cached, oled_ready, display_on, sync_needed, release_pending;
     bool oled_seen, oled_offline, oled_user_off;
     uint32_t last_input_ms, last_release_ms, oled_last_ms, oled_attempt_ms;
 } kvm_controller_t;

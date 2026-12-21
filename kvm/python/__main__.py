@@ -10,6 +10,7 @@ import mimetypes
 import os
 from pathlib import Path
 import platform
+import re
 import sys
 import secrets
 import signal
@@ -33,7 +34,7 @@ BOOT = '/_local/launch-token'
 
 class Wire:
     def __init__(self, req):
-        self.r, self.w = req.rfile, req.wfile
+        self.r, self.w, self.sock = req.rfile, req.wfile, req.request
 
     def _read(self, n):
         data = self.r.read(n)
@@ -84,11 +85,14 @@ class App:
         self.args, self.token, self.assets = args, token, assets
         self.owner, self.launch_lock = threading.Lock(), threading.Lock()
         self.stopping = threading.Event()
+        self.video_lock = threading.Lock()
+        self.video_key, self.video_wire = b'', None
         self.ctrl = Controller(args.device, args.mock)
         self.io = threading.Lock()
         self.oled_auto = not args.no_oled_status
         self.oled_frame = None
         self.oled_epoch = 0
+        self.launch, self.launch_until = '', 0
 
     def show_status(self):
         previous = None
@@ -149,7 +153,6 @@ class App:
                     if self.oled_auto and epoch == self.oled_epoch and ctrl.device is not None:
                         self.oled_frame = frame
             self.stopping.wait(3)
-        self.launch, self.launch_until = '', 0
 
     def source_list(self):
         try:
@@ -168,24 +171,46 @@ class App:
             def_id = items[0]['id']
         return items, def_id
 
-    def session(self, wire):
+    def session(self, wire, video=False):
         hello = wire.message()
         token = hello.get('token')
-        if hello['type'] != 'hello' or not isinstance(token, str) or not secrets.compare_digest(token.encode('utf8'), self.token.encode('utf8')):
+        if hello['type'] != 'hello' or not isinstance(token, str):
             wire.json('fatal', error='访问令牌无效')
             return
-        if not self.owner.acquire(False):
-            wire.json('fatal', error='已有控制会话，请先在另一个窗口断开')
+        token = token.encode('utf8')
+        error = ''
+        with self.video_lock:
+            if video:
+                if not self.video_key or not secrets.compare_digest(token, self.video_key) or self.video_wire:
+                    error = '视频会话无效'
+                else:
+                    self.video_wire = wire
+            elif not secrets.compare_digest(token, self.token.encode('utf8')):
+                error = '访问令牌无效'
+            elif not self.owner.acquire(False):
+                error = '已有控制会话，请先在另一个窗口断开'
+            else:
+                self.video_key = secrets.token_urlsafe(24).encode('ascii')
+        if error:
+            wire.json('fatal', error=error)
             return
         ctrl = self.ctrl
-        selected, feed, seen, held = '', None, 0, False
+        selected, feed, seen, held, size = '', None, 0, False, ''
         try:
-            wire.json('ready', mock=self.args.mock, video=True)
+            if video:
+                wire.json('videoReady')
+            else:
+                wire.json('ready', mock=self.args.mock, videoKey=self.video_key.decode('ascii'))
             while not self.stopping.is_set():
                 m = wire.message()
                 if self.stopping.is_set():
                     break
                 op = m['type']
+                if op.startswith('video') != video:
+                    wire.json('fatal', error='命令与连接类型不符')
+                    break
+                if op == 'videoKeep':
+                    continue
                 if op == 'videoList':
                     items, default = self.source_list()
                     wire.json('videoSources', sources=[{k:v for k,v in x.items() if k!='path'} for x in items], selected=selected or default)
@@ -203,7 +228,7 @@ class App:
                             wire.json('videoError', error='未选择有效的 MJPEG 采集设备')
                             continue
                         image = self.assets.get('mock-b.jpg' if item['id'] == 'mock-b' else 'mock-a.jpg') if self.args.mock else None
-                        feed = Feed(item.get('node',item.get('path')), self.args.size, self.args.fps, image)
+                        feed = Feed(item.get('node',item.get('path')), parse_size(size) if size else self.args.size, self.args.fps, image, bool(size))
                     seq, image, error = feed.get()
                     if error:
                         wire.json('videoError', error=error)
@@ -219,12 +244,18 @@ class App:
                 try:
                     if op == 'videoSelect':
                         src = m.get('Source', m.get('source'))
+                        requested = m.get('size','')
+                        if requested != '':
+                            parse_size(requested)
                         if not isinstance(src, str) or not any(x['id'] == src for x in self.source_list()[0]):
                             raise ValueError('所选采集设备已不可用，请刷新列表')
                         if feed:
                             feed.close()
                         feed, seen, selected = None, 0, src
-                        result['selected'] = selected
+                        size = requested
+                        result.update(selected=selected,size=size)
+                    elif video:
+                        raise ValueError('未知视频命令')
                     elif op == 'oledTest':
                         with self.io:
                             self.oled_auto = False
@@ -232,7 +263,7 @@ class App:
                             result['state'] = dict(ctrl.oled_test())
                     else:
                         code, payload = packet(m)
-                        if code in (1, 2):
+                        if code in (1, 2, 8):
                             held = True
                         with self.io:
                             result['state'] = dict(ctrl.command(code, payload))
@@ -244,10 +275,10 @@ class App:
                             held = False
                 except (OSError, ValueError, RuntimeError) as exc:
                     result['error'] = str(exc)
-                    if op != 'videoSelect':
+                    if not video:
                         with self.io:
                             result['state'] = None if ctrl.last_state is None else dict(ctrl.last_state)
-                    if held and op in ('mouse', 'keyboard', 'status') and ctrl.device is not None:
+                    if held and op in ('mouse', 'mouseAbs', 'keyboard', 'status') and ctrl.device is not None:
                         try:
                             with self.io:
                                 result['state'] = dict(ctrl.command(3))
@@ -265,11 +296,22 @@ class App:
                         pass
                 if feed:
                     feed.close()
-                if self.args.mock:
+                if not video and self.args.mock:
                     with self.io:
                         ctrl.close()
             finally:
-                self.owner.release()
+                with self.video_lock:
+                    if video:
+                        if self.video_wire is wire:
+                            self.video_wire = None
+                    else:
+                        self.video_key = b''
+                        if self.video_wire:
+                            try:
+                                self.video_wire.sock.shutdown(socket.SHUT_RDWR)
+                            except OSError:
+                                pass
+                        self.owner.release()
 
 
 class HTTP(http.server.BaseHTTPRequestHandler):
@@ -323,8 +365,8 @@ class HTTP(http.server.BaseHTTPRequestHandler):
             self.body(403, 'text/plain', b'Forbidden')
             return
         path = urlsplit(self.path).path
-        if path == '/ws':
-            self.websocket()
+        if path in ('/ws', '/video'):
+            self.websocket(path == '/video')
             return
         name = 'index.html' if path == '/' else path.lstrip('/')
         if name not in self.server.app.assets or name.startswith('mock-'):
@@ -333,7 +375,7 @@ class HTTP(http.server.BaseHTTPRequestHandler):
         mime = mimetypes.guess_type(name)[0] or 'application/octet-stream'
         self.body(200, mime + ('; charset=utf-8' if name.endswith(('.html','.css','.js')) else ''), self.server.app.assets[name])
 
-    def websocket(self):
+    def websocket(self, video):
         h = self.headers
         if (not self.origin() or h.get('Upgrade', '').lower() != 'websocket'
                 or 'upgrade' not in [x.strip().lower() for x in h.get('Connection','').split(',')]
@@ -356,7 +398,7 @@ class HTTP(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.request.settimeout(1.5)
         try:
-            self.server.app.session(Wire(self))
+            self.server.app.session(Wire(self), video)
         except (OSError, EOFError, ValueError, OverflowError, RecursionError):
             pass
 
@@ -451,8 +493,17 @@ def open_browser(url):
                      stderr=subprocess.DEVNULL, start_new_session=True)
 
 
+def parse_size(value):
+    if not isinstance(value,str) or not re.fullmatch(r'[0-9]{2,4}x[0-9]{2,4}',value):
+        raise ValueError('分辨率格式无效')
+    size = tuple(int(x) for x in value.split('x'))
+    if min(size)<16:
+        raise ValueError('分辨率超出范围')
+    return size
+
+
 def main():
-    if os.name=='nt' and len(sys.argv)==6 and sys.argv[1]=='--_windows-capture':
+    if os.name=='nt' and len(sys.argv)==7 and sys.argv[1]=='--_windows-capture':
         try:
             from win_video import capture_frames
             capture_frames(sys.argv[2],*(int(x) for x in sys.argv[3:]))
@@ -493,9 +544,7 @@ def main():
         port = int(port)
         if not sep or not 0 <= port <= 65535:
             raise ValueError
-        args.size = tuple(int(x) for x in args.size.split('x'))
-        if len(args.size) != 2 or not all(16 <= x <= 9999 for x in args.size):
-            raise ValueError
+        args.size = parse_size(args.size)
     except ValueError:
         p.error('监听地址或视频尺寸无效')
     args.local = ip.is_loopback

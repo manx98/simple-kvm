@@ -79,17 +79,16 @@ static bool wait_spi(uint16_t mask, uint16_t expected)
     return !(SPI1->STATR & (SPI_STATR_MODF | SPI_STATR_OVR));
 }
 
-static bool spi_transfer(void *p, const uint8_t *tx, uint8_t *rx)
+static bool spi_frame(const uint8_t *tx, uint8_t *rx, unsigned len)
 {
-    (void)p;
     bool ok = false;
-    if (tx[2] != KVM_SPI_RELEASE && tx[2] != KVM_SPI_POLL && !usb_online())
+    if ((!tx || (tx[2] != KVM_SPI_RELEASE && tx[2] != KVM_SPI_POLL)) && !usb_online())
         return false;
     pa_write(NSS, false);
     delay_us(NULL, 5);
-    for (unsigned i = 0; i < KVM_SPI_SIZE; ++i) {
+    for (unsigned i = 0; i < len; ++i) {
         if (!wait_spi(SPI_STATR_TXE, SPI_STATR_TXE)) goto done;
-        SPI1->DATAR = tx[i];
+        SPI1->DATAR = tx?tx[i]:0;
         if (!wait_spi(SPI_STATR_RXNE, SPI_STATR_RXNE)) goto done;
         rx[i] = (uint8_t)SPI1->DATAR;
     }
@@ -100,6 +99,11 @@ done:
     if (!ok) spi_master_init();
     delay_us(NULL, KVM_SPI_GAP_US); /* includes POLL -> next command turn-around */
     return ok;
+}
+static bool spi_transfer(void *p, const uint8_t *tx, uint8_t *rx)
+{
+    (void)p;
+    return spi_frame(tx,rx,KVM_SPI_SIZE);
 }
 
 static void scl(void *p, bool released)
@@ -156,20 +160,63 @@ static uint8_t update_spi(uint8_t op,const uint8_t *data)
 }
 #ifdef KVM_MSC
 static bool disk_blocked;
-static uint8_t disk_peer8(uint32_t at,uint8_t *out)
+static uint8_t disk_cache[KVM_DISK_FRAME];
+static uint16_t disk_base=UINT16_MAX;
+static void disk_params(uint8_t p[8],uint16_t offset)
 {
     const uint32_t id=DISK_ID;
-    const uint8_t data[8]={(uint8_t)at,(uint8_t)(at>>8),(uint8_t)id,(uint8_t)(id>>8),(uint8_t)(id>>16),(uint8_t)(id>>24),(uint8_t)DISK_REMOTE_BYTES,(uint8_t)(DISK_REMOTE_BYTES>>8)};
-    /* A disk request validates the publication record before returning data.
-     * Give the responder the normal maintenance turnaround, not an immediate
-     * single poll that can collide with U1's next DMA arm. */
+    p[0]=(uint8_t)offset; p[1]=(uint8_t)(offset>>8);
+    p[2]=(uint8_t)id; p[3]=(uint8_t)(id>>8);
+    p[4]=(uint8_t)(id>>16); p[5]=(uint8_t)(id>>24);
+    p[6]=(uint8_t)DISK_REMOTE_BYTES; p[7]=(uint8_t)(DISK_REMOTE_BYTES>>8);
+}
+static uint8_t disk_peer8(uint32_t at,uint8_t *out)
+{
+    uint8_t data[8];
+    disk_params(data,(uint16_t)at);
+    /* Disk reads do not need the extra maintenance pre-poll and wait when
+     * the peer's reply is already ready after the normal SPI gap. If not,
+     * repeat using the conservative exchange; U1's checks are unchanged. */
+    if (!usb_online()) return KVM_CTRL_SPI_UNKNOWN;
+    const uint8_t fast=kvm_disk_fast_read(spi_transfer,++update_seq,data,out);
+    if (fast!=KVM_SPI_NO_ACK)
+        return fast==KVM_SPI_OK?KVM_CTRL_OK:KVM_CTRL_HID_REJECTED;
     return update_exchange(KVM_SPI_DISK_READ,data,out,4);
+}
+static bool disk_peer_block(uint16_t at,uint8_t *out)
+{
+    const uint16_t base=at&~(KVM_DISK_CHUNK-1u);
+    if (disk_base!=base) {
+        disk_base=UINT16_MAX;
+        uint8_t req[KVM_SPI_SIZE], prior[KVM_SPI_SIZE], data[8];
+        disk_params(data,base);
+        for (unsigned i=0;i<2 && usb_online();++i) {
+            kvm_spi_pack(req,KVM_SPI_REQ,++update_seq,KVM_SPI_DISK_BLOCK,data);
+            if (!spi_frame(req,prior,sizeof req)) continue;
+            /* U1 prepares a CRC32 for the complete block before arming DMA. */
+            delay_us(NULL,500);
+            kvm_spi_pack(req,KVM_SPI_REQ,update_seq,KVM_SPI_DISK_CLOCK,NULL);
+            if (!spi_frame(req,prior,sizeof req)) continue;
+            const bool ready=kvm_spi_valid(prior,sizeof prior,KVM_SPI_ACK) &&
+                             prior[1]==update_seq && prior[2]==KVM_SPI_OK;
+            if (spi_frame(NULL,disk_cache,sizeof disk_cache) && ready &&
+                disk_cache[0]==KVM_DISK_MARKER && disk_cache[1]==update_seq &&
+                up_u16(disk_cache+2)==base &&
+                kvm_disk_crc32(disk_cache)==up_u32(disk_cache+KVM_DISK_BODY)) {
+                disk_base=base;
+                break;
+            }
+        }
+        if (disk_base==UINT16_MAX || !usb_online()) return false;
+    }
+    memcpy(out,disk_cache+KVM_DISK_HEADER+(at-base),8);
+    return true;
 }
 static bool disk_read8(uint32_t at,uint8_t *out)
 {
     if (disk_blocked||(at&7u)||at>=DISK_SECTORS*512u) return false;
     const uint32_t overlay=(DISK_SECTORS-DISK_LAUNCH_SECTORS)*512u;
-    if (at>=DISK_LOCAL_BYTES && at<overlay) return disk_peer8(at-DISK_LOCAL_BYTES,out)==KVM_CTRL_OK;
+    if (at>=DISK_LOCAL_BYTES && at<overlay) return disk_peer_block((uint16_t)(at-DISK_LOCAL_BYTES),out);
     /* Before offering any local sector, prove its companion shard is published
      * and matches this build. The disk is unavailable after interrupted update. */
     if (!(at&511u) && disk_peer8(0,out)!=KVM_CTRL_OK) return false;
@@ -185,6 +232,7 @@ static uint8_t update_cmd(void *unused,uint8_t op,const uint8_t *p,size_t n)
     uint8_t data[8]={0};
     if (rom_pending || !usb_online()) return KVM_CTRL_BUSY;
 #ifdef KVM_MSC
+    disk_base=UINT16_MAX;
     if (op>=UP_DISK_BEGIN && op<=UP_DISK_ABORT && app.route!=0) return KVM_CTRL_BUSY;
 #endif
     switch (op) {
@@ -286,6 +334,9 @@ void board_start(void)
 void board_run(void)
 {
     pump();
+#ifdef KVM_MSC
+    if (!usb_online()) disk_base=UINT16_MAX;
+#endif
     usb_controller_service(&app, board_ms());
 #ifdef KVM_SINGLE_UPDATE
     if (!rom_pending)

@@ -4,11 +4,11 @@
 #include <stdbool.h>
 #include "../shared/spi_protocol.h"
 
-/* Two boot interfaces, no report IDs. All calls, including the USB hooks, must
+/* Two boot interfaces and one report-only absolute mouse. All calls must
  * be serialized by the board; never change an active SPI DMA buffer in place. */
 enum {
-    KVM_HID_KEYBOARD = 0, KVM_HID_MOUSE = 1,
-    KVM_HID_EP_KEYBOARD = 0x81, KVM_HID_EP_MOUSE = 0x82,
+    KVM_HID_KEYBOARD = 0, KVM_HID_MOUSE = 1, KVM_HID_ABS = 2, KVM_HID_INTERFACES = 3,
+    KVM_HID_EP_KEYBOARD = 0x81, KVM_HID_EP_MOUSE = 0x82, KVM_HID_EP_ABS = 0x83,
     KVM_HID_BOOT = 0, KVM_HID_REPORT = 1, KVM_HID_HOLD_MS = 1000
 };
 
@@ -21,9 +21,10 @@ typedef struct {
     kvm_hid_send_fn send;
     void *context;
     uint8_t ack[KVM_SPI_SIZE], accepted[KVM_SPI_SIZE];
-    uint8_t current[2][8]; /* mouse stores buttons only, never relative deltas */
-    uint32_t last_input_ms, sent_ms[2];
-    uint8_t protocol[2], idle[2], leds, released;
+    uint8_t current[3][8]; /* absolute coords persist, never relative deltas */
+    uint32_t last_input_ms, sent_ms[3];
+    uint8_t protocol[2], idle[3], leds, released;
+    bool abs_seen;
     bool configured;
 } kvm_hid_t;
 

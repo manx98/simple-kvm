@@ -17,7 +17,7 @@ import usb_isp
 
 VERSION, BEGIN, DATA, COMMIT, VERIFY, ABORT, EXPECT = range(0x48, 0x4f)
 LIMIT = 0xf700-0x5a00
-LOCAL = 0xb800
+LOCAL_OPTIONS = (0xb800, 0xc000)  # old and expanded U2 disk partitions
 OVERLAY = 1024
 
 
@@ -37,11 +37,12 @@ def bundle(directory):
     disk=verified_file(directory,'disk.fat')
     image=verified_file(directory,'u2-with-ctrl-disk.bin')
     _,u2,digest=usb_isp.checked_image(directory,'u2')
-    if not 0<len(shard)<=LIMIT or len(shard)%512 or len(disk)!=LOCAL+len(shard):
+    local=len(disk)-len(shard)
+    if local not in LOCAL_OPTIONS or not 0<len(shard)<=LIMIT or len(shard)%512:
         raise ValueError('U1 storage size or disk geometry invalid')
-    if shard!=disk[LOCAL:-OVERLAY]+bytes(OVERLAY):
+    if shard!=disk[local:-OVERLAY]+bytes(OVERLAY):
         raise ValueError('U1 shard does not match disk')
-    if image!=u2 or len(u2)!=63488 or u2[0x3c00:]!=disk[-OVERLAY:]+disk[:LOCAL]:
+    if image!=u2 or len(u2)!=63488 or u2[len(u2)-local-OVERLAY:]!=disk[-OVERLAY:]+disk[:local]:
         raise ValueError('U2 partition does not match disk')
     return shard,u2,digest
 

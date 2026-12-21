@@ -22,7 +22,7 @@ def long_entry(long_name, short_name):
 
 
 def build(payload, sectors=TOTAL, launcher=None, windows=None):
-    if not 8 <= sectors <= 170:
+    if not 8 <= sectors <= 174:
         raise ValueError('FAT12 geometry out of range for single-sector FATs')
     if not 0 < len(payload) <= (sectors-DATA)*SECTOR:
         raise ValueError('KVM.PYZ does not fit the selected FAT12 image')

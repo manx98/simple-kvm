@@ -92,7 +92,7 @@ def number(obj, key, default):
     return result.value>>32,result.value&0xffffffff
 
 
-def set_format(reader, width, height, fps):
+def set_format(reader, width, height, fps, exact):
     best, score=None,None
     try:
         for i in range(4096):
@@ -104,6 +104,8 @@ def set_format(reader, width, height, fps):
                 if com(current,10,(P,C.byref(SUBTYPE)),(P,C.byref(subtype)))<0 or bytes(subtype)!=bytes(MJPG):
                     continue
                 w,h=number(current,SIZE,(0,0))
+                if exact and (w,h)!=(width,height):
+                    continue
                 num,den=number(current,RATE,(0,1))
                 err=(abs(w-width)+abs(h-height),abs(num/max(den,1)-fps))
                 if score is not None and err>=score:
@@ -114,7 +116,7 @@ def set_format(reader, width, height, fps):
             finally:
                 release(current)
         if not best:
-            raise OSError('此视频设备没有原生 MJPEG 档位')
+            raise OSError('采集卡不支持所选分辨率' if exact else '此视频设备没有原生 MJPEG 档位')
         check(com(reader,7,(U,VIDEO),(P,None),(P,best)),'设定原生 MJPEG 格式')
     finally:
         release(best)
@@ -149,7 +151,7 @@ def grab(reader):
         release(sample)
 
 
-def capture_frames(path, width, height, fps):
+def capture_frames(path, width, height, fps, exact):
     with media(),activations() as (items,n):
         for i in range(n):
             try:
@@ -169,7 +171,7 @@ def capture_frames(path, width, height, fps):
             check(open_reader(source,opts,C.byref(reader)),'打开 Media Foundation Source Reader')
             check(com(reader,4,(U,0xfffffffe),(I,0)),'清除视频流选择')
             check(com(reader,4,(U,VIDEO),(I,1)),'选择视频流')
-            set_format(reader,width,height,fps)
+            set_format(reader,width,height,fps,exact)
             while True:
                 frame=grab(reader)
                 if frame is not None:

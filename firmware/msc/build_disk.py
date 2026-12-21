@@ -17,7 +17,7 @@ defs={key:int(value,0) for key,value in re.findall(
     (firmware/'update/layout.h').read_text())}
 BOOT,APP,PAGE,END=(defs[k] for k in ('BOOT_SIZE','APP_SIZE','PAGE_SIZE','FLASH_SIZE'))
 U1=BOOT+2*APP+2*PAGE
-U2=0x4000
+U2=0x3800
 LOCAL=END-U2
 LAUNCH_COUNT=2
 LAUNCH_BYTES=LAUNCH_COUNT*512

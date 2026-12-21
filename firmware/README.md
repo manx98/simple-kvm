@@ -2,7 +2,7 @@
 
 | 镜像 | 接口和职责 |
 |---|---|
-| U1 · `u1-hid` | J2 USB-C 独立键鼠设备：EP1 IN 键盘、EP2 IN 鼠标，含 Boot/Report、LED、Idle。由 J1 供电，J2 自供电描述符且不从 J2 取电。固件不检测 J2 VBUS：U1 工作时可使能 D+ 上拉，只接已上电的目标主机。 |
+| U1 · `u1-hid` | J2 USB-C 独立键鼠设备：EP1 IN 键盘、EP2 IN 相对鼠标（兼容 Boot/Report），EP3 IN 绝对坐标鼠标（0–32767，含滚轮与按键）。由 J1 供电，J2 自供电描述符且不从 J2 取电。固件不检测 J2 VBUS：U1 工作时可使能 D+ 上拉，只接已上电的目标主机。 |
 | U2 · `u2-controller` | J1 USB-C 控制设备：Vendor HID，EP1 IN、EP2 OUT 各 64 B，支持 EP0 SET_REPORT；SPI 主机、SSD1306 和 RS2227XN。J1 描述符预算仍为 100 mA，包含主板与直连 J5 的全部负载。 |
 
 **这是首板验证版本，尚未烧录或实物枚举。** 上述电流为描述符预算，不是实测。未提供自有 USB 标识时，默认产物不会连接 USB。
@@ -23,6 +23,7 @@ make -C firmware check
 ```
 
 - `test` 在本机模拟 USBFS 令牌、配置/复位/挂起、HID 请求、DMA 帧边界、端点背压、断路和超时。试验标识仅在本机测试进程中定义，不进入目标固件。
+- 只读 U 盘跨芯片数据按 128 字节分块。U1 校验分片发布记录后准备回包；U2 确认序号、地址和 CRC32 再交给 USB。启用分块读取要成对更新 U1 应用和 U2 固件，同一镜像的 U1 引导区和 U 盘文件不需要重写。
 - `check` 用真实启动、链接和板级代码构建两颗 MCU 的 ELF / MAP，位于 `firmware/.build/check/`。VID/PID 为 0，USB 不上拉，不要当作可枚举固件烧录。
 - 如已分配合法标识，将下方三个环境变量设为十六进制值（带 0x 前缀），两个 PID 必须非零且不同。`images` 在 `firmware/.build/images/` 生成 ELF、MAP、BIN、HEX、SHA256SUMS。可选 `OLED_ADDR=0x3d`，默认 0x3c。
 - 自备工具链可传 `CROSS=/path/to/riscv-none-elf-`，SDK 可传 `SDK=/path/to/ch32x035/EVT/EXAM`。编译前核验 `ch32/sdk.sha256`。目标为 RV32IMAC + Zicsr、ILP32、48 MHz HSI、62 KiB Flash / 20 KiB SRAM，EVT 预留 2 KiB 栈。无 libc、RTOS、下载器或示例按键发生器。

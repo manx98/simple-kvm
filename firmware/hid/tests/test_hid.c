@@ -3,15 +3,15 @@
 #include <stdio.h>
 
 typedef struct {
-    bool busy[2];
-    unsigned count[2];
-    uint8_t last[2][8], len[2];
+    bool busy[3];
+    unsigned count[3];
+    uint8_t last[3][8], len[3];
 } usb_t;
 
 static bool usb_send(void *ctx, uint8_t ep, const uint8_t *data, uint8_t n)
 {
     usb_t *u = ctx;
-    assert((ep == 0x81 && n == 8) || (ep == 0x82 && (n == 3 || n == 4)));
+    assert((ep == 0x81 && n == 8) || (ep == 0x82 && (n == 3 || n == 4)) || (ep == 0x83 && n == 6));
     unsigned i = ep - 0x81u;
     if (u->busy[i]) return false;
     u->count[i]++;
@@ -110,7 +110,7 @@ static void test_invalid(void)
     static const uint8_t malformed[][9] = {
         {1,0,1}, {1,0,0,1}, {1,0,0,0x66}, {1,0,0,4,0,4},
         {2,8}, {2,0,0x80}, {2,0,0,0x80}, {2,0,0,0,0x80},
-        {2,0,0,0,0,1}, {3,0,0,0,0,0,0,0,1}, {4}, {255}
+        {2,0,0,0,0,1}, {3,0,0,0,0,0,0,0,1}, {4,0,0,0x80}, {4,0,0,0,0,0x80}, {4,0,0,0,0,0,0x80}, {5,1}, {255}
     };
     for (unsigned i = 0; i < sizeof(malformed) / sizeof(malformed[0]); ++i) {
         request(&h, (uint8_t)i, malformed[i][0], malformed[i] + 1, 2);
@@ -190,8 +190,11 @@ static void check_report(const uint8_t *d, size_t n, unsigned in, unsigned out)
     for (size_t i = 0; i < n;) {
         uint8_t tag = d[i++];
         if (tag == 0xc0) { assert(nesting); --nesting; continue; }
-        assert((tag & 3) == 1 && i < n);
-        uint8_t value = d[i++];
+        unsigned count_bytes=tag & 3u;
+        if (count_bytes==3) count_bytes=4;
+        assert(count_bytes && i+count_bytes<=n);
+        uint8_t value = d[i];
+        i+=count_bytes;
         switch (tag) {
         case 0xa1: ++nesting; break;
         case 0x75: size = value; break;
@@ -212,22 +215,48 @@ static void test_descriptors(void)
     assert(d[7] == 64 && d[8] == 0x34 && d[11] == 0x56 && d[17] == 1);
     uint16_t n;
     const uint8_t *cfg = kvm_hid_descriptor(2, 0, &n);
-    assert(cfg && cfg[2] == n && n == 59 && cfg[4] == 2);
-    for (uint16_t i = 0; i < 2; ++i) {
+    assert(cfg && cfg[2] == n && n == 84 && cfg[4] == 3);
+    for (uint16_t i = 0; i < 3; ++i) {
         const uint8_t *iface = cfg + 9 + i * 25;
         const uint8_t *hid = kvm_hid_descriptor(0x21, i, &n);
-        assert(iface[2] == i && iface[5] == 3 && iface[6] == 1 && iface[7] == i+1);
+        assert(iface[2] == i && iface[5] == 3 && iface[6] == (i<2) && iface[7] == (i<2 ? i+1 : 0));
         assert(hid == iface + 9 && n == 9 && hid[6] == 0x22);
-        assert(hid[11] == 0x81+i && hid[13] == (i ? 4 : 8));
+        assert(hid[11] == 0x81+i && hid[13] == (i==2 ? 6 : i ? 4 : 8));
         const uint8_t *report = kvm_hid_descriptor(0x22, i, &n);
         assert(report && hid[7] == n);
-        check_report(report, n, i ? 32 : 64, i ? 0 : 8);
+        check_report(report, n, i==2 ? 48 : i ? 32 : 64, i ? 0 : 8);
     }
-    assert(!kvm_hid_descriptor(0x21, 2, &n) && !n);
+    assert(!kvm_hid_descriptor(0x21, 3, &n) && !n);
 }
 
+static void test_absolute(void)
+{
+    usb_t usb={0};
+    kvm_hid_t h;
+    kvm_hid_init(&h,usb_send,&usb);
+    kvm_hid_usb_configured(&h,true);
+    const uint8_t full[8]={1,0x54,0x11,0xff,0x7f,0xff};
+    const uint8_t still[8]={0,0x54,0x11,0xff,0x7f,0};
+    request(&h,1,KVM_SPI_MOUSE_ABS,full,1);
+    ack(&h,1,KVM_SPI_OK);
+    assert(usb.count[2]==1 && !memcmp(usb.last[2],full,6));
+    request(&h,2,KVM_SPI_KEEPALIVE,NULL,600);
+    ack(&h,2,KVM_SPI_OK);
+    kvm_hid_service(&h,1100);
+    assert(usb.count[2]==1);
+    request(&h,3,KVM_SPI_RELEASE,NULL,1200);
+    ack(&h,3,KVM_SPI_OK);
+    assert(usb.count[2]==2 && !memcmp(usb.last[2],still,6));
+    request(&h,4,KVM_SPI_MOUSE_ABS,full,1250);
+    kvm_hid_service(&h,2250);
+    assert(usb.count[2]==4 && !memcmp(usb.last[2],still,6));
+    uint8_t data[8];
+    assert(kvm_hid_control(&h,0xa1,1,0x0100,2,data,8)==6 && !memcmp(data,still,6));
+    assert(kvm_hid_control(&h,0x21,11,0,2,NULL,0)<0);
+}
 int main(void)
 {
+    test_absolute();
     test_spi();
     test_invalid();
     test_timeout();

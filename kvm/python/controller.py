@@ -30,6 +30,10 @@ def packet(m):
     if op == 'mouse':
         return 2, bytes([number(m.get('buttons', 0), 0, 7)] +
                         [number(m.get(k, 0), -127, 127) & 255 for k in ('x', 'y', 'wheel')])
+    if op == 'mouseAbs':
+        return 8, bytes([number(m.get('buttons', 0), 0, 7)]) + b''.join(
+            number(m.get(k), 0, 32767).to_bytes(2, 'little') for k in ('x', 'y')) + bytes([
+            number(m.get('wheel', 0), -127, 127) & 255])
     if op == 'switch':
         return 0x10, bytes([number(m.get('route'), 0, 2)])
     if op == 'oledPower':

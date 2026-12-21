@@ -20,13 +20,13 @@ static bool all_zero(const uint8_t *p, size_t n)
 
 /* A transaction returns the response that was armed BEFORE its CS falling
  * edge. Never interpret the simultaneous response as an ACK for a new write. */
-static bool poll_ack(kvm_controller_t *c, uint8_t *ack)
+static bool poll_ack(kvm_controller_t *c, uint8_t *ack, bool match_input)
 {
     uint8_t poll[KVM_SPI_SIZE];
     kvm_spi_pack(poll, KVM_SPI_REQ, 0, KVM_SPI_POLL, NULL);
     return c->io.spi(c->io.ctx, poll, ack) &&
            kvm_spi_valid(ack, KVM_SPI_SIZE, KVM_SPI_ACK) &&
-           all_zero(ack + 3, KVM_SPI_PAYLOAD) &&
+           (!match_input || all_zero(ack + 3, KVM_SPI_PAYLOAD)) &&
            (ack[2] <= KVM_SPI_INVALID || ack[2] == KVM_SPI_NO_ACK);
 }
 
@@ -34,10 +34,11 @@ static uint8_t forward(kvm_controller_t *c, uint8_t op, const uint8_t *payload)
 {
     if (!c->io.spi || !c->io.delay_us) return KVM_CTRL_UNSUPPORTED;
     uint8_t ack[KVM_SPI_SIZE], tx[KVM_SPI_SIZE];
-    /* Discard any pre-reset ACK and use a different sequence, including wrap. */
+    /* The previous reply may carry MSC data. At this stage we only
+     * reserve a different sequence; require empty payload for the new ACK. */
     unsigned probe;
     for (probe = 0; probe < 3; ++probe) {
-        if (poll_ack(c, ack)) break;
+        if (poll_ack(c, ack, false)) break;
         c->io.delay_us(c->io.ctx, 1000);
     }
     if (probe == 3) return KVM_CTRL_SPI_UNKNOWN;
@@ -55,7 +56,7 @@ static uint8_t forward(kvm_controller_t *c, uint8_t op, const uint8_t *payload)
         unsigned i;
         for (i = 0; i < 4; ++i) {
             c->io.delay_us(c->io.ctx, 1000);
-            if (!poll_ack(c, ack) || ack[1] != seq || ack[2] == KVM_SPI_NO_ACK)
+            if (!poll_ack(c, ack, true) || ack[1] != seq || ack[2] == KVM_SPI_NO_ACK)
                 continue;
             if (ack[2] == KVM_SPI_OK) return KVM_CTRL_OK;
             if (ack[2] == KVM_SPI_INVALID) return KVM_CTRL_HID_REJECTED;
@@ -75,6 +76,7 @@ static void forget_inputs(kvm_controller_t *c)
 {
     memset(c->keyboard, 0, sizeof c->keyboard);
     c->buttons = 0;
+    c->abs_mouse = false;
     c->release_pending = true;
 }
 
@@ -107,12 +109,17 @@ static uint8_t input(kvm_controller_t *c, uint8_t op, const uint8_t *p, uint32_t
         uint8_t status = release_inputs(c, now);
         if (status != KVM_CTRL_OK) return status;
     }
+    if (c->buttons && (op == KVM_SPI_MOUSE || op == KVM_SPI_MOUSE_ABS) &&
+        c->abs_mouse != (op == KVM_SPI_MOUSE_ABS)) return KVM_CTRL_BUSY;
     uint8_t data[KVM_SPI_PAYLOAD] = {0};
-    memcpy(data, p, op == KVM_SPI_KEYBOARD ? 8 : 4);
+    if (p) memcpy(data, p, op == KVM_SPI_KEYBOARD ? 8 : op == KVM_SPI_MOUSE_ABS ? 6 : 4);
     uint8_t status = forward(c, op, data);
     if (status == KVM_CTRL_OK) {
         if (op == KVM_SPI_KEYBOARD) memcpy(c->keyboard, data, 8);
-        else c->buttons = data[0];
+        else if (op != KVM_SPI_KEEPALIVE) {
+            c->buttons = data[0];
+            c->abs_mouse = op == KVM_SPI_MOUSE_ABS;
+        }
         c->last_input_ms = now;
     } else if (status == KVM_CTRL_SPI_UNKNOWN) {
         /* Do not regenerate potentially stale key/button state on a heartbeat. */
@@ -127,6 +134,7 @@ static uint8_t heartbeat(kvm_controller_t *c, uint32_t now)
     if (!holding(c)) return KVM_CTRL_OK;
     /* The peer renews its inactivity timer only on a fresh input report.
      * A stationary mouse update is sufficient; never repeat movement. */
+    if (c->abs_mouse) return input(c, KVM_SPI_KEEPALIVE, NULL, now);
     const uint8_t stationary[] = { c->buttons, 0, 0, 0 };
     return input(c, KVM_SPI_MOUSE, stationary, now);
 }
@@ -268,6 +276,10 @@ static uint8_t execute(kvm_controller_t *c, const uint8_t *req, uint32_t now)
         if (n != 4 || p[0] > 7 || p[1] == 128 || p[2] == 128 || p[3] == 128)
             return KVM_CTRL_INVALID;
         return input(c, KVM_SPI_MOUSE, p, now);
+    case KVM_CTRL_MOUSE_ABS:
+        if (n != 6 || p[0] > 7 || ((p[2] | p[4]) & 128) || p[5] == 128)
+            return KVM_CTRL_INVALID;
+        return input(c, KVM_SPI_MOUSE_ABS, p, now);
     case KVM_CTRL_RELEASE:
         return n ? KVM_CTRL_INVALID : release_inputs(c, now);
     case KVM_CTRL_SWITCH:

@@ -57,6 +57,15 @@ static void nss_after_sample(void)
 }
 #define KVM_TEST_NSS_AFTER_SAMPLE() nss_after_sample()
 #include "../u1.c"
+#ifdef KVM_MSC
+static uint8_t mock_flash[U1_FLASH_SIZE];
+static const uint8_t *fake_read(uint32_t addr) { return mock_flash+addr; }
+static bool fake_write(uint32_t addr,const uint8_t *data)
+{ memcpy(mock_flash+addr,data,UP_PAGE); return true; }
+static bool fake_erase(uint32_t addr)
+{ memset(mock_flash+addr,0xff,UP_PAGE); return true; }
+const up_flash up_board_flash={fake_read,fake_write,fake_erase};
+#endif
 #else
 #include "../u2.c"
 #endif
@@ -109,10 +118,14 @@ static void enumerate(void)
     assert(ep0[8] == 0x34 && ep0[9] == 0x12 && ep0[10] == 0x78 && ep0[11] == 0x56);
     finish_read();
     request(0x80, 6, 0x200, 0, 255);
-    assert(sie.UEP0_TX_LEN == (KVM_U1 ? 59 : 41));
+    assert(sie.UEP0_TX_LEN == (KVM_U1 ? 64 : 41));
     assert(ep0[4] == INTERFACES && ep0[7] == (KVM_U1 ? 0xc0 : 0x80));
     assert(ep0[8] == (KVM_U1 ? 0 : 50));
     assert(ep0[29] == 0x81 && ep0[KVM_U1 ? 54 : 36] == SECOND_EP);
+    if (KVM_U1) {
+        done();
+        assert(sie.UEP0_TX_LEN == 20 && ep0[15] == 0x83 && ep0[17] == 6);
+    }
     finish_read();
     request(0,9,1,0,0);
     assert(!usb_online());
@@ -198,8 +211,66 @@ static void test_io(void)
     exti.INTFR=BIT_AT(NSS);
     board_run();
     assert(!armed && spi_diag.nss_overlap==overlap+1);
+    const uint8_t absolute[8]={1,0xab,0x12,0xff,0x7f,0xff};
+    kvm_spi_pack(rx, KVM_SPI_REQ, 12, KVM_SPI_MOUSE_ABS, absolute);
+    kvm_hid_spi_receive(&target,rx,12,board_ms());
+    assert(dev.busy[3] && sie.UEP3_TX_LEN == 6 && !memcmp(ep3, absolute, 6));
+    transaction(USBFS_UIS_TOKEN_IN | 3, 0);
+    assert(!dev.busy[3] && (sie.UEP3_CTRL_H & T_ONE));
     (void)port_b;
 }
+#ifdef KVM_MSC
+static void complete_spi(unsigned rx_left)
+{
+    dma2.CNTR=rx_left; dma3.CNTR=0;
+    exti.INTFR=BIT_AT(NSS);
+    board_run();
+}
+static void test_block(void)
+{
+    uint8_t image[DISK_REMOTE_BYTES], request[8]={128,0,0,0,0,0,0,1};
+    for (unsigned i=0;i<sizeof image;++i) image[i]=(uint8_t)(i*7u);
+    uint32_t crc=up_crc32(image,sizeof image);
+    for (unsigned i=0;i<4;++i) request[2+i]=(uint8_t)(crc>>(8*i));
+    port_a.INDR |= BIT_AT(NSS);
+    exti.INTFR=0;
+    board_run();
+    assert(armed && dma2.CNTR==KVM_SPI_SIZE+1);
+    kvm_spi_pack(rx,KVM_SPI_REQ,14,KVM_SPI_DISK_BLOCK,request);
+    complete_spi(1);
+    assert(!disk_block_reply && tx[2]==KVM_SPI_INVALID);
+    up_receive writer={0};
+    assert(up_disk_begin(&writer,&up_board_flash,sizeof image,crc));
+    for (unsigned i=0;i<sizeof image;i+=4)
+        assert(up_data(&writer,&up_board_flash,i,image+i));
+    assert(up_commit(&writer,&up_board_flash));
+    kvm_spi_pack(rx,KVM_SPI_REQ,15,KVM_SPI_DISK_BLOCK,request);
+    complete_spi(1);
+    assert(disk_ready && !disk_block_reply && tx[2]==KVM_SPI_OK);
+    kvm_spi_pack(rx,KVM_SPI_REQ,15,KVM_SPI_DISK_CLOCK,NULL);
+    complete_spi(1);
+    assert(disk_block_reply && dma3.CNTR==KVM_DISK_FRAME && dma2.CNTR==KVM_DISK_FRAME+1);
+    assert(disk_reply[0]==KVM_DISK_MARKER && disk_reply[1]==15 && up_u16(disk_reply+2)==128);
+    assert(!memcmp(disk_reply+KVM_DISK_HEADER,image+128,KVM_DISK_CHUNK));
+    assert(up_u32(disk_reply+KVM_DISK_BODY)==up_crc32(disk_reply,KVM_DISK_BODY));
+    complete_spi(1);
+    assert(!disk_block_reply && dma3.CNTR==KVM_SPI_SIZE);
+    kvm_spi_pack(rx,KVM_SPI_REQ,16,KVM_SPI_DISK_BLOCK,request);
+    complete_spi(1);
+    kvm_spi_pack(rx,KVM_SPI_REQ,16,KVM_SPI_DISK_CLOCK,NULL);
+    complete_spi(1);
+    assert(disk_block_reply);
+    const unsigned invalid=spi_diag.dma_count;
+    complete_spi(3); /* incomplete burst must not affect the next request */
+    assert(!disk_block_reply && spi_diag.dma_count==invalid+1 && dma3.CNTR==KVM_SPI_SIZE);
+    request[1]=1; /* beyond the published shard */
+    kvm_spi_pack(rx,KVM_SPI_REQ,17,KVM_SPI_DISK_BLOCK,request);
+    complete_spi(1);
+    assert(!disk_block_reply && tx[2]==KVM_SPI_INVALID);
+    exti.INTFR=0;
+    puts("U1 disk block: publication, bounds, framing, CRC, and DMA rearm passed");
+}
+#endif
 #else
 static void switch_request(uint8_t *dst, uint8_t seq, uint8_t route)
 {
@@ -271,6 +342,9 @@ int main(void)
     event(USBFS_UIF_BUS_RST,0,0);
     enumerate();
     test_io();
+#if defined(KVM_MSC) && KVM_U1
+    test_block();
+#endif
     sie.MIS_ST = USBFS_UMS_SUSPEND;
     event(USBFS_UIF_SUSPEND,0,0);
     assert(!usb_online() && dev.configured == 1);

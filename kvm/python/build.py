@@ -75,7 +75,10 @@ def build(out, full=False, mock=False, xz=False):
     packed=None
     if xz:
         obj=io.BytesIO()
-        for name in sorted(files):
+        # The large web assets compress better before the Python files.
+        def order(name):
+            return (0 if name.endswith('.js') else 1 if name.endswith('.css') else 2, name)
+        for name in sorted(files,key=order):
             data = files[name].read_bytes()
             dest = name if name.startswith('ui/') else 'code/'+('kvm_app.py' if name=='__main__.py' else name)
             if dest.startswith('code/'):
@@ -85,7 +88,7 @@ def build(out, full=False, mock=False, xz=False):
             obj.write(key)
             obj.write(data)
         files={'__main__.py':root/'packed_main.py'}
-        packed=lzma.compress(obj.getvalue(),filters=[dict(id=lzma.FILTER_LZMA2,preset=9|lzma.PRESET_EXTREME,pb=0,nice_len=64,depth=32)])
+        packed=lzma.compress(obj.getvalue(),filters=[dict(id=lzma.FILTER_LZMA2,preset=9|lzma.PRESET_EXTREME,pb=0,nice_len=96)])
     with out.open('wb') as dest:
         dest.write(b'#!/usr/bin/env python3\n')
         with ZipFile(dest, 'w', compression=ZIP_DEFLATED) as archive:

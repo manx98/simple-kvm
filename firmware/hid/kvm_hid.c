@@ -22,6 +22,9 @@ static bool valid_payload(uint8_t op, const uint8_t *data)
     case KVM_SPI_MOUSE:
         return data[0] < 8 && data[1] != 0x80 && data[2] != 0x80 &&
                data[3] != 0x80 && zero(data + 4, 4);
+    case KVM_SPI_MOUSE_ABS:
+        return data[0] < 8 && !((data[2] | data[4]) & 0x80) && data[5] != 0x80 && zero(data+6, 2);
+    case KVM_SPI_KEEPALIVE:
     case KVM_SPI_RELEASE:
         return zero(data, KVM_SPI_PAYLOAD);
     default:
@@ -51,12 +54,14 @@ void kvm_hid_spi_preload(const kvm_hid_t *h, uint8_t tx[KVM_SPI_SIZE])
 
 static bool emit(kvm_hid_t *h, unsigned iface, const uint8_t *report, uint32_t now)
 {
-    bool mouse = iface == KVM_HID_MOUSE;
-    uint8_t endpoint = mouse ? KVM_HID_EP_MOUSE : KVM_HID_EP_KEYBOARD;
-    uint8_t n = mouse ? (h->protocol[iface] == KVM_HID_BOOT ? 3 : 4) : 8;
+    uint8_t endpoint = KVM_HID_EP_KEYBOARD + iface;
+    uint8_t n = iface == KVM_HID_ABS ? 6 : iface ? (h->protocol[iface] == KVM_HID_BOOT ? 3 : 4) : 8;
     if (!h->send || !h->send(h->context, endpoint, report, n)) return false;
     /* Relative movement is a one-shot delta, not part of the idle state. */
-    if (mouse) h->current[iface][0] = report[0];
+    if (iface == KVM_HID_ABS) {
+        if (report != h->current[iface]) memcpy(h->current[iface], report, 5);
+        h->abs_seen = true;
+    } else if (iface == KVM_HID_MOUSE) h->current[iface][0] = report[0];
     else if (report != h->current[iface]) memcpy(h->current[iface], report, 8);
     h->sent_ms[iface] = now;
     return true;
@@ -64,19 +69,29 @@ static bool emit(kvm_hid_t *h, unsigned iface, const uint8_t *report, uint32_t n
 
 static const uint8_t neutral[8] = {0};
 
+static bool clear_report(kvm_hid_t *h, unsigned iface, uint32_t now)
+{
+    if (iface != KVM_HID_ABS) return emit(h, iface, neutral, now);
+    if (!h->current[iface][0]) return true;
+    uint8_t report[6] = {0};
+    memcpy(report+1, h->current[iface]+1, 4);
+    return emit(h, iface, report, now);
+}
+
 static bool submit(kvm_hid_t *h, uint8_t op, const uint8_t *data, uint32_t now)
 {
     if (!h->configured) return false;
     if (op == KVM_SPI_RELEASE) {
         /* One blocked endpoint must not delay the other. Keep partial progress
          * across BUSY retries; never ACK until both neutral reports are armed. */
-        for (unsigned i = 0; i < 2; ++i) {
+        for (unsigned i = 0; i < KVM_HID_INTERFACES; ++i) {
             uint8_t mask = (uint8_t)(1u << i);
-            if (!(h->released & mask) && emit(h, i, neutral, now))
+            if (!(h->released & mask) && clear_report(h, i, now))
                 h->released |= mask;
         }
-        if (h->released != 3) return false;
-    } else if (!emit(h, op == KVM_SPI_MOUSE ? 1u : 0u, data, now)) {
+        if (h->released != 7) return false;
+    } else if (op != KVM_SPI_KEEPALIVE &&
+               !emit(h, op == KVM_SPI_MOUSE_ABS ? KVM_HID_ABS : op == KVM_SPI_MOUSE ? KVM_HID_MOUSE : 0, data, now)) {
         return false;
     }
     h->released = 0;
@@ -109,11 +124,11 @@ void kvm_hid_service(kvm_hid_t *h, uint32_t now_ms)
 {
     if (!h->configured) return;
     bool timeout = (uint32_t)(now_ms - h->last_input_ms) >= KVM_HID_HOLD_MS;
-    for (unsigned i = 0; i < 2; ++i) {
-        if (timeout && !zero(h->current[i], 8)) {
+    for (unsigned i = 0; i < KVM_HID_INTERFACES; ++i) {
+        if (timeout && (i == KVM_HID_ABS ? h->current[i][0] != 0 : !zero(h->current[i], 8))) {
             /* If busy, the state is unchanged and the next tick retries. */
-            (void)emit(h, i, neutral, now_ms);
-        } else if (h->idle[i] &&
+            (void)clear_report(h, i, now_ms);
+        } else if (h->idle[i] && (i != KVM_HID_ABS || h->abs_seen) &&
                    (uint32_t)(now_ms - h->sent_ms[i]) >= 4u * h->idle[i]) {
             (void)emit(h, i, h->current[i], now_ms);
         }
